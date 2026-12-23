@@ -42,12 +42,18 @@ function ehf_plugin_register_settings() {
         add_settings_field( 'rm_ver_remove_script_exclude_css', __( 'Enter Stylesheet/Script file names:', 'remove-wp-meta-tags' ), 'rm_ver_remove_script_exclude_css_display', 'ehf_script', 'ehf_script_section', array( 'label_for' => 'exclude-css-js' ) );  
         add_settings_field( 'rm_add_defer_script_cb', __( 'Enable Defer/Async JS Support:', 'remove-wp-meta-tags' ), 'rm_add_defer_script_cb_display', 'ehf_script', 'ehf_script_section', array( 'label_for' => 'defer-js' ) );  
         add_settings_field( 'rm_add_defer_script_exclude', __( 'Enter Script Names to Exclude:', 'remove-wp-meta-tags' ), 'rm_add_defer_script_exclude_display', 'ehf_script', 'ehf_script_section', array( 'label_for' => 'exclude-defer-js' ) );  
+        add_settings_field( 'rm_disable_css_link', __( 'Disable CSS Link or Media:', 'remove-wp-meta-tags' ), 'rm_disable_css_link_display', 'ehf_script', 'ehf_script_section', array( 'label_for' => 'disable-css' ) );  
         
     add_settings_section( 'ehf_header_footer_section', '', null, 'ehf_header_footer' );
+        add_settings_field( 'rm_allow_php_exec', __( 'Enable PHP Code Execution:', 'remove-wp-meta-tags' ), 'rm_allow_php_exec_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'php-exec' ) );  
         add_settings_field( 'rm_custom_header_ta', __( 'Site-wide WP Header Code:', 'remove-wp-meta-tags' ), 'rm_custom_header_ta_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'header-element' ) );  
         add_settings_field( 'rm_header_code_priority', __( 'Site-wide Header Code Priority:', 'remove-wp-meta-tags' ), 'rm_header_code_priority_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'header-prio' ) );  
+        if( function_exists( 'wp_body_open' ) ) { add_settings_field( 'rm_custom_body_open_code', __( 'Code Right After Body tag:', 'remove-wp-meta-tags' ), 'rm_custom_body_open_code_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'body-element' ) ); }
         add_settings_field( 'rm_custom_footer_ta', __( 'Site-wide WP Footer Code:', 'remove-wp-meta-tags' ), 'rm_custom_footer_ta_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'footer-element' ) );  
         add_settings_field( 'rm_footer_code_priority', __( 'Site-wide Footer Code Priority:', 'remove-wp-meta-tags' ), 'rm_footer_code_priority_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'footer-prio' ) );  
+        if( defined( 'AMP__VERSION' ) ) { add_settings_field( 'rm_amp_header_code', __( 'Site-wide AMP Header Code', 'remove-wp-meta-tags' ), 'rm_amp_header_code_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'amp-header' ) );  
+        add_settings_field( 'rm_amp_footer_code', __( 'Site-wide AMP Footer Code:', 'remove-wp-meta-tags' ), 'rm_amp_footer_code_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'amp-footer' ) );  
+        add_settings_field( 'rm_amp_css_code', __( 'Site-wide AMP CSS Code:', 'remove-wp-meta-tags' ), 'rm_amp_css_code_display', 'ehf_header_footer', 'ehf_header_footer_section', array( 'label_for' => 'amp-css' ) ); }
         
     add_settings_section( 'ehf_plugin_minify_section', '', null, 'ehf_plugin_minify' );
         add_settings_field( 'rm_enable_html_minify', __( 'Enable HTML Minification:', 'remove-wp-meta-tags' ), 'rm_enable_html_minify_display', 'ehf_plugin_minify', 'ehf_plugin_minify_section', array( 'label_for' => 'ehtml' ) );

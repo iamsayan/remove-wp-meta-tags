@@ -3,7 +3,7 @@
  * Plugin Name: Easy Header Footer - Speedup, Security and Minify
  * Plugin URI: https://wordpress.org/plugins/remove-wp-meta-tags/
  * Description: It is a very lightweight plugin for customize wordpress header, add custom code and enable, disable or remove the unwanted meta tags and links from the source code.
- * Version: 3.2.1
+ * Version: 3.2.2
  * Author: Sayan Datta
  * Author URI: https://sayandatta.com
  * License: GPLv3
@@ -35,10 +35,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EHF_PLUGIN_VERSION', '3.2.1' );
+define( 'EHF_PLUGIN_VERSION', '3.2.2' );
 
 // debug scripts
-//define ( 'EHF_PLUGIN_ENABLE_DEBUG', 'true' );
+define ( 'EHF_PLUGIN_ENABLE_DEBUG', 'true' );
 
 // Internationalization
 add_action( 'plugins_loaded', 'ehf_plugin_load_textdomain' );

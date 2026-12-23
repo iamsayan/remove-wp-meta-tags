@@ -28,6 +28,11 @@ function ehf_privacy_code_output() {
     if( isset($options['rm_add_defer_script_cb']) && ($options['rm_add_defer_script_cb'] != 'none') ) {
         add_filter( 'script_loader_tag', 'ehf_add_defer_attribute_scripts', 10, 3 );
     }
+
+    // Hook into the script loader and remove the css id and media.
+    if( isset($options['rm_disable_css_link']) && ($options['rm_disable_css_link'] != 'none') ) {
+        add_filter( 'style_loader_tag', 'ehf_remove_css_media_id', 10, 4 );
+    }
 }
 
 function ehf_hide_wordpress_version_in_script( $target_url ) {
@@ -77,6 +82,31 @@ function ehf_add_defer_attribute_scripts( $tag, $handle, $src ) {
     }
 
     return str_replace( '<script', $type, str_replace( array( 'defer ', 'async ' ), '',  $tag ) );
+}
+
+function ehf_remove_css_media_id( $tag, $handle, $src, $media ) {
+    $options = get_option('rm_plugin_global_settings');
+
+    if( is_admin() ) {
+        return $tag;
+    }
+
+    if( isset($options['rm_disable_css_link']) && ($options['rm_disable_css_link'] == 'css_link') ) {
+        $tag = str_replace( "id='{$handle}-css'", '', $tag );
+    }
+
+    if( isset($options['rm_disable_css_link']) && ($options['rm_disable_css_link'] == 'css_media') && $media != 'print' ) {
+        $tag = str_replace( "media='{$media}'", '', $tag );
+    }
+
+    if( isset($options['rm_disable_css_link']) && ($options['rm_disable_css_link'] == 'both' )  ) {
+        $tag = str_replace( "id='{$handle}-css'", '', $tag );
+        if( $media != 'print' ) {
+            $tag = str_replace( "media='{$media}'", '', $tag );
+        }
+    }
+        
+    return $tag;
 }
 
 ?>

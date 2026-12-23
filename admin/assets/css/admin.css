@@ -254,3 +254,7 @@ input:checked+.cb-slider:before {
     display: inline-block;
     vertical-align: middle;
 }
+
+code {
+    font-size: 12px;
+}

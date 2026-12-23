@@ -42,7 +42,12 @@ function ehf_security_settings_output() {
     // unser x powered by
     if( isset($options['rm_disable_powered_by_cb']) && ($options['rm_disable_powered_by_cb'] == 1) ) {    
         add_action( 'send_headers', function() {
-            header_remove( "X-Powered-By" );
+            if( function_exists( 'header_remove' ) ) {
+                header_remove( 'X-Powered-By' ); // PHP 5.3+
+                header_remove( 'X-Server-Powered-By' );
+            } else {
+                @ini_set( 'expose_php', 'off' );
+            }
         });
     }
 

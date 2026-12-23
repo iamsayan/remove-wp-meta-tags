@@ -9,18 +9,16 @@
  * @license    http://www.gnu.org/licenses/ GNU General Public License
  */
 
-add_action( 'init', 'ehf_init_html_minify', 1 );
+add_action( 'template_redirect', 'ehf_init_html_minify' );
 
 function ehf_init_html_minify() {
 	$options = get_option('rm_plugin_global_settings');
 	
 	if( isset($options['rm_enable_html_minify']) && ($options['rm_enable_html_minify'] == 'enable' ) ) {
         if( isset($options['rm_enable_minify_liu']) && ($options['rm_enable_minify_liu'] == 'enable') ) {
-            if( !is_admin() ) {
-                ob_start( 'ehf_init_html_minify_start' );
-            }
+            ob_start( 'ehf_init_html_minify_start' );
         } else {
-            if( !is_user_logged_in() && !is_admin() ) {
+            if( !is_user_logged_in() ) {
                 ob_start( 'ehf_init_html_minify_start' );
             }
 	    }
@@ -105,6 +103,7 @@ function ehf_init_html_minify_start( $buffer ) {
     if ( $minify_html_scheme == 'yes' ) {
         $buffer = str_replace( array( 'http://', 'https://' ), '//', $buffer );
 	}
-	
+	$buffer .= '<!-- Minified by Easy Header Footer - Speedup, Security and Minify plugin v' . EHF_PLUGIN_VERSION . ' - https://wordpress.org/plugins/remove-wp-meta-tags/ -->';
+
 	return $buffer;
 }

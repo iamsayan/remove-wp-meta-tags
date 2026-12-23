@@ -285,14 +285,45 @@ function rm_add_defer_script_exclude_display() {
     <?php
 }
 
+function rm_disable_css_link_display() {
+    $options = get_option('rm_plugin_global_settings');
+
+    if( !isset($options['rm_disable_css_link']) ) {
+        $options['rm_disable_css_link'] = 'none';
+    }
+
+    $items = array(
+        'none'        => __( 'Do Nothing', 'remove-wp-meta-tags' ),
+        'css_link'    => __( 'Only CSS Link ID', 'remove-wp-meta-tags' ),
+        'css_media'   => __( 'Only CSS Link Media', 'remove-wp-meta-tags' ),
+        'both'        => __( 'Link Id & Media Both', 'remove-wp-meta-tags' )
+    );
+    echo "<select id='disable-css' name='rm_plugin_global_settings[rm_disable_css_link]' style='width:30%'>";
+    foreach( $items as $item => $label ) {
+        $selected = ($options['rm_disable_css_link'] == $item) ? ' selected="selected"' : '';
+        echo '<option value="' . $item . '"' . $selected . '>' . $label . '</option>';
+    }
+    echo "</select>";
+    ?>
+    &nbsp;&nbsp;<span class="tooltip" title="<?php _e( 'Select what you want to remove from style tags.', 'remove-wp-meta-tags' ); ?>"><span title="" class="dashicons dashicons-editor-help"></span></span>
+    <?php
+}
+
 /*==============================================================================
                                    Header footer
 =============================================================================*/
 
-function rm_custom_header_ta_display() {
+function rm_allow_php_exec_display() {
     $options = get_option('rm_plugin_global_settings');
-    ?>
-    <textarea id="header-element" placeholder="Write code here which you want to add in wordpress header." name="rm_plugin_global_settings[rm_custom_header_ta]" rows="8" cols="100" style="width:100%;"><?php if (isset($options['rm_custom_header_ta'])) { echo $options['rm_custom_header_ta']; } ?></textarea>
+    ?>  <label class="switch">
+        <input type="checkbox" id="php-exec" name="rm_plugin_global_settings[rm_allow_php_exec]" value="1" <?php checked( isset($options['rm_allow_php_exec']), 1 ); ?> /> 
+        <div class="cb-slider round"></div></label>&nbsp;&nbsp;<span class="tooltip" title="<?php _e( 'Enable this if you want to enable PHP execution in Header and Footer Code.', 'remove-wp-meta-tags' ); ?>"><span title="" class="dashicons dashicons-editor-help"></span></span>
+    <?php
+}
+
+function rm_custom_header_ta_display() {
+    $options = get_option('rm_plugin_global_settings'); ?>
+    <textarea id="header-element" placeholder="<?php _e( 'Write code here which you want to add in wordpress header.' ); ?>" name="rm_plugin_global_settings[rm_custom_header_ta]" rows="8" cols="100" style="width:100%;"><?php if (isset($options['rm_custom_header_ta'])) { echo $options['rm_custom_header_ta']; } ?></textarea>
     <br><small><?php _e( 'These codes will be printed in the <code>&lt;head&gt;</code> section. You can over-ride or disable above codes from individual post edit screen.', 'remove-wp-meta-tags' ); ?></small>
     <?php
 }
@@ -304,10 +335,17 @@ function rm_header_code_priority_display() {
     <?php
 }
 
-function rm_custom_footer_ta_display() {
+function rm_custom_body_open_code_display() {
     $options = get_option('rm_plugin_global_settings');
     ?>
-    <textarea id="footer-element" placeholder="Write code here which you want to add in wordpress footer." name="rm_plugin_global_settings[rm_custom_footer_ta]" rows="8" cols="100" style="width:100%;"><?php if (isset($options['rm_custom_footer_ta'])) { echo $options['rm_custom_footer_ta']; } ?></textarea>
+    <textarea id="body-element" placeholder="<?php _e( 'Write code here which you want to add in right after body tag.' ); ?>" name="rm_plugin_global_settings[rm_custom_body_open_code]" rows="8" cols="100" style="width:100%;"><?php if (isset($options['rm_custom_body_open_code'])) { echo $options['rm_custom_body_open_code']; } ?></textarea>
+    <br><small><?php _e( 'These codes will be printed right after <code>&lt;body&gt;</code> tag. You can over-ride or disable above codes from individual post edit screen. It will work if your theme supports <code>wp_body_open()</code>', 'remove-wp-meta-tags' ); ?></small>
+    <?php
+}
+
+function rm_custom_footer_ta_display() {
+    $options = get_option('rm_plugin_global_settings'); ?>
+    <textarea id="footer-element" placeholder="<?php _e( 'Write code here which you want to add in wordpress footer.' ); ?>" name="rm_plugin_global_settings[rm_custom_footer_ta]" rows="8" cols="100" style="width:100%;"><?php if (isset($options['rm_custom_footer_ta'])) { echo $options['rm_custom_footer_ta']; } ?></textarea>
     <br><small><?php _e( 'These codes will be printed above the <code>&lt;/body&gt;</code> tag. You can over-ride or disable above codes from individual post edit screen.', 'remove-wp-meta-tags' ); ?></small>
     <?php
 }
@@ -316,6 +354,24 @@ function rm_footer_code_priority_display() {
     $options = get_option('rm_plugin_global_settings');
     ?> <input id="footer-prio" name="rm_plugin_global_settings[rm_footer_code_priority]" type="number" size="12" style="width:12%;" placeholder="10" min="0" value="<?php if (isset($options['rm_footer_code_priority'])) { echo $options['rm_footer_code_priority']; } ?>" />
     &nbsp;&nbsp;<small><?php _e( 'Higher number = ealier output | Lower number = later output | Default = 10', 'remove-wp-meta-tags' ); ?></small>
+    <?php
+}
+
+function rm_amp_header_code_display() {
+    $options = get_option('rm_plugin_global_settings'); ?>
+    <textarea id="amp-header" placeholder="<?php _e( 'Write code here which you want to add in amp header.' ); ?>" name="rm_plugin_global_settings[rm_amp_header_code]" rows="6" cols="100" style="width:100%;"><?php if (isset($options['rm_amp_header_code'])) { echo $options['rm_amp_header_code']; } ?></textarea>
+    <?php
+}
+
+function rm_amp_footer_code_display() {
+    $options = get_option('rm_plugin_global_settings'); ?>
+    <textarea id="amp-footer" placeholder="<?php _e( 'Write code here which you want to add in amp footer.' ); ?>" name="rm_plugin_global_settings[rm_amp_footer_code]" rows="6" cols="100" style="width:100%;"><?php if (isset($options['rm_amp_footer_code'])) { echo $options['rm_amp_footer_code']; } ?></textarea>
+    <?php
+}
+
+function rm_amp_css_code_display() {
+    $options = get_option('rm_plugin_global_settings'); ?>
+    <textarea id="amp-css" placeholder="<?php _e( 'Write code here which you want to add as amp css code.' ); ?>" name="rm_plugin_global_settings[rm_amp_css_code]" rows="6" cols="100" style="width:100%;"><?php if (isset($options['rm_amp_css_code'])) { echo $options['rm_amp_css_code']; } ?></textarea>
     <?php
 }
 
@@ -451,7 +507,7 @@ function rm_remove_protocol_domain_url_display() {
     }
     echo "</select>";
     ?>
-    &nbsp;&nbsp;<span class="tooltip" title="<?php _e( 'Enable this if you also want to remove remove schemes (HTTP: and HTTPS:) from all URLs of your website.', 'remove-wp-meta-tags' ); ?>"><span title="" class="dashicons dashicons-editor-help"></span></span>
+    &nbsp;&nbsp;<span class="tooltip" title="<?php _e( 'Enable this if you also want to remove remove schemes (HTTP: and HTTPS:) from all URLs of your website. It will also fix the mixed content warning.', 'remove-wp-meta-tags' ); ?>"><span title="" class="dashicons dashicons-editor-help"></span></span>
     <?php
 }
 
