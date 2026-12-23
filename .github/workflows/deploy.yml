@@ -1,0 +1,59 @@
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    name: New release
+    # Pre-releases (such as the dev-build test zip) never go to wordpress.org.
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    environment: wp.org plugin
+    permissions:
+      contents: write # upload the zip to the GitHub release
+
+    steps:
+    - name: Install Subversion
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y subversion
+
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    # Never publish a release whose files name different versions.
+    - name: Check the version
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: bash .github/scripts/check-version.sh "${TAG#v}"
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+
+    - name: Build scripts and styles
+      run: |
+        npm ci
+        npm run build
+
+    - name: WordPress Plugin Deploy
+      id: deploy
+      uses: 10up/action-wordpress-plugin-deploy@stable
+      with:
+        generate-zip: true
+      env:
+        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        SLUG: remove-wp-meta-tags
+
+    - name: Upload release asset
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ github.event.release.tag_name }}
+        ZIP_PATH: ${{ steps.deploy.outputs.zip-path }}
+      # The asset is named after the file: remove-wp-meta-tags.zip (the SLUG above).
+      run: gh release upload "$TAG" "$ZIP_PATH" --clobber --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,14 @@
+# PHPStan settings. Install with `composer tools`, run with `composer analyze`.
+parameters:
+	level: 8
+	phpVersion:
+		min: 70400
+		max: 80599
+	paths:
+		- remove-wp-meta-tags.php
+		- uninstall.php
+		- inc
+		- templates
+	bootstrapFiles:
+		- tools/phpstan-bootstrap.php
+	treatPhpDocTypesAsCertain: false

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<ruleset name="Easy Header Footer">
+	<description>Coding standard of the plugin: WordPress, checked for PHP 7.4 and later.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tools/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+
+	<!-- Show progress and the name of each rule. -->
+	<arg value="ps"/>
+	<arg name="basepath" value="."/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+
+	<config name="minimum_wp_version" value="5.6"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress">
+		<!-- Files are named after their class (PSR-4). -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Hook names start with "ehf/". -->
+		<exclude name="WordPress.NamingConventions.ValidHookName.UseUnderscores"/>
+		<!-- "ehf" has been the prefix since version 3; everything else is in the Ehf namespace. -->
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="remove-wp-meta-tags"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="ehf"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
