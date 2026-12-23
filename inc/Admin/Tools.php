@@ -94,14 +94,16 @@ final class Tools implements Service {
 		$this->check( 'ehf_import' );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above.
-		$json = isset( $_POST['settings'] ) ? trim( (string) wp_unslash( $_POST['settings'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; each value is sanitized below.
-		$file = isset( $_FILES['import_file']['tmp_name'] ) ? (string) $_FILES['import_file']['tmp_name'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- A path set by PHP, checked with is_uploaded_file().
+		$json = isset( $_POST['settings'] ) && is_string( $_POST['settings'] ) ? trim( wp_unslash( $_POST['settings'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; each value is sanitized below.
+		$file = isset( $_FILES['import_file']['tmp_name'] ) && is_string( $_FILES['import_file']['tmp_name'] ) ? $_FILES['import_file']['tmp_name'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- A path set by PHP, checked with is_uploaded_file().
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( '' !== $file && is_uploaded_file( $file ) && filesize( $file ) <= self::MAX_IMPORT ) {
 			$json = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local file.
 		}
 
+		// Some editors on Windows add a byte order mark, which is not valid JSON.
+		$json     = (string) preg_replace( '/^\xEF\xBB\xBF/', '', $json );
 		$settings = strlen( $json ) <= self::MAX_IMPORT ? json_decode( $json, true ) : null;
 		$settings = is_array( $settings ) ? array_intersect_key( $settings, Schema::fields() ) : array();
 		if ( array() === $settings ) {
@@ -110,10 +112,11 @@ final class Tools implements Service {
 
 		// Settings missing from the file go back to their default.
 		$settings = array_merge( Schema::defaults(), $settings );
-		$settings = ( new Sanitizer( Permissions::edit_code(), Permissions::run_php() ) )->sanitize( $settings, $this->options->all() );
-		update_option( Schema::OPTION, $settings );
+		$clean    = ( new Sanitizer( Permissions::edit_code(), Permissions::run_php() ) )->sanitize( $settings, $this->options->all() );
+		update_option( Schema::OPTION, $clean );
 
-		$this->finish( 'imported' );
+		$refused = array_filter( Schema::code_keys(), static fn( string $key ): bool => is_string( $settings[ $key ] ) && $settings[ $key ] !== $clean[ $key ] );
+		$this->finish( array() === $refused ? 'imported' : 'imported-part' );
 	}
 
 	/**
@@ -134,7 +137,8 @@ final class Tools implements Service {
 		$keys = array_map( array( PostCode::class, 'code_key' ), PostCode::places() );
 		$ids  = get_posts(
 			array(
-				'post_type'        => array_values( get_post_types( array( 'public' => true ) ) ),
+				// Every type: the box can be added to others with a filter.
+				'post_type'        => array_values( array_diff( get_post_types(), array( 'revision' ) ) ),
 				'post_status'      => 'any',
 				'fields'           => 'ids',
 				'posts_per_page'   => self::REVIEW_LIMIT,

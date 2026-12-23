@@ -1,0 +1,39 @@
+# Security model
+
+> [!TIP]
+> **In short:** this plugin prints code on purpose, so it is strict about who
+> may add that code.
+
+## Who can do what
+
+| Action | Needs |
+| --- | --- |
+| Open and save the settings, export, import, reset | `manage_options` |
+| Change site-wide code | `manage_options` and `unfiltered_html` |
+| Change the code of a post | `edit_post` for that post and `unfiltered_html` |
+| Turn on PHP, add or approve PHP | `manage_options` and `unfiltered_html`; file editing not turned off; no `EHF_DISABLE_PHP` |
+
+`unfiltered_html` is what WordPress itself asks before someone may add JavaScript. Administrators and editors have it; on multisite only super admins. Authors never have it.
+
+When a user may not change a value, the saved value stays and the rest of the form is saved.
+
+## PHP approval
+
+PHP runs only when its SHA-256 hash is approved. The hash is saved when someone who may add PHP writes or changes the code, or approves it. If the code changes in any other way, such as directly in the database, the hash no longer matches and the PHP is removed from the page.
+
+Site-wide code on a single site needs no hash: only administrators could ever save it. On multisite it does.
+
+## Requests
+
+- Every form and AJAX request checks a nonce and the capability.
+- No action is open to visitors.
+- An import goes through the same checks as the settings form and accepts only known keys. The limit is 1 MB.
+- The plugin makes no requests to other servers.
+
+## Report a security problem
+
+Do not open a public issue. Use the [contact form of the author](https://www.sayandatta.co.in/contact/).
+
+---
+
+**Related:** [PHP code](../features/php-code.md) · [Data reference](data-reference.md)

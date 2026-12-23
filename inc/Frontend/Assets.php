@@ -84,7 +84,11 @@ final class Assets implements Service {
 			return $src;
 		}
 
-		return remove_query_arg( 'ver', $src );
+		// Not remove_query_arg(): it drops parameters that are there twice, such as
+		// the font families of Google Fonts.
+		$clean = preg_replace( array( '~([?&])ver=[^&#]*&?~', '~[?&](?=#|$)~' ), array( '$1', '' ), $src );
+
+		return is_string( $clean ) ? $clean : $src;
 	}
 
 	/**
@@ -100,10 +104,8 @@ final class Assets implements Service {
 			return $tag;
 		}
 
-		foreach ( $this->options->items( 'rm_add_defer_script_exclude' ) as $excluded ) {
-			if ( $excluded === $handle || ( is_string( $src ) && false !== strpos( $src, $excluded ) ) ) {
-				return $tag;
-			}
+		if ( $this->is_excluded( (string) $handle, $src ) || in_array( $handle, $this->needed_at_once(), true ) ) {
+			return $tag;
 		}
 
 		$mode       = $this->options->get( 'rm_add_defer_script_cb' );
@@ -124,6 +126,64 @@ final class Assets implements Service {
 			$tag,
 			1
 		);
+	}
+
+	/**
+	 * Whether the user excluded a script from async and defer.
+	 *
+	 * @param string $handle Script handle.
+	 * @param mixed  $src    Address of the script.
+	 */
+	private function is_excluded( string $handle, $src ): bool {
+		foreach ( $this->options->items( 'rm_add_defer_script_exclude' ) as $excluded ) {
+			if ( $excluded === $handle || ( is_string( $src ) && false !== strpos( $src, $excluded ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * The scripts that must load in place: those with inline code after them or
+	 * excluded by the user, and every script these need. Inline code runs at once,
+	 * so a delayed script would not be there yet. WordPress has the same rule.
+	 *
+	 * @return string[]
+	 */
+	private function needed_at_once(): array {
+		$scripts = wp_scripts();
+		$open    = array_values( array_unique( array_merge( $scripts->queue, $scripts->to_do, $scripts->done ) ) );
+		$needed  = array();
+		$seen    = array();
+
+		// First every script of the page, then what the ones found need.
+		while ( array() !== $open ) {
+			$handle = (string) array_pop( $open );
+			$script = $scripts->registered[ $handle ] ?? null;
+			if ( isset( $seen[ $handle ] ) || null === $script ) {
+				continue;
+			}
+			$seen[ $handle ] = true;
+			$open            = array_merge( $open, $script->deps );
+			if ( array_filter( (array) $scripts->get_data( $handle, 'after' ) ) || $this->is_excluded( $handle, $script->src ) ) {
+				$needed[] = $handle;
+			}
+		}
+
+		$result = array();
+		while ( array() !== $needed ) {
+			$handle = (string) array_pop( $needed );
+			if ( isset( $result[ $handle ] ) ) {
+				continue;
+			}
+			$result[ $handle ] = $handle;
+			if ( isset( $scripts->registered[ $handle ] ) ) {
+				$needed = array_merge( $needed, $scripts->registered[ $handle ]->deps );
+			}
+		}
+
+		return array_values( $result );
 	}
 
 	/**

@@ -38,6 +38,8 @@ final class MetaBox implements Service {
 	public function register(): void {
 		add_action( 'add_meta_boxes', array( $this, 'add' ) );
 		add_action( 'save_post', array( $this, 'save' ) );
+		// WordPress does not run "save_post" for media.
+		add_action( 'edit_attachment', array( $this, 'save' ) );
 	}
 
 	/**

@@ -19,10 +19,11 @@ final class ShareLinks {
 	/**
 	 * Replace the placeholders with links that share the current post.
 	 *
-	 * @param string $code Code.
+	 * @param string $code    Code.
+	 * @param int    $post_id Post of the page, or 0 for the current one.
 	 */
-	public static function replace( string $code ): string {
-		$post = get_post();
+	public static function replace( string $code, int $post_id = 0 ): string {
+		$post = get_post( $post_id );
 		if ( false === strpos( $code, '_share_url]' ) || ! $post instanceof \WP_Post ) {
 			return $code;
 		}

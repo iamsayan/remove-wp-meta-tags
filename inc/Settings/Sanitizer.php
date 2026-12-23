@@ -115,7 +115,12 @@ final class Sanitizer {
 
 			case Schema::CSS:
 				// Printed inside <style>, so it must not be able to close it.
-				return (string) preg_replace( '~</\s*style~i', '', wp_check_invalid_utf8( $value ) );
+				// Repeated: removing one can form another.
+				$value = wp_check_invalid_utf8( $value );
+				do {
+					$value = (string) preg_replace( '~</\s*style~i', '', $value, -1, $count );
+				} while ( $count > 0 );
+				return $value;
 
 			case Schema::CODE:
 				// HTML and JavaScript on purpose; may_change() decides who can save it.
@@ -174,7 +179,7 @@ final class Sanitizer {
 			$hash = PhpRunner::hash( $code );
 			// On multisite, old code of a site administrator must not be approved
 			// because a super admin saved another setting. Turning PHP on approves it.
-			$changed = $code !== ( $current[ $key ] ?? '' );
+			$changed = ( $current[ $key ] ?? '' ) !== $code;
 			if ( in_array( $hash, $approved, true ) || ( $this->can_run_php && ( $changed || $turned_on ) ) ) {
 				$hashes[] = $hash;
 			}

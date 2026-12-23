@@ -121,7 +121,20 @@ final class SettingsPage implements Service {
 			$message = __( 'Saved, but some code was not changed: you are not allowed to add PHP.', 'remove-wp-meta-tags' );
 		}
 
-		wp_send_json_success( array( 'message' => $message ) );
+		// Values that can differ from what was typed, so the screen shows what is saved.
+		$values = array();
+		foreach ( Schema::fields() as $key => $field ) {
+			if ( in_array( $field['type'], array( Schema::PRIORITY, Schema::ORIGINS, Schema::FILES ), true ) ) {
+				$values[ Fields::id( $key ) ] = $clean[ $key ] ?? '';
+			}
+		}
+
+		wp_send_json_success(
+			array(
+				'message' => $message,
+				'values'  => $values,
+			)
+		);
 	}
 
 	/**

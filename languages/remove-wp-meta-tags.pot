@@ -1,860 +1,1091 @@
-#, fuzzy
+# Copyright (C) 2026 Sayan Datta
+# This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: Easy Header Footer\n"
-"POT-Creation-Date: 2019-06-20 13:47+0530\n"
-"PO-Revision-Date: 2018-12-17 10:11+0530\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: remove-wp-meta-tags.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-
-#: admin/donate.php:28
-msgid ""
-"Hey, I noticed you've been using Easy Header Footer for more than 2 week – "
-"that’s awesome! If you like Easy Header Footer and you are satisfied with "
-"the plugin, isn’t that worth a coffee or two? Please consider donating. "
-"Donations help me to continue support and development of this free plugin! "
-"Thank you very much!"
-msgstr ""
-
-#: admin/donate.php:29
-msgid "Donate Now"
-msgstr ""
-
-#: admin/donate.php:30
-msgid "I already donated"
-msgstr ""
-
-#: admin/donate.php:31 admin/notice.php:31
-msgid "Nope&#44; maybe later"
-msgstr ""
-
-#: admin/loader.php:23 admin/meta-box.php:27
-msgid "Easy Header Footer"
-msgstr ""
-
-#: admin/meta-box.php:49
-msgid "Custom Header Code for this "
-msgstr ""
-
-#: admin/meta-box.php:53
-msgid "Override/Disable Sidewide Header Code on this "
-msgstr ""
-
-#: admin/meta-box.php:57
-msgid "Custom Body Open Code for this "
-msgstr ""
-
-#: admin/meta-box.php:61
-msgid "Override/Disable After Body Code on this "
-msgstr ""
-
-#: admin/meta-box.php:65
-msgid "Custom Footer Code for this "
-msgstr ""
-
-#: admin/meta-box.php:69
-msgid "Override/Disable Sidewide Footer Code on this "
-msgstr ""
-
-#: admin/notice.php:28
-msgid ""
-"Hey, I noticed you've been using Easy Header Footer for more than 1 week – "
-"that’s awesome! Could you please do me a BIG favor and give it a <strong>5-"
-"star</strong> rating on WordPress? Just to help me spread the word and boost "
-"my motivation."
-msgstr ""
-
-#: admin/notice.php:29
-msgid "Ok, you deserve it"
-msgstr ""
-
-#: admin/notice.php:30
-msgid "I already did"
-msgstr ""
-
-#: admin/settings/settings-fields.php:20
-msgid ""
-"Enable this if you want to remove generator meta tag (e.g. WP, Layercb-"
-"slider, Visual Composer, WPML) from WP head."
-msgstr ""
-
-#: admin/settings/settings-fields.php:28
-msgid ""
-"Enable this if you want to hide manifest output of your wordpress website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:36
-msgid ""
-"Enable this if you want to remove feed output from your wordpress website. "
-"It will just remove output. To disable feed completely go to 'Disable "
-"Options' tab."
-msgstr ""
-
-#: admin/settings/settings-fields.php:44
-msgid ""
-"Enable this if you want to remove really simple discovery (rsd) output in "
-"wordpress head."
-msgstr ""
-
-#: admin/settings/settings-fields.php:52
-msgid ""
-"Enable this if you want to remove all shortlinks from your wordpress website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:60
-msgid ""
-"Enable this if you want to remove adjacent / previous and next post links "
-"from wordpress website's code."
-msgstr ""
-
-#: admin/settings/settings-fields.php:68
-msgid ""
-"Enable this if you want to disable jQuery Migrate output on wp head. (not "
-"recommended)"
-msgstr ""
-
-#: admin/settings/settings-fields.php:76
-msgid "Enable this if you want to remove viewport meta tag from wp head."
-msgstr ""
-
-#: admin/settings/settings-fields.php:84
-msgid ""
-"Enable this if you want to remove unwanted html comments of yoast seo or "
-"other plugins from wp head."
-msgstr ""
-
-#: admin/settings/settings-fields.php:96 admin/settings/settings-fields.php:104
-msgid ""
-"Enable this if you want to disable wordpress feed functionality completely."
-msgstr ""
-
-#: admin/settings/settings-fields.php:112
-msgid ""
-"Enable this if you want to disable wordpress xml-rpc functionality "
-"completely."
-msgstr ""
-
-#: admin/settings/settings-fields.php:120
-msgid ""
-"Enable this if you want to disable wordpress wpjson, restapi functionality "
-"completely. If enabled, plugins like Jetpack does't work."
-msgstr ""
-
-#: admin/settings/settings-fields.php:132
-msgid ""
-"Enable this if you want to stop users enumeration. It prevents hackers from "
-"getting wordpress usernames."
-msgstr ""
-
-#: admin/settings/settings-fields.php:141
-#: admin/settings/settings-fields.php:190
-msgid "Directive:"
-msgstr ""
-
-#: admin/settings/settings-fields.php:156
-msgid ""
-"Enable this if you want to stop other sites from displaying your content in "
-"a frame or iframe."
-msgstr ""
-
-#: admin/settings/settings-fields.php:164
-msgid ""
-"Enable this if you want to send the 'X-Content-Type-Options: nosniff' header "
-"to prevent Internet Explorer and Google Chrome from MIME-sniffing away from "
-"the declared Content-Type."
-msgstr ""
-
-#: admin/settings/settings-fields.php:172
-msgid ""
-"Enable this if you want to send the 'X-XSS-Protection' header to prevent "
-"Internet Explorer and Google Chrome from page loading when they detect "
-"reflected cross-site scripting (XSS) attacks."
-msgstr ""
-
-#: admin/settings/settings-fields.php:180
-msgid ""
-"Enable this if you want to hide and unset x-powered-by header from your "
-"website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:195
-msgid "Default"
-msgstr ""
-
-#: admin/settings/settings-fields.php:196
-msgid "Default + Preload"
-msgstr ""
-
-#: admin/settings/settings-fields.php:197
-msgid "Default + Subdomains"
-msgstr ""
-
-#: admin/settings/settings-fields.php:198
-msgid "Default + Both"
-msgstr ""
-
-#: admin/settings/settings-fields.php:207
-msgid "Period:"
-msgstr ""
-
-#: admin/settings/settings-fields.php:212
-msgid "1 month"
-msgstr ""
-
-#: admin/settings/settings-fields.php:213
-msgid "2 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:214
-msgid "3 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:215
-msgid "4 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:216
-msgid "5 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:217
-msgid "6 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:218
-msgid "12 months"
-msgstr ""
-
-#: admin/settings/settings-fields.php:227
-msgid ""
-"HTTP Strict Transport Security (HSTS, RFC 6797) is a header which allows a "
-"website to specify and enforce security policy in client web browsers. This "
-"policy enforcement protects secure websites from downgrade attacks, SSL "
-"stripping, and cookie hijacking. It allows a web server to declare a policy "
-"that browsers will only connect using secure HTTPS connections, and ensures "
-"end users do not “click through” critical security warnings. HSTS is an "
-"important security mechanism for high security websites. HSTS headers are "
-"only respected when served over HTTPS connections, not HTTP."
-msgstr ""
-
-#: admin/settings/settings-fields.php:240
-msgid "Enable this if you want remove version from stylesheets."
-msgstr ""
-
-#: admin/settings/settings-fields.php:248
-msgid "Enable this if you want to remove version from scripts."
-msgstr ""
-
-#: admin/settings/settings-fields.php:254
-msgid ""
-"Enter comma separated list of file names (stylesheet/script files) to "
-"exclude them from version removal process. Version info will be kept for "
-"these files."
-msgstr ""
-
-#: admin/settings/settings-fields.php:266
-#: admin/settings/settings-fields.php:391
-#: admin/settings/settings-fields.php:413
-#: admin/settings/settings-fields.php:523
-#: admin/settings/settings-fields.php:545 admin/settings/settings-page.php:25
-msgid "Disable"
-msgstr ""
-
-#: admin/settings/settings-fields.php:267
-msgid "Async Loading"
-msgstr ""
-
-#: admin/settings/settings-fields.php:268
-msgid "Defer Loding"
-msgstr ""
-
-#: admin/settings/settings-fields.php:269
-msgid "Async & Defer Loading"
-msgstr ""
-
-#: admin/settings/settings-fields.php:278
-msgid ""
-"Select the Javascript files loading method from here. It will increase your "
-"pagespeed."
-msgstr ""
-
-#: admin/settings/settings-fields.php:284
-msgid ""
-"Enter comma separated list of script file names to exclude them from defer. "
-"These scripts will be loaded as normal."
-msgstr ""
-
-#: admin/settings/settings-fields.php:296
-msgid "Do Nothing"
-msgstr ""
-
-#: admin/settings/settings-fields.php:297
-msgid "Only CSS Link ID"
-msgstr ""
-
-#: admin/settings/settings-fields.php:298
-msgid "Only CSS Link Media"
-msgstr ""
-
-#: admin/settings/settings-fields.php:299
-msgid "Link Id & Media Both"
-msgstr ""
-
-#: admin/settings/settings-fields.php:308
-msgid "Select what you want to remove from style tags."
-msgstr ""
-
-#: admin/settings/settings-fields.php:320
-msgid ""
-"Enable this if you want to enable PHP execution in Header and Footer Code."
-msgstr ""
-
-#: admin/settings/settings-fields.php:326
-msgid "Write code here which you want to add in wordpress header."
-msgstr ""
-
-#: admin/settings/settings-fields.php:327
-msgid ""
-"These codes will be printed in the <code>&lt;head&gt;</code> section. You "
-"can over-ride or disable above codes from individual post edit screen."
-msgstr ""
-
-#: admin/settings/settings-fields.php:334
-#: admin/settings/settings-fields.php:356
-msgid ""
-"Higher number = ealier output | Lower number = later output | Default = 10"
-msgstr ""
-
-#: admin/settings/settings-fields.php:341
-msgid "Write code here which you want to add in right after body tag."
-msgstr ""
-
-#: admin/settings/settings-fields.php:342
-msgid ""
-"These codes will be printed right after <code>&lt;body&gt;</code> tag. You "
-"can over-ride or disable above codes from individual post edit screen. It "
-"will work if your theme supports <code>wp_body_open()</code>"
-msgstr ""
-
-#: admin/settings/settings-fields.php:348
-msgid "Write code here which you want to add in wordpress footer."
-msgstr ""
-
-#: admin/settings/settings-fields.php:349
-msgid ""
-"These codes will be printed above the <code>&lt;/body&gt;</code> tag. You "
-"can over-ride or disable above codes from individual post edit screen."
-msgstr ""
-
-#: admin/settings/settings-fields.php:362
-msgid "Write code here which you want to add in amp header."
-msgstr ""
-
-#: admin/settings/settings-fields.php:368
-msgid "Write code here which you want to add in amp footer."
-msgstr ""
-
-#: admin/settings/settings-fields.php:374
-msgid "Write code here which you want to add as amp css code."
-msgstr ""
-
-#: admin/settings/settings-fields.php:390
-#: admin/settings/settings-fields.php:412
-#: admin/settings/settings-fields.php:522
-#: admin/settings/settings-fields.php:544
-msgid "Enable"
-msgstr ""
-
-#: admin/settings/settings-fields.php:400
-msgid "Enable this if you also want to minify html code of your website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:422
-msgid "Enable this if you also want to minify js code of your website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:434
-#: admin/settings/settings-fields.php:456
-#: admin/settings/settings-fields.php:478
-#: admin/settings/settings-fields.php:500
-msgid "Yes"
-msgstr ""
-
-#: admin/settings/settings-fields.php:435
-#: admin/settings/settings-fields.php:457
-#: admin/settings/settings-fields.php:479
-#: admin/settings/settings-fields.php:501
-msgid "No"
-msgstr ""
-
-#: admin/settings/settings-fields.php:444
-msgid ""
-"Enable this if you also want to remove all html, css and js comments from "
-"your website code."
-msgstr ""
-
-#: admin/settings/settings-fields.php:466
-msgid ""
-"Enable this if you also want to remove XHTML closing tags from HTML5 void "
-"elements from your website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:488
-msgid ""
-"Enable this if you also want to remove Remove relative domain from internal "
-"URLs from your website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:510
-msgid ""
-"Enable this if you also want to remove remove schemes (HTTP: and HTTPS:) "
-"from all URLs of your website. It will also fix the mixed content warning."
-msgstr ""
-
-#: admin/settings/settings-fields.php:532
-msgid ""
-"Enable support for multi-byte UTF-8 encoding this if you see any odd "
-"characters on your website."
-msgstr ""
-
-#: admin/settings/settings-fields.php:554
-msgid ""
-"Enable this if you also want to minify code for logged in users of your "
-"website."
-msgstr ""
-
-#: admin/settings/settings-loader.php:15
-msgid "Remove WP Generator Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:16
-msgid "Remove WP Manifest Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:17
-msgid "Remove All Feed Meta Tags:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:18
-msgid "Remove All RSD Links Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:19
-msgid "Remove Shortlinks Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:20
-msgid "Remove Adjacent Links Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:21
-msgid "Remove Viewport Meta Tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:22
-msgid "Remove jQuery Migrate Output:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:23
-msgid "Remove HTML Comments:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:26
-msgid "Disable WP Feed Fuctionality:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:27
-msgid "Disable Auto DNS Prefetch:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:28
-msgid "Disable XML-RPC Fuctionality:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:29
-msgid "Disable WP JSON and Rest API:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:32
-msgid "Disable User Enumeration:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:33
-msgid "Enable No-Sniff Header:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:34
-msgid "Enable XSS-Protection Header:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:35
-msgid "Unset X-Powered-by Header:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:36
-msgid "Enable Iframe Protection Header:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:37
-msgid "Enable HSTS Security Policy:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:40
-msgid "Remove Version from Stylesheet:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:41
-msgid "Remove Version from Script:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:42
-msgid "Enter Stylesheet/Script file names:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:43
-msgid "Enable Defer/Async JS Support:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:44
-msgid "Enter Script Names to Exclude:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:45
-msgid "Disable CSS Link or Media:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:48
-msgid "Enable PHP Code Execution:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:49
-msgid "Site-wide WP Header Code:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:50
-msgid "Site-wide Header Code Priority:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:51
-msgid "Code Right After Body tag:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:52
-msgid "Site-wide WP Footer Code:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:53
-msgid "Site-wide Footer Code Priority:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:54
-msgid "Site-wide AMP Header Code"
-msgstr ""
-
-#: admin/settings/settings-loader.php:55
-msgid "Site-wide AMP Footer Code:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:56
-msgid "Site-wide AMP CSS Code:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:59
-msgid "Enable HTML Minification:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:60
-msgid "Enable Inline JS Minification:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:61
-msgid "Remove HTML JS CSS Comments:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:62
-msgid "Remove XHTML Closing Tags:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:63
-msgid "Remove URL Relative Domain:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:64
-msgid "Remove HTTP(S) from URLs:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:65
-msgid "Multi-byte UTF-8 Encoding:"
-msgstr ""
-
-#: admin/settings/settings-loader.php:66
-msgid "Minification for Logged in Users:"
-msgstr ""
-
-#: admin/settings/settings-page.php:17
-msgid ""
-"The Easy Header Footer Plugin for WordPress. Customize WP Header and Footer "
-"very easily."
-msgstr ""
-
-#: admin/settings/settings-page.php:19
-msgid "Please rate 5 stars if you like Easy Header Footer"
-msgstr ""
-
-#: admin/settings/settings-page.php:19
-msgid "Rate 5 stars"
-msgstr ""
-
-#: admin/settings/settings-page.php:20
-msgid "Tweet about Easy Header Footer"
-msgstr ""
-
-#: admin/settings/settings-page.php:24
-msgid "WP Meta"
-msgstr ""
-
-#: admin/settings/settings-page.php:26
-msgid "Security"
-msgstr ""
-
-#: admin/settings/settings-page.php:27
-msgid "Script"
-msgstr ""
-
-#: admin/settings/settings-page.php:28
-msgid "Header & Footer"
-msgstr ""
-
-#: admin/settings/settings-page.php:29
-msgid "Minify"
-msgstr ""
-
-#: admin/settings/settings-page.php:30
-msgid "Tools"
-msgstr ""
-
-#: admin/settings/settings-page.php:51
-msgid "WP Meta Options"
-msgstr ""
-
-#: admin/settings/settings-page.php:56 admin/settings/settings-page.php:67
-#: admin/settings/settings-page.php:80 admin/settings/settings-page.php:91
-#: admin/settings/settings-page.php:102 admin/settings/settings-page.php:113
-#: admin/settings/settings-page.php:198
-msgid "Save Settings"
-msgstr ""
-
-#: admin/settings/settings-page.php:62
-msgid "Disable Options"
-msgstr ""
-
-#: admin/settings/settings-page.php:73
-msgid "Security Options"
-msgstr ""
-
-#: admin/settings/settings-page.php:78
-msgid "Important Note:"
-msgstr ""
-
-#: admin/settings/settings-page.php:78
-msgid ""
-"Use 'Enable HSTS Security Policy' option if you have a valid SSL for the "
-"website. If you remove HTTPS before disabling HSTS your website will become "
-"inaccessible to visitors for up to the max-age you have set or until you "
-"support HTTPS again."
-msgstr ""
-
-#: admin/settings/settings-page.php:79
-msgid "Read more"
-msgstr ""
-
-#: admin/settings/settings-page.php:86
-msgid "Script Options"
-msgstr ""
-
-#: admin/settings/settings-page.php:97
-msgid "Header & Footer Code"
-msgstr ""
-
-#: admin/settings/settings-page.php:108
-msgid "Minify Options"
-msgstr ""
-
-#: admin/settings/settings-page.php:117
-msgid "Please wait..."
-msgstr ""
-
-#: admin/settings/settings-page.php:121
-msgid "Settings Saved Successfully!"
-msgstr ""
-
-#: admin/settings/settings-page.php:128
-msgid "Plugin Tools"
-msgstr ""
-
-#: admin/settings/settings-page.php:132 admin/settings/settings-page.php:138
-msgid "Export Settings"
-msgstr ""
-
-#: admin/settings/settings-page.php:133
-msgid ""
-"Export the plugin settings for this site as a .json file. This allows you to "
-"easily import the configuration into another site."
-msgstr ""
-
-#: admin/settings/settings-page.php:142 admin/settings/settings-page.php:149
-msgid "Import Settings"
-msgstr ""
-
-#: admin/settings/settings-page.php:143
-msgid ""
-"Import the plugin settings from a .json file. This file can be obtained by "
-"exporting the settings on another site using the form above."
-msgstr ""
-
-#: admin/settings/settings-page.php:153 admin/settings/settings-page.php:159
-msgid "Reset Settings"
-msgstr ""
-
-#: admin/settings/settings-page.php:154
-msgid ""
-"Resetting will delete all custom options to the default settings of the "
-"plugin in your database."
-msgstr ""
-
-#: admin/settings/settings-page.php:179
-msgid "Custom"
-msgstr ""
-
-#: admin/settings/settings-page.php:181 admin/settings/settings-page.php:183
-msgid "Buy me a coffee!"
-msgstr ""
-
-#: admin/settings/settings-page.php:184
-#, php-format
-msgid ""
-"Thank you for using %s. If you found the plugin useful buy me a coffee! Your "
-"donation will motivate and make me happy for all the efforts. You can donate "
-"via PayPal."
-msgstr ""
-
-#: admin/settings/settings-page.php:192
-msgid "Saving..."
-msgstr ""
-
-#: admin/settings/settings-page.php:221
-msgid "My Other Plugins!"
-msgstr ""
-
-#: admin/settings/settings-page.php:227
-msgid ""
-"Display last update date and time on frontend with 'dateModified' Schema "
-"Markup."
-msgstr ""
-
-#: admin/settings/settings-page.php:235
-msgid ""
-"Ultimate Facebook Comment Solution with instant email notification for any "
-"WordPress Website."
-msgstr ""
-
-#: admin/settings/settings-page.php:243
-msgid ""
-"Add any page extension like .html, .php, .aspx, .htm, .asp, .shtml only to "
-"pages."
-msgstr ""
-
-#: admin/settings/settings-page.php:251
-msgid ""
-"Simple Posts Ticker is a small tool that shows your most recent posts in a "
-"marquee style."
-msgstr ""
-
-#: admin/settings/settings-page.php:259
-msgid ""
-"This plugin helps to easily login or register to wordpress by using SMS on "
-"Phone or WhatsApp or Email Verification without any password."
-msgstr ""
-
-#: admin/settings/settings-page.php:267
-msgid "Automatically republish you old evergreen content to grab better SEO."
-msgstr ""
-
-#: admin/settings/tools.php:50
-msgid ""
-"<strong>Settings import failed:</strong> Please upload a valid .json file to "
-"import settings in this website."
-msgstr ""
-
-#: admin/settings/tools.php:54
-msgid ""
-"<strong>Settings import failed:</strong> Please upload a file to import."
-msgstr ""
-
-#: admin/settings/tools.php:61
-msgid "Success! Plugin Settings has been imported successfully."
-msgstr ""
-
-#: admin/settings/tools.php:84
-msgid "Success! Plugin Settings reset successfully."
-msgstr ""
-
-#: includes/disable-settings.php:74
-msgid "REST API restricted to only authenticated users."
-msgstr ""
-
-#: remove-wp-meta-tags.php:78
-#, php-format
-msgid ""
-"Thanks for installing %1$s v%2$s plugin. Click <a href=\"%3$s\">here</a> to "
-"configure plugin settings."
-msgstr ""
-
-#: remove-wp-meta-tags.php:134
-msgid "Settings"
-msgstr ""
-
-#: remove-wp-meta-tags.php:143
-msgid "Support"
-msgstr ""
-
-#: remove-wp-meta-tags.php:144
-msgid "Donate"
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Easy Header Footer - Speedup, Security and Minify"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-23T15:37:31+00:00\n"
+"Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
+"X-Domain: remove-wp-meta-tags\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: remove-wp-meta-tags.php:3
+msgid "Easy Header Footer - Header and Footer Code, Security Headers & Minify"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: remove-wp-meta-tags.php:4
 msgid "https://wordpress.org/plugins/remove-wp-meta-tags/"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"It is a very lightweight plugin for customize wordpress header, add custom "
-"code and enable, disable or remove the unwanted meta tags and links from the "
-"source code."
+#. Description of the plugin
+#: remove-wp-meta-tags.php:5
+msgid "Insert header, body and footer code such as Google Analytics or Meta Pixel. Clean up the head, add security headers, minify HTML and defer scripts."
 msgstr ""
 
-#. Author of the plugin/theme
+#. Author of the plugin
+#: remove-wp-meta-tags.php:9
 msgid "Sayan Datta"
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://sayandatta.com"
+#. Author URI of the plugin
+#: remove-wp-meta-tags.php:10
+msgid "https://www.sayandatta.co.in"
+msgstr ""
+
+#: inc/Admin/Fields.php:165
+msgid "You cannot turn this on: it needs an administrator who can add unfiltered HTML, and file editing must not be turned off in wp-config.php."
+msgstr ""
+
+#: inc/Admin/Fields.php:166
+msgid "You cannot change this code. Your user account is not allowed to add unfiltered HTML."
+msgstr ""
+
+#: inc/Admin/Fields.php:168
+msgid "The PHP in this code is not approved, so it does not run. A super admin can approve it: read the code, turn Run PHP Code off and save, then turn it on and save again."
+msgstr ""
+
+#: inc/Admin/Fields.php:170
+msgid "You opened this page without HTTPS, so your site may not be ready for this."
+msgstr ""
+
+#: inc/Admin/Layout.php:37
+msgid "Header & Footer"
+msgstr ""
+
+#: inc/Admin/Layout.php:41
+msgid "Site-wide Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:42
+msgid "Printed on every page of your site. Use it for analytics, tracking pixels, fonts, meta tags and custom CSS. To use PHP, see the Advanced tab."
+msgstr ""
+
+#: inc/Admin/Layout.php:45
+#: inc/Admin/MetaBox.php:76
+msgid "Header Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:46
+msgid "Printed before </head>. Add tags such as <script>, <style> or <meta>."
+msgstr ""
+
+#: inc/Admin/Layout.php:49
+msgid "Header Code Priority"
+msgstr ""
+
+#: inc/Admin/Layout.php:50
+msgid "A lower number prints the code earlier in the header. Default: 10."
+msgstr ""
+
+#: inc/Admin/Layout.php:53
+#: inc/Admin/MetaBox.php:77
+msgid "Body Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:54
+msgid "Printed right after <body>. Your theme must support it, as most current themes do."
+msgstr ""
+
+#: inc/Admin/Layout.php:57
+#: inc/Admin/MetaBox.php:78
+msgid "Footer Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:58
+msgid "Printed before </body>."
+msgstr ""
+
+#: inc/Admin/Layout.php:61
+msgid "Footer Code Priority"
+msgstr ""
+
+#: inc/Admin/Layout.php:62
+msgid "A higher number prints the code later in the footer. Default: 10."
+msgstr ""
+
+#: inc/Admin/Layout.php:67
+msgid "AMP Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:68
+msgid "Printed on the pages of the AMP plugin in its Reader mode."
+msgstr ""
+
+#: inc/Admin/Layout.php:71
+msgid "AMP Header Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:72
+msgid "Printed before </head> on AMP pages."
+msgstr ""
+
+#: inc/Admin/Layout.php:75
+msgid "AMP Footer Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:76
+msgid "Printed before </body> on AMP pages."
+msgstr ""
+
+#: inc/Admin/Layout.php:79
+msgid "AMP CSS"
+msgstr ""
+
+#: inc/Admin/Layout.php:80
+msgid "CSS rules only, without a <style> tag."
+msgstr ""
+
+#: inc/Admin/Layout.php:87
+msgid "Head Cleanup"
+msgstr ""
+
+#: inc/Admin/Layout.php:91
+msgid "Tags in the Page Head"
+msgstr ""
+
+#: inc/Admin/Layout.php:92
+msgid "Remove tags most sites do not need. Your visitors will not see a difference."
+msgstr ""
+
+#: inc/Admin/Layout.php:95
+msgid "Remove Generator Tags"
+msgstr ""
+
+#: inc/Admin/Layout.php:96
+msgid "They show the version of WordPress and of plugins such as WooCommerce, WPBakery, WPML and LayerSlider."
+msgstr ""
+
+#: inc/Admin/Layout.php:99
+msgid "Remove RSD Link"
+msgstr ""
+
+#: inc/Admin/Layout.php:100
+msgid "Used by old blogging apps to find XML-RPC."
+msgstr ""
+
+#: inc/Admin/Layout.php:103
+msgid "Remove Windows Live Writer Link"
+msgstr ""
+
+#: inc/Admin/Layout.php:104
+msgid "For an editor that no longer exists. WordPress 6.3 and later do not add it."
+msgstr ""
+
+#: inc/Admin/Layout.php:107
+msgid "Remove Shortlink"
+msgstr ""
+
+#: inc/Admin/Layout.php:108
+msgid "The ?p=123 address of each post, in the page and in its headers."
+msgstr ""
+
+#: inc/Admin/Layout.php:111
+msgid "Remove Feed Links"
+msgstr ""
+
+#: inc/Admin/Layout.php:112
+msgid "Readers no longer find your feeds by themselves, but the feeds still work. To turn them off, use the Features tab."
+msgstr ""
+
+#: inc/Admin/Layout.php:115
+msgid "Remove DNS Prefetch Hints"
+msgstr ""
+
+#: inc/Admin/Layout.php:116
+msgid "They connect the browser to other sites early. Only the ones WordPress adds are removed."
+msgstr ""
+
+#: inc/Admin/Layout.php:119
+msgid "Remove Previous and Next Links"
+msgstr ""
+
+#: inc/Admin/Layout.php:120
+msgid "Links to the posts before and after the current one. WordPress 5.6 and later do not add them, but some themes do."
+msgstr ""
+
+#: inc/Admin/Layout.php:125
+msgid "Viewport Tag"
+msgstr ""
+
+#: inc/Admin/Layout.php:126
+msgid "This tag makes your site fit the screen of a phone. Leave it, unless your theme prints it twice."
+msgstr ""
+
+#: inc/Admin/Layout.php:129
+msgid "Remove Viewport Tag"
+msgstr ""
+
+#: inc/Admin/Layout.php:130
+msgid "Not recommended: phones then show the desktop layout. Add your own tag as Header Code."
+msgstr ""
+
+#: inc/Admin/Layout.php:137
+msgid "Features"
+msgstr ""
+
+#: inc/Admin/Layout.php:141
+msgid "WordPress Features"
+msgstr ""
+
+#: inc/Admin/Layout.php:142
+msgid "Turn off what your site does not use."
+msgstr ""
+
+#: inc/Admin/Layout.php:145
+msgid "Disable Feeds"
+msgstr ""
+
+#: inc/Admin/Layout.php:146
+msgid "All RSS and Atom addresses answer \"404 Not Found\". Podcasts and newsletter tools need feeds."
+msgstr ""
+
+#: inc/Admin/Layout.php:149
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: inc/Admin/Layout.php:150
+msgid "Stops remote logins and pingbacks through xmlrpc.php. Jetpack and old mobile apps need it."
+msgstr ""
+
+#: inc/Admin/Layout.php:153
+msgid "Disable REST API for Visitors"
+msgstr ""
+
+#: inc/Admin/Layout.php:154
+msgid "Only logged-in users can use it. Contact forms, shop carts and Jetpack often need it for visitors, so test your site after you turn this on."
+msgstr ""
+
+#: inc/Admin/Layout.php:161
+msgid "Security"
+msgstr ""
+
+#: inc/Admin/Layout.php:165
+msgid "Usernames"
+msgstr ""
+
+#: inc/Admin/Layout.php:166
+msgid "Attackers collect usernames before they guess passwords."
+msgstr ""
+
+#: inc/Admin/Layout.php:169
+msgid "Hide Usernames from Visitors"
+msgstr ""
+
+#: inc/Admin/Layout.php:170
+msgid "Blocks ?author=1 addresses, the user list of the REST API and the user sitemap."
+msgstr ""
+
+#: inc/Admin/Layout.php:175
+msgid "Security Headers"
+msgstr ""
+
+#: inc/Admin/Layout.php:176
+msgid "Instructions your site sends to browsers with each page. Caching plugins may need their cache cleared before you see a change."
+msgstr ""
+
+#: inc/Admin/Layout.php:179
+msgid "No-Sniff Header"
+msgstr ""
+
+#: inc/Admin/Layout.php:180
+msgid "Stops browsers from guessing the type of a file. Safe for every site."
+msgstr ""
+
+#: inc/Admin/Layout.php:183
+msgid "Frame Protection"
+msgstr ""
+
+#: inc/Admin/Layout.php:184
+msgid "Decides which sites can show your pages in a frame. Stops clickjacking."
+msgstr ""
+
+#: inc/Admin/Layout.php:187
+msgid "Who Can Frame Your Site"
+msgstr ""
+
+#: inc/Admin/Layout.php:191
+msgid "Allowed Sites"
+msgstr ""
+
+#: inc/Admin/Layout.php:192
+msgid "Addresses separated by spaces, for example https://example.com. Your own site is always allowed."
+msgstr ""
+
+#: inc/Admin/Layout.php:197
+msgid "Remove X-Powered-By"
+msgstr ""
+
+#: inc/Admin/Layout.php:198
+msgid "This header shows your PHP version."
+msgstr ""
+
+#: inc/Admin/Layout.php:201
+msgid "XSS Protection Header"
+msgstr ""
+
+#: inc/Admin/Layout.php:202
+msgid "Obsolete: current browsers ignore it. Turn it on only when a security scan asks for it."
+msgstr ""
+
+#: inc/Admin/Layout.php:207
+msgid "HTTPS Only (HSTS)"
+msgstr ""
+
+#: inc/Admin/Layout.php:208
+msgid "Tells browsers to open your site only over HTTPS. If HTTPS stops working later, visitors are locked out until the period ends."
+msgstr ""
+
+#: inc/Admin/Layout.php:211
+msgid "HSTS Header"
+msgstr ""
+
+#: inc/Admin/Layout.php:212
+msgid "Sent only on HTTPS pages. Turn it on when HTTPS works on your whole site."
+msgstr ""
+
+#: inc/Admin/Layout.php:215
+msgid "Period"
+msgstr ""
+
+#: inc/Admin/Layout.php:216
+msgid "How long browsers remember it. Start with one month."
+msgstr ""
+
+#: inc/Admin/Layout.php:220
+msgid "Options"
+msgstr ""
+
+#: inc/Admin/Layout.php:221
+msgid "Preload lists need subdomains, preload and a period of 12 months."
+msgstr ""
+
+#: inc/Admin/Layout.php:229
+msgid "Scripts & Styles"
+msgstr ""
+
+#: inc/Admin/Layout.php:233
+msgid "File Versions"
+msgstr ""
+
+#: inc/Admin/Layout.php:234
+msgid "WordPress adds ?ver= to the address of scripts and stylesheets. Without it, visitors may keep an old file after an update until their browser cache ends."
+msgstr ""
+
+#: inc/Admin/Layout.php:237
+msgid "Remove Version from Stylesheets"
+msgstr ""
+
+#: inc/Admin/Layout.php:240
+msgid "Remove Version from Scripts"
+msgstr ""
+
+#: inc/Admin/Layout.php:243
+msgid "Files to Skip"
+msgstr ""
+
+#: inc/Admin/Layout.php:244
+msgid "File names separated by commas, for example style.css, main.js. Their version stays."
+msgstr ""
+
+#: inc/Admin/Layout.php:250
+msgid "Script Loading"
+msgstr ""
+
+#: inc/Admin/Layout.php:251
+msgid "Let the page appear before scripts are loaded."
+msgstr ""
+
+#: inc/Admin/Layout.php:254
+msgid "Load Scripts"
+msgstr ""
+
+#: inc/Admin/Layout.php:255
+msgid "Defer keeps the order of scripts and is the safer choice. Async does not, and can break scripts that need jQuery."
+msgstr ""
+
+#: inc/Admin/Layout.php:258
+msgid "Scripts to Skip"
+msgstr ""
+
+#: inc/Admin/Layout.php:259
+msgid "File names or script handles separated by commas, for example jquery.min.js. They load as usual."
+msgstr ""
+
+#: inc/Admin/Layout.php:265
+msgid "jQuery Migrate"
+msgstr ""
+
+#: inc/Admin/Layout.php:266
+msgid "WordPress loads this script for themes and plugins made for old versions of jQuery."
+msgstr ""
+
+#: inc/Admin/Layout.php:269
+msgid "Remove jQuery Migrate"
+msgstr ""
+
+#: inc/Admin/Layout.php:270
+msgid "If a slider, menu or form stops working, turn this off."
+msgstr ""
+
+#: inc/Admin/Layout.php:275
+msgid "Stylesheet Tags"
+msgstr ""
+
+#: inc/Admin/Layout.php:276
+msgid "The <link> tags WordPress prints for stylesheets."
+msgstr ""
+
+#: inc/Admin/Layout.php:279
+msgid "Clean Up Stylesheet Tags"
+msgstr ""
+
+#: inc/Admin/Layout.php:280
+msgid "Removes attributes browsers do not need. Only media=\"all\" is removed; other media values change the design."
+msgstr ""
+
+#: inc/Admin/Layout.php:287
+msgid "Minify"
+msgstr ""
+
+#: inc/Admin/Layout.php:291
+msgid "HTML Minification"
+msgstr ""
+
+#: inc/Admin/Layout.php:292
+msgid "Makes pages smaller by removing spaces and comments. If you use a caching plugin that minifies HTML, use only one of the two."
+msgstr ""
+
+#: inc/Admin/Layout.php:295
+msgid "Minify HTML"
+msgstr ""
+
+#: inc/Admin/Layout.php:296
+msgid "Also minifies the CSS inside the page."
+msgstr ""
+
+#: inc/Admin/Layout.php:299
+msgid "Minify for Logged-in Users"
+msgstr ""
+
+#: inc/Admin/Layout.php:303
+msgid "Minify Inline JavaScript"
+msgstr ""
+
+#: inc/Admin/Layout.php:304
+msgid "Scripts inside the page. Script files do not change."
+msgstr ""
+
+#: inc/Admin/Layout.php:308
+msgid "Remove Comments"
+msgstr ""
+
+#: inc/Admin/Layout.php:309
+msgid "From the HTML and from the CSS and JavaScript inside the page. Conditional comments and license comments (/*!) stay."
+msgstr ""
+
+#: inc/Admin/Layout.php:313
+msgid "Remove Closing Slashes"
+msgstr ""
+
+#: inc/Admin/Layout.php:314
+msgid "Writes <br /> as <br>."
+msgstr ""
+
+#: inc/Admin/Layout.php:320
+msgid "Addresses in the Page"
+msgstr ""
+
+#: inc/Admin/Layout.php:321
+msgid "Changes to the links and files of the minified page."
+msgstr ""
+
+#: inc/Admin/Layout.php:324
+msgid "Shorten Internal Links"
+msgstr ""
+
+#: inc/Admin/Layout.php:325
+msgid "Writes https://your-site.com/page/ as /page/. Canonical and social media tags keep the full address."
+msgstr ""
+
+#: inc/Admin/Layout.php:329
+msgid "Load http:// Files over HTTPS"
+msgstr ""
+
+#: inc/Admin/Layout.php:330
+msgid "Removes \"http:\" from images, scripts and stylesheets, which fixes mixed content warnings. Links do not change."
+msgstr ""
+
+#: inc/Admin/Layout.php:336
+msgid "HTML Comments"
+msgstr ""
+
+#: inc/Admin/Layout.php:337
+msgid "For sites that do not minify HTML. When Minify HTML is on, Remove Comments above does the same and more."
+msgstr ""
+
+#: inc/Admin/Layout.php:340
+msgid "Remove HTML Comments"
+msgstr ""
+
+#: inc/Admin/Layout.php:341
+msgid "Removes the comments plugins and themes add to the page. Conditional comments stay."
+msgstr ""
+
+#: inc/Admin/Layout.php:348
+msgid "Advanced"
+msgstr ""
+
+#: inc/Admin/Layout.php:352
+msgid "PHP in Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:353
+msgid "For developers. Lets the code of the Header & Footer tab, and of single posts, contain PHP."
+msgstr ""
+
+#: inc/Admin/Layout.php:356
+msgid "Run PHP Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:357
+msgid "PHP between <?php and ?> runs on every page view. Only code saved by an administrator runs. While this is off, PHP is removed from the page."
+msgstr ""
+
+#: inc/Admin/Layout.php:362
+msgid "Plugin Data"
+msgstr ""
+
+#: inc/Admin/Layout.php:363
+msgid "What happens to your data when you delete this plugin."
+msgstr ""
+
+#: inc/Admin/Layout.php:366
+msgid "Delete Data on Uninstall"
+msgstr ""
+
+#: inc/Admin/Layout.php:367
+msgid "Deletes all settings and the code of single posts when you delete the plugin. Leave it off to keep them."
+msgstr ""
+
+#: inc/Admin/Layout.php:391
+msgid "Only my own site"
+msgstr ""
+
+#: inc/Admin/Layout.php:392
+msgid "Nobody"
+msgstr ""
+
+#: inc/Admin/Layout.php:393
+msgid "My site and the sites below"
+msgstr ""
+
+#: inc/Admin/Layout.php:396
+msgid "This domain only"
+msgstr ""
+
+#: inc/Admin/Layout.php:397
+msgid "This domain, with preload"
+msgstr ""
+
+#: inc/Admin/Layout.php:398
+msgid "Include subdomains"
+msgstr ""
+
+#: inc/Admin/Layout.php:399
+msgid "Include subdomains, with preload"
+msgstr ""
+
+#: inc/Admin/Layout.php:402
+msgid "1 month"
+msgstr ""
+
+#: inc/Admin/Layout.php:403
+msgid "2 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:404
+msgid "3 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:405
+msgid "4 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:406
+msgid "5 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:407
+msgid "6 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:408
+msgid "12 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:411
+msgid "Normal"
+msgstr ""
+
+#: inc/Admin/Layout.php:412
+msgid "Defer"
+msgstr ""
+
+#: inc/Admin/Layout.php:413
+msgid "Async"
+msgstr ""
+
+#: inc/Admin/Layout.php:414
+msgid "Async and defer"
+msgstr ""
+
+#: inc/Admin/Layout.php:417
+msgid "Keep all attributes"
+msgstr ""
+
+#: inc/Admin/Layout.php:418
+msgid "Remove id"
+msgstr ""
+
+#: inc/Admin/Layout.php:419
+msgid "Remove media"
+msgstr ""
+
+#: inc/Admin/Layout.php:420
+msgid "Remove id and media"
+msgstr ""
+
+#: inc/Admin/MetaBox.php:64
+#: inc/Admin/SettingsPage.php:68
+#: inc/Admin/SettingsPage.php:69
+msgid "Easy Header Footer"
+msgstr ""
+
+#: inc/Admin/MetaBox.php:76
+msgid "Do not print the site-wide header code here"
+msgstr ""
+
+#: inc/Admin/MetaBox.php:77
+msgid "Do not print the site-wide body code here"
+msgstr ""
+
+#: inc/Admin/MetaBox.php:78
+msgid "Do not print the site-wide footer code here"
+msgstr ""
+
+#: inc/Admin/MetaBox.php:81
+msgid "This code is printed only on this page, after the site-wide code."
+msgstr ""
+
+#: inc/Admin/MetaBox.php:93
+msgid "This code contains PHP that is not approved, so it does not run. Older versions let authors add PHP here."
+msgstr ""
+
+#: inc/Admin/MetaBox.php:95
+msgid "I have read the code. Let its PHP run."
+msgstr ""
+
+#: inc/Admin/Notices.php:98
+msgid "The settings were imported."
+msgstr ""
+
+#: inc/Admin/Notices.php:99
+msgid "The settings were imported, except some code that is not allowed."
+msgstr ""
+
+#: inc/Admin/Notices.php:100
+msgid "Nothing was imported. Choose a .json file exported from this plugin, or paste its contents."
+msgstr ""
+
+#: inc/Admin/Notices.php:101
+msgid "All settings are back to their defaults."
+msgstr ""
+
+#: inc/Admin/Notices.php:121
+msgid "Easy Header Footer is active. Nothing changes on your site until you turn something on."
+msgstr ""
+
+#: inc/Admin/Notices.php:123
+msgid "Open the settings"
+msgstr ""
+
+#: inc/Admin/Notices.php:157
+msgid "You have used Easy Header Footer for more than a week. If it helps you, please leave a review on WordPress.org."
+msgstr ""
+
+#: inc/Admin/Notices.php:158
+msgid "Write a review"
+msgstr ""
+
+#: inc/Admin/Notices.php:159
+msgid "I already did"
+msgstr ""
+
+#: inc/Admin/Notices.php:161
+msgid "Easy Header Footer is free. If it is useful to you, a donation supports its development."
+msgstr ""
+
+#: inc/Admin/Notices.php:162
+#: inc/Admin/PluginLinks.php:58
+msgid "Donate"
+msgstr ""
+
+#: inc/Admin/Notices.php:163
+msgid "Do not ask again"
+msgstr ""
+
+#: inc/Admin/Notices.php:172
+msgid "Maybe later"
+msgstr ""
+
+#: inc/Admin/PluginLinks.php:37
+msgid "Settings"
+msgstr ""
+
+#: inc/Admin/PluginLinks.php:56
+#: templates/settings.php:52
+#: templates/settings.php:273
+msgid "Documentation"
+msgstr ""
+
+#: inc/Admin/PluginLinks.php:57
+#: templates/settings.php:53
+msgid "Support"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:106
+#: inc/Admin/Tools.php:84
+#: inc/Admin/Tools.php:206
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:114
+msgid "Changes saved."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:121
+msgid "Saved, but some code was not changed: you are not allowed to add PHP."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:167
+msgid "Saving…"
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:168
+msgid "You have unsaved changes."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:169
+msgid "That did not work. Reload the page and try again."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:170
+msgid "Copied."
+msgstr ""
+
+#: inc/Admin/SettingsPage.php:171
+msgid "Your browser blocked the clipboard. Use Export Settings instead."
+msgstr ""
+
+#: inc/Admin/Tools.php:159
+msgid "Header"
+msgstr ""
+
+#: inc/Admin/Tools.php:160
+msgid "Body"
+msgstr ""
+
+#: inc/Admin/Tools.php:161
+msgid "Footer"
+msgstr ""
+
+#: inc/Frontend/Features.php:74
+msgid "Feeds are turned off on this site."
+msgstr ""
+
+#: inc/Frontend/Features.php:151
+msgid "REST API restricted to only authenticated users."
+msgstr ""
+
+#: inc/Frontend/UserEnumeration.php:98
+msgid "Sorry, you are not allowed to list users."
+msgstr ""
+
+#: templates/settings.php:24
+msgid "Tools"
+msgstr ""
+
+#: templates/settings.php:25
+msgid "Help"
+msgstr ""
+
+#: templates/settings.php:56
+msgid "Settings sections"
+msgstr ""
+
+#: templates/settings.php:64
+msgid "Easy Header Footer Settings"
+msgstr ""
+
+#: templates/settings.php:76
+msgid "Your page head"
+msgstr ""
+
+#: templates/settings.php:77
+msgid "An example. Crossed-out lines are removed."
+msgstr ""
+
+#: templates/settings.php:91
+msgid "Headers your site sends"
+msgstr ""
+
+#: templates/settings.php:92
+msgid "Added by the settings below."
+msgstr ""
+
+#: templates/settings.php:93
+msgid "None yet. Turn on a header below."
+msgstr ""
+
+#. translators: %s: keyboard shortcut, Ctrl+S or ⌘S.
+#: templates/settings.php:120
+#, php-format
+msgid "Press %s to save"
+msgstr ""
+
+#: templates/settings.php:123
+msgid "Save Changes"
+msgstr ""
+
+#: templates/settings.php:130
+msgid "Posts with Their Own Code"
+msgstr ""
+
+#: templates/settings.php:131
+msgid "Pages and posts with code in their Easy Header Footer box. Check that you know all of it: older versions also let authors add code."
+msgstr ""
+
+#: templates/settings.php:135
+msgid "No post has its own code."
+msgstr ""
+
+#: templates/settings.php:141
+msgid "Title"
+msgstr ""
+
+#: templates/settings.php:142
+msgid "Author"
+msgstr ""
+
+#: templates/settings.php:143
+msgid "Code in"
+msgstr ""
+
+#: templates/settings.php:144
+msgid "PHP"
+msgstr ""
+
+#: templates/settings.php:155
+msgid "Approved"
+msgstr ""
+
+#: templates/settings.php:157
+msgid "Not approved"
+msgstr ""
+
+#: templates/settings.php:159
+msgid "None"
+msgstr ""
+
+#: templates/settings.php:167
+msgid "PHP that is not approved does not run. To approve it, open the post, read the code, check the box below it and update the post. Only an administrator can do this."
+msgstr ""
+
+#. translators: %d: number of posts.
+#: templates/settings.php:172
+#, php-format
+msgid "Only the %d posts changed last are listed."
+msgstr ""
+
+#: templates/settings.php:182
+#: templates/settings.php:188
+msgid "Export Settings"
+msgstr ""
+
+#: templates/settings.php:183
+msgid "Download the settings as a .json file, or copy them, to use them on another site. The file holds your header and footer code, so keep it private if the code has keys in it."
+msgstr ""
+
+#: templates/settings.php:189
+msgid "Copy"
+msgstr ""
+
+#: templates/settings.php:196
+#: templates/settings.php:210
+msgid "Import Settings"
+msgstr ""
+
+#: templates/settings.php:197
+msgid "Replace all settings with ones exported from this plugin. Import only files you trust: they can add code to your site."
+msgstr ""
+
+#: templates/settings.php:203
+msgid "Settings file (.json)"
+msgstr ""
+
+#: templates/settings.php:207
+msgid "Or paste the copied settings"
+msgstr ""
+
+#: templates/settings.php:216
+msgid "Reset Settings"
+msgstr ""
+
+#: templates/settings.php:217
+msgid "Delete all settings, with your site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays."
+msgstr ""
+
+#: templates/settings.php:222
+#: templates/settings.php:229
+msgid "Reset All Settings"
+msgstr ""
+
+#: templates/settings.php:225
+msgid "Reset all settings?"
+msgstr ""
+
+#: templates/settings.php:226
+msgid "Your site-wide header, body and footer code is deleted too. Export your settings first if you may need them."
+msgstr ""
+
+#: templates/settings.php:228
+msgid "Cancel"
+msgstr ""
+
+#: templates/settings.php:238
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: templates/settings.php:239
+msgid "The documentation has more answers and explains every setting."
+msgstr ""
+
+#: templates/settings.php:243
+msgid "I saved a setting but my site did not change."
+msgstr ""
+
+#: templates/settings.php:244
+msgid "Clear the cache of your caching plugin, host or CDN. Then open the page in a private window and view its source."
+msgstr ""
+
+#: templates/settings.php:247
+msgid "How do I add Google Analytics or a tracking pixel?"
+msgstr ""
+
+#: templates/settings.php:248
+msgid "Paste the whole code, with its <script> tags, in Header Code on the Header & Footer tab and save. Some services also give you a <noscript> part: put it in Body Code."
+msgstr ""
+
+#: templates/settings.php:251
+msgid "How do I add code to one page only?"
+msgstr ""
+
+#: templates/settings.php:252
+msgid "Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code."
+msgstr ""
+
+#: templates/settings.php:255
+msgid "The Body Code does not show."
+msgstr ""
+
+#: templates/settings.php:256
+msgid "Your theme does not call wp_body_open(). Ask its author to add it, or put the code in Footer Code."
+msgstr ""
+
+#: templates/settings.php:259
+msgid "A menu, slider or form stopped working."
+msgstr ""
+
+#: templates/settings.php:260
+msgid "On the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors."
+msgstr ""
+
+#: templates/settings.php:263
+msgid "Who can add code?"
+msgstr ""
+
+#: templates/settings.php:264
+msgid "Administrators can add site-wide code. Administrators and editors can add code to single posts. On a multisite network, only super admins can add code."
+msgstr ""
+
+#: templates/settings.php:271
+msgid "Help and support"
+msgstr ""
+
+#: templates/settings.php:274
+msgid "Every feature and setting, explained step by step."
+msgstr ""
+
+#: templates/settings.php:276
+msgid "Quick start"
+msgstr ""
+
+#: templates/settings.php:277
+msgid "Settings reference"
+msgstr ""
+
+#: templates/settings.php:278
+msgid "FAQ"
+msgstr ""
+
+#: templates/settings.php:279
+msgid "Troubleshooting"
+msgstr ""
+
+#: templates/settings.php:284
+#: templates/settings.php:294
+msgid "Buy me a coffee!"
+msgstr ""
+
+#: templates/settings.php:285
+msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
+msgstr ""
+
+#: templates/settings.php:287
+msgid "Amount"
+msgstr ""
+
+#: templates/settings.php:292
+msgid "Custom"
+msgstr ""
+
+#: templates/settings.php:299
+msgid "Spread the word"
+msgstr ""
+
+#: templates/settings.php:300
+msgid "A review or a share helps others find the plugin."
+msgstr ""
+
+#: templates/settings.php:302
+msgid "Rate 5 stars"
+msgstr ""
+
+#: templates/settings.php:303
+msgid "Share on X"
+msgstr ""
+
+#: templates/settings.php:304
+msgid "Share on Facebook"
+msgstr ""
+
+#: templates/settings.php:309
+msgid "More plugins by the author"
 msgstr ""
