@@ -1,0 +1,54 @@
+{
+    "name": "iamsayan/remove-wp-meta-tags",
+    "description": "Add code to the header, body and footer of a WordPress site, clean up the page head, send security headers and minify HTML.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0",
+    "authors": [
+        {
+            "name": "Sayan Datta",
+            "email": "iamsayan@protonmail.com",
+            "homepage": "https://www.sayandatta.co.in",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/iamsayan/remove-wp-meta-tags/issues"
+    },
+    "funding": [
+        {
+            "type": "Paypal",
+            "url": "https://paypal.me/iamsayan"
+        }
+    ],
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Ehf\\": "./inc"
+        }
+    },
+    "scripts": {
+        "build": "@composer dump-autoload",
+        "tools": "@composer install --working-dir=tools",
+        "lint": "tools/vendor/bin/phpcs",
+        "fix": "tools/phpcbf.sh",
+        "analyze": "tools/vendor/bin/phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyze"
+        ],
+        "pot": "wp i18n make-pot . languages/remove-wp-meta-tags.pot --exclude=vendor,tools,docs,dist,node_modules"
+    },
+    "scripts-descriptions": {
+        "build": "Rebuild the autoloader in vendor/ after a class is added, renamed or removed.",
+        "tools": "Install phpcs, phpcbf, PHPStan and the coding standards into tools/vendor (not shipped).",
+        "lint": "Check the PHP files with phpcs.",
+        "fix": "Fix what phpcbf can fix.",
+        "analyze": "Find bugs with PHPStan.",
+        "check": "Run lint and analyze.",
+        "pot": "Regenerate languages/remove-wp-meta-tags.pot (needs WP-CLI)."
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform-check": false
+    }
+}

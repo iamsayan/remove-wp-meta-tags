@@ -1,42 +1,52 @@
 <?php
 /**
- * Runs on Uninstall of Easy Header Footer
+ * Runs when the plugin is deleted.
  *
- * @package   Easy Header Footer
- * @author    Sayan Datta
- * @license   http://www.gnu.org/licenses/gpl.html
+ * Settings and the code of posts are deleted only when "Delete Data on
+ * Uninstall" is on.
+ *
+ * @package EasyHeaderFooter
  */
 
-// Exit if accessed directly
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-// Make sure that we are uninstalling
-if ( !defined( 'WP_UNINSTALL_PLUGIN' ) ) 
-    exit();
+require_once __DIR__ . '/vendor/autoload.php';
 
-// Leave no trail
-$plugin_option = 'rm_plugin_global_settings';
+/**
+ * Delete the data of the current site.
+ */
+function ehf_uninstall_site(): void {
+	$delete_all = ( new \Ehf\Settings\Options() )->enabled( 'rm_delete_data' );
 
-if ( !is_multisite() ) {
+	foreach ( \Ehf\Admin\Notices::option_names() as $name ) {
+		delete_option( $name );
+	}
+	delete_option( \Ehf\Lifecycle::VERSION_OPTION );
+	delete_transient( \Ehf\Lifecycle::WELCOME_TRANSIENT );
 
-	$options = get_option( $plugin_option );
-    delete_option( $plugin_option );
+	if ( ! $delete_all ) {
+		return;
+	}
 
-} else { 
+	delete_option( \Ehf\Settings\Schema::OPTION );
+	foreach ( \Ehf\Support\PostCode::meta_keys() as $key ) {
+		delete_post_meta_by_key( $key );
+	}
+}
 
-	// This is a multisite
-	//
-	// @since 3.1.0
-    global $wpdb;
-	
-    $blog_ids = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
-    $original_blog_id = get_current_blog_id();
-    foreach ( $blog_ids as $blog_id ) {
-        switch_to_blog( $blog_id );
+if ( ! is_multisite() ) {
+	ehf_uninstall_site();
+	return;
+}
 
-        $options = get_option( $plugin_option );
-        delete_option( $plugin_option );
-        
-    }
-    switch_to_blog( $original_blog_id );
+$ehf_sites = get_sites(
+	array(
+		'fields' => 'ids',
+		'number' => 0,
+	)
+);
+foreach ( $ehf_sites as $ehf_site ) {
+	switch_to_blog( (int) $ehf_site );
+	ehf_uninstall_site();
+	restore_current_blog();
 }

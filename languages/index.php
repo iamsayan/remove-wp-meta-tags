@@ -1,3 +1,6 @@
 <?php
-//silence is Golden
-?>
+/**
+ * Silence is golden.
+ *
+ * @package EasyHeaderFooter
+ */

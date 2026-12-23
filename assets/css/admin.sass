@@ -1,0 +1,721 @@
+// Settings screen of Easy Header Footer.
+// Built to admin.min.css with `npm run build:css` (`npm run watch:css` rebuilds on save).
+//
+// It follows wp-admin: the admin font, its greys and the user's admin color
+// scheme (--wp-admin-theme-color), so it looks at home next to core screens.
+
+$accent: var(--wp-admin-theme-color, #2271b1)
+$accent-dark: var(--wp-admin-theme-color-darker-10, #135e96)
+$ink: #1d2327
+$muted: #50575e
+$subtle: #646970
+$line: #dcdcde
+$line-soft: #f0f0f1
+$canvas: #f0f0f1
+$surface: #fff
+$danger: #b32d2e
+$success: #00a32a
+$radius: 4px
+$label-width: 220px
+$bp-medium: 1100px
+$bp-small: 782px
+
+=focus-ring
+  outline: 2px solid transparent
+  box-shadow: 0 0 0 2px $surface, 0 0 0 4px $accent
+
+// Header: name, links and the tabs, kept in view while scrolling.
+
+#wpcontent .ehf-header
+  margin-left: -20px
+
+  @media screen and (max-width: $bp-small)
+    margin-left: -10px
+
+.ehf-header
+  position: sticky
+  top: 32px
+  z-index: 99
+  background: $surface
+  border-bottom: 1px solid $line
+
+  @media screen and (max-width: $bp-small)
+    position: static
+
+.ehf-header__bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  padding: 14px 24px 6px
+
+  @media screen and (max-width: $bp-small)
+    padding: 12px 16px 4px
+
+.ehf-brand
+  display: flex
+  align-items: center
+  gap: 10px
+  min-width: 0
+
+.ehf-brand__icon
+  width: 28px
+  height: 28px
+  font-size: 20px
+  line-height: 28px
+  text-align: center
+  color: $surface
+  background: $accent
+  border-radius: 6px
+
+.ehf-brand__name
+  font-size: 16px
+  font-weight: 600
+  color: $ink
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.ehf-brand__version
+  font-size: 11px
+  line-height: 1
+  padding: 4px 6px
+  color: $muted
+  background: $line-soft
+  border-radius: 3px
+
+.ehf-header__links
+  display: flex
+  gap: 4px
+
+.ehf-header__link
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  padding: 4px 8px
+  color: $muted
+  text-decoration: none
+  border-radius: 3px
+
+  .dashicons
+    font-size: 16px
+    width: 16px
+    height: 16px
+
+  &:hover
+    color: $accent
+    background: $line-soft
+
+  &:focus
+    +focus-ring
+
+  @media screen and (max-width: 600px)
+    font-size: 0
+    gap: 0
+
+    .dashicons
+      font-size: 18px
+      width: 18px
+      height: 18px
+
+.ehf-tabs
+  display: flex
+  gap: 4px
+  // The line under the active tab covers the border of the header. Keep this
+  // margin here: on the tabs it made the bar scroll up and down by 1px.
+  margin-bottom: -1px
+  padding: 0 16px
+  overflow-x: auto
+  overflow-y: hidden
+  scrollbar-width: none
+
+  &::-webkit-scrollbar
+    display: none
+
+  @media screen and (max-width: $bp-small)
+    padding: 0 8px
+
+.ehf-tab
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  flex: none
+  padding: 12px 10px 11px
+  font-size: 13px
+  font-weight: 500
+  color: $muted
+  text-decoration: none
+  border-bottom: 3px solid transparent
+
+  .dashicons
+    font-size: 17px
+    width: 17px
+    height: 17px
+    color: #8c8f94
+
+  &:hover
+    color: $ink
+
+    .dashicons
+      color: $ink
+
+  &:focus
+    box-shadow: none
+    outline: none
+
+  &:focus-visible
+    outline: 2px solid transparent
+    box-shadow: inset 0 0 0 2px $accent
+    border-radius: 2px
+
+  &.is-active
+    color: $ink
+    font-weight: 600
+    border-bottom-color: $accent
+
+    .dashicons
+      color: $accent
+
+// Page layout: settings on the left, help on the right.
+
+.ehf-wrap
+  margin: 24px 20px 0 0
+  max-width: 1240px
+
+  @media screen and (max-width: $bp-small)
+    margin: 16px 10px 0 0
+
+.ehf-layout
+  display: grid
+  grid-template-columns: minmax(0, 1fr) 280px
+  gap: 24px
+  align-items: start
+
+  @media screen and (max-width: $bp-medium)
+    grid-template-columns: minmax(0, 1fr)
+
+// Sections: one titled group of related settings.
+
+.ehf-section
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+  margin-bottom: 20px
+
+.ehf-section__header
+  padding: 16px 24px 14px
+  border-bottom: 1px solid $line-soft
+
+  @media screen and (max-width: $bp-small)
+    padding: 14px 16px 12px
+
+.ehf-section__title,
+.ehf-preview__title,
+.ehf-card__title
+  margin: 0
+  padding: 0
+  font-size: 14px
+  font-weight: 600
+  line-height: 1.4
+  color: $ink
+
+.ehf-section__description
+  margin: 4px 0 0
+  max-width: 68ch
+  color: $subtle
+
+.ehf-section__body
+  padding: 0 24px
+
+  @media screen and (max-width: $bp-small)
+    padding: 0 16px
+
+.ehf-section--danger
+  border-color: #e6b8b8
+
+  .ehf-section__title
+    color: $danger
+
+// Toggle switch (a styled checkbox; the input stays focusable).
+
+.ehf-toggle
+  position: relative
+  display: inline-flex
+  align-items: center
+  width: 36px
+  height: 20px
+  margin-top: 4px
+  vertical-align: middle
+  cursor: pointer
+
+.ehf-toggle__input[type="checkbox"]
+  position: absolute
+  top: 0
+  left: 0
+  width: 100%
+  height: 100%
+  margin: 0
+  opacity: 0
+  cursor: pointer
+  z-index: 1
+
+.ehf-toggle__track
+  position: relative
+  display: block
+  width: 36px
+  height: 20px
+  box-sizing: border-box
+  background: $surface
+  border: 1px solid $ink
+  border-radius: 10px
+  transition: background-color .15s ease, border-color .15s ease
+
+  &::before
+    content: ""
+    position: absolute
+    top: 3px
+    left: 3px
+    width: 12px
+    height: 12px
+    background: $ink
+    border-radius: 50%
+    transition: transform .15s ease, background-color .15s ease
+
+.ehf-toggle__input:checked + .ehf-toggle__track
+  background: $accent
+  border-color: $accent
+
+  &::before
+    background: $surface
+    transform: translateX(16px)
+
+.ehf-toggle__input:focus-visible + .ehf-toggle__track
+  +focus-ring
+
+// Help.
+
+.ehf-faq
+  padding-top: 8px
+  padding-bottom: 8px
+
+  details
+    border-top: 1px solid $line-soft
+
+    &:first-child
+      border-top: 0
+
+  summary
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 12px 0
+    font-weight: 600
+    color: $ink
+    cursor: pointer
+    list-style: none
+
+    &::-webkit-details-marker
+      display: none
+
+    // A chevron that turns when the answer is open.
+    &::before
+      content: "\f345"
+      flex: none
+      font-family: dashicons
+      font-size: 16px
+      font-weight: 400
+      color: #8c8f94
+      transition: transform .15s ease
+
+    &:hover
+      color: $accent
+
+    &:focus
+      outline: none
+
+    &:focus-visible
+      outline: 2px solid $accent
+      outline-offset: 2px
+      border-radius: 2px
+
+    code
+      font-weight: 400
+
+  details[open] > summary::before
+    transform: rotate(90deg)
+
+  details > p
+    padding-left: 24px
+
+  p
+    max-width: 72ch
+    margin: 0 0 12px
+    color: $muted
+
+  code
+    font-size: 12px
+    overflow-wrap: anywhere
+
+// Sidebar.
+
+// Stays in view while the settings scroll. The script lowers the custom property
+// when the sidebar is taller than the window, so its end can be reached.
+.ehf-sidebar
+  position: sticky
+  top: var(--ehf-sidebar-top, 138px)
+
+  @media screen and (max-width: $bp-medium)
+    position: static
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+    gap: 0 20px
+
+.ehf-card
+  margin-bottom: 20px
+  padding: 16px 20px
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+
+  p
+    margin: 6px 0 12px
+    color: $subtle
+
+.ehf-card__links
+  margin: 0
+
+  li
+    margin: 0
+
+  a
+    display: block
+    padding: 4px 0
+    text-decoration: none
+
+.ehf-card__title + .ehf-card__links
+  margin-top: 6px
+
+.ehf-credits
+  margin: 0 0 20px
+  font-size: 12px
+  color: $subtle
+
+  a
+    color: $subtle
+
+    &:hover
+      color: $accent
+
+.ehf-credits__heart
+  color: $danger
+
+.ehf-coffee
+  display: flex
+  gap: 8px
+
+.ehf-admin .ehf-coffee
+  select,
+  .button
+    min-height: 36px
+    margin: 0
+    line-height: 34px
+
+  select
+    flex: none
+    width: 88px
+    padding: 0 26px 0 10px
+    font-size: 13px
+
+  .button
+    flex: 1
+    padding: 0 8px
+    text-align: center
+    white-space: nowrap
+
+// Spread the word: a text button and square icon buttons.
+.ehf-share
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  margin-top: 12px
+
+  .button
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 4px
+    min-height: 30px
+    margin: 0
+    padding: 0 10px
+    line-height: 1
+
+  // WordPress gives icons in buttons a taller line height, which drops the star
+  // below the text.
+  .button .dashicons,
+  .button .dashicons::before
+    flex: none
+    width: 16px
+    height: 16px
+    font-size: 16px
+    line-height: 16px
+    vertical-align: 0
+    color: #dba617
+
+  .ehf-share__icon.button
+    width: 30px
+    padding: 0
+    color: $muted
+    border-color: $line
+
+    &:hover,
+    &:focus
+      color: $accent
+      border-color: $accent
+
+// Panels: without JavaScript all of them show, one below the other.
+
+.ehf-panel[hidden],
+.ehf-savebar[hidden],
+.ehf-section[hidden],
+.ehf-field[hidden]
+  display: none
+
+.ehf-section__body--padded
+  padding-top: 16px
+  padding-bottom: 20px
+
+// A row: label on the left, field and help below it on the right.
+
+.ehf-field
+  display: grid
+  grid-template-columns: $label-width minmax(0, 1fr)
+  gap: 8px 24px
+  padding: 18px 0
+  border-top: 1px solid $line-soft
+
+  &:first-child
+    border-top: 0
+
+  @media screen and (max-width: $bp-small)
+    grid-template-columns: minmax(0, 1fr)
+    padding: 16px 0
+
+.ehf-field__label
+  padding-top: 6px
+
+  label
+    font-weight: 600
+    color: $ink
+
+.ehf-field--toggle .ehf-field__label
+  padding-top: 2px
+
+.ehf-field__control
+  min-width: 0
+
+.ehf-field--toggle .ehf-field__control
+  display: grid
+  grid-template-columns: 36px minmax(0, 1fr)
+  gap: 0 14px
+
+  .ehf-field__help
+    margin-top: 2px
+
+  .ehf-field__note
+    grid-column: 2
+
+.ehf-field__help,
+.ehf-field__note
+  margin: 8px 0 0
+  max-width: 68ch
+  font-size: 13px
+  line-height: 1.5
+  color: $subtle
+
+.ehf-field__note,
+.ehf-warning
+  color: $danger
+
+.ehf-input
+  width: 100%
+  max-width: 420px
+  min-height: 36px
+
+  &.ehf-input--small
+    max-width: 100px
+
+.ehf-code
+  max-width: none
+  font-family: Menlo, Consolas, Monaco, monospace
+  font-size: 13px
+
+#ehf-settings-form .CodeMirror
+  height: 200px
+  border: 1px solid #8c8f94
+  border-radius: $radius
+  // The user can make an editor taller.
+  resize: vertical
+  overflow: hidden
+
+  &.CodeMirror-focused
+    border-color: $accent
+    box-shadow: 0 0 0 1px $accent
+
+// Previews of the page head and of the headers.
+
+.ehf-preview
+  margin-bottom: 20px
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+  overflow: hidden
+
+.ehf-preview__title
+  display: inline-block
+  padding: 14px 0 12px 24px
+
+  @media screen and (max-width: $bp-small)
+    padding-left: 16px
+
+.ehf-preview__source
+  display: inline-block
+  margin: 0 0 0 10px
+  color: $subtle
+
+  // On its own line below the title.
+  @media screen and (max-width: $bp-small)
+    display: block
+    margin: -8px 16px 10px
+
+.ehf-source
+  margin: 0
+  padding: 10px 0
+  list-style: none
+  counter-reset: line
+  font-size: 12px
+  background: #f6f7f7
+  border-top: 1px solid $line-soft
+
+  li
+    display: flex
+    margin: 0
+    padding: 1px 24px 1px 0
+    counter-increment: line
+
+    &::before
+      content: counter(line)
+      flex: none
+      width: 28px
+      margin-right: 16px
+      text-align: right
+      line-height: 20px
+      color: #787c82
+
+  code
+    padding: 0
+    font-size: 12px
+    line-height: 20px
+    color: $ink
+    background: none
+    overflow-wrap: anywhere
+
+  .is-removed code
+    color: #787c82
+    text-decoration: line-through
+    text-decoration-color: $danger
+
+// Save bar: stays at the bottom of the window while the form is in view.
+
+.ehf-savebar
+  position: sticky
+  bottom: 0
+  z-index: 10
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: 16px
+  margin: 0 0 20px
+  padding: 12px 24px
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+
+  @media screen and (max-width: $bp-small)
+    padding: 10px 16px
+
+.ehf-savebar__status
+  margin: 0 auto 0 0
+  color: $subtle
+
+  &[data-state="dirty"]
+    color: $ink
+    font-weight: 500
+
+  &[data-state="saved"]
+    color: #007017
+
+  &[data-state="error"]
+    color: $danger
+
+.ehf-savebar__hint
+  color: $subtle
+  font-size: 12px
+
+  kbd
+    padding: 1px 4px
+    font-size: 11px
+    background: $line-soft
+    border-radius: 3px
+
+  @media screen and (max-width: $bp-small)
+    display: none
+
+// Tools.
+
+.ehf-table
+  overflow-x: auto
+
+.ehf-actions
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 8px
+  padding-top: 20px
+  padding-bottom: 20px
+
+.ehf-button-danger.button
+  color: $danger
+  border-color: $danger
+
+  &:hover,
+  &:focus
+    color: $surface
+    background: $danger
+    border-color: $danger
+
+.ehf-dialog
+  width: 440px
+  max-width: calc(100vw - 32px)
+  box-sizing: border-box
+  padding: 20px 24px
+  border: 0
+  border-radius: $radius
+  box-shadow: 0 8px 32px rgba(30, 35, 39, .3)
+
+  h2
+    margin: 0 0 8px
+
+  &::backdrop
+    background: rgba(0, 0, 0, .5)
+
+.ehf-dialog__actions
+  display: flex
+  justify-content: flex-end
+  gap: 8px
+  margin-top: 20px
+
+@media (prefers-reduced-motion: reduce)
+  .ehf-toggle__track,
+  .ehf-toggle__track::before,
+  .ehf-faq summary::before
+    transition: none

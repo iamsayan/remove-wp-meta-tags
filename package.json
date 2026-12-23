@@ -1,0 +1,19 @@
+{
+	"name": "remove-wp-meta-tags",
+	"version": "4.0.0",
+	"private": true,
+	"description": "Build tools of the Easy Header Footer plugin.",
+	"scripts": {
+		"build": "npm run build:css && npm run build:js",
+		"build:css": "sass --no-source-map --no-charset --style=compressed assets/css/admin.sass:assets/css/admin.min.css",
+		"build:js": "terser assets/js/admin.js --compress --mangle --output assets/js/admin.min.js",
+		"watch:css": "npm run build:css -- --watch",
+		"zip": "bash .github/scripts/build-zip.sh"
+	},
+	"author": "Sayan Datta",
+	"license": "GPL-3.0",
+	"devDependencies": {
+		"sass": "^1.80.0",
+		"terser": "^5.36.0"
+	}
+}
