@@ -1,4 +1,4 @@
-=== Easy Header Footer - Header and Footer Code, Security Headers & Minify ===
+=== Easy Header Footer - Header & Footer Code, Code Snippets & Security Headers ===
 Contributors: infosatech
 Tags: header footer, tracking code, google analytics, security headers, minify
 Requires at least: 5.6

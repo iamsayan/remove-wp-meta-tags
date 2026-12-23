@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Easy Header Footer - Header and Footer Code, Security Headers & Minify
+ * Plugin Name:       Easy Header Footer - Header & Footer Code, Code Snippets & Security Headers
  * Plugin URI:        https://wordpress.org/plugins/remove-wp-meta-tags/
  * Description:       Insert header, body and footer code such as Google Analytics or Meta Pixel. Clean up the head, add security headers, minify HTML and defer scripts.
  * Version:           4.0.0

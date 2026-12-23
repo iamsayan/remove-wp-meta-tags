@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T16:05:34+00:00\n"
-"Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
+"POT-Creation-Date: 2026-12-23T16:23:28+00:00\n"
+"Project-Id-Version: Easy Header Footer - Header & Footer Code, Code Snippets & Security Headers 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: remove-wp-meta-tags.php:3
-msgid "Easy Header Footer - Header and Footer Code, Security Headers & Minify"
+msgid "Easy Header Footer - Header & Footer Code, Code Snippets & Security Headers"
 msgstr ""
 
 #. Plugin URI of the plugin
