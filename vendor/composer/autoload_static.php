@@ -27,6 +27,7 @@ class ComposerStaticInitdbb77953ef361a978025c995bc087db4
         'Ehf\\Admin\\MetaBox' => __DIR__ . '/../..' . '/inc/Admin/MetaBox.php',
         'Ehf\\Admin\\Notices' => __DIR__ . '/../..' . '/inc/Admin/Notices.php',
         'Ehf\\Admin\\PluginLinks' => __DIR__ . '/../..' . '/inc/Admin/PluginLinks.php',
+        'Ehf\\Admin\\SafeModeActions' => __DIR__ . '/../..' . '/inc/Admin/SafeModeActions.php',
         'Ehf\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/inc/Admin/SettingsPage.php',
         'Ehf\\Admin\\SnippetsTab' => __DIR__ . '/../..' . '/inc/Admin/SnippetsTab.php',
         'Ehf\\Admin\\Tools' => __DIR__ . '/../..' . '/inc/Admin/Tools.php',
@@ -55,6 +56,7 @@ class ComposerStaticInitdbb77953ef361a978025c995bc087db4
         'Ehf\\Support\\Permissions' => __DIR__ . '/../..' . '/inc/Support/Permissions.php',
         'Ehf\\Support\\PhpRunner' => __DIR__ . '/../..' . '/inc/Support/PhpRunner.php',
         'Ehf\\Support\\PostCode' => __DIR__ . '/../..' . '/inc/Support/PostCode.php',
+        'Ehf\\Support\\SafeMode' => __DIR__ . '/../..' . '/inc/Support/SafeMode.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

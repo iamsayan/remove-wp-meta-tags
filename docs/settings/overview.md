@@ -18,7 +18,7 @@ Only administrators can open the settings.
 | [Scripts & Styles](scripts-styles-tab.md) | File versions, defer and async, jQuery Migrate. |
 | [Minify](minify-tab.md) | Minify HTML and remove comments. |
 | [Advanced](advanced-tab.md) | Run PHP in your code; delete data on uninstall. |
-| [Tools](tools-tab.md) | Review post code, export, import, reset. |
+| [Tools](tools-tab.md) | Safe mode, review post code, export, import, reset. |
 | **Help** | Short answers to common questions. |
 
 ## Save your changes

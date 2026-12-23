@@ -111,11 +111,12 @@ final class CodeInjector implements Service {
 		$code = ShareLinks::replace( $code, $post_id );
 
 		/**
-		 * Filters the code printed in the header, after the body tag or in the footer.
+		 * Filters the code printed in the header, after the body tag or in the
+		 * footer, and the code of each snippet.
 		 *
 		 * @since 4.0.0
 		 * @param string $code    Code of the site and the post.
-		 * @param string $place   'header', 'body_open' or 'footer'.
+		 * @param string $place   'header', 'body_open' or 'footer'; for snippets also 'before_content', 'after_content', 'paragraph' or 'shortcode'.
 		 * @param int    $post_id Current post, or 0.
 		 */
 		$code = (string) apply_filters( 'ehf/code', $code, $place, $post_id );

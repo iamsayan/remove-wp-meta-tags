@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace Ehf\Admin;
 
+use Ehf\Frontend\SnippetPrinter;
 use Ehf\Service;
 use Ehf\Snippets\Snippets;
 use Ehf\Support\Permissions;
@@ -117,9 +118,13 @@ final class SnippetsTab implements Service {
 	 */
 	public static function places(): array {
 		return array(
-			PostCode::HEADER => __( 'Header', 'remove-wp-meta-tags' ),
-			PostCode::BODY   => __( 'Body', 'remove-wp-meta-tags' ),
-			PostCode::FOOTER => __( 'Footer', 'remove-wp-meta-tags' ),
+			PostCode::HEADER         => __( 'Header', 'remove-wp-meta-tags' ),
+			PostCode::BODY           => __( 'Body', 'remove-wp-meta-tags' ),
+			PostCode::FOOTER         => __( 'Footer', 'remove-wp-meta-tags' ),
+			Snippets::BEFORE_CONTENT => __( 'Before the content', 'remove-wp-meta-tags' ),
+			Snippets::AFTER_CONTENT  => __( 'After the content', 'remove-wp-meta-tags' ),
+			Snippets::IN_CONTENT     => __( 'After a paragraph', 'remove-wp-meta-tags' ),
+			Snippets::SHORTCODE      => __( 'Shortcode', 'remove-wp-meta-tags' ),
 		);
 	}
 
@@ -210,6 +215,12 @@ final class SnippetsTab implements Service {
 	 */
 	public static function summary( array $snippet ): string {
 		$parts = array( self::places()[ $snippet['place'] ] );
+		if ( Snippets::SHORTCODE === $snippet['place'] ) {
+			$parts = array( self::shortcode( $snippet['id'] ) );
+		} elseif ( Snippets::IN_CONTENT === $snippet['place'] ) {
+			/* translators: %d: number of a paragraph. */
+			$parts = array( sprintf( __( 'After paragraph %d', 'remove-wp-meta-tags' ), $snippet['paragraph'] ) );
+		}
 
 		if ( Snippets::EVERYWHERE === $snippet['where'] ) {
 			$parts[] = self::wheres()[ Snippets::EVERYWHERE ];
@@ -239,6 +250,15 @@ final class SnippetsTab implements Service {
 		}
 
 		return implode( ' · ', $parts );
+	}
+
+	/**
+	 * The shortcode of a snippet.
+	 *
+	 * @param string $id Snippet ID.
+	 */
+	public static function shortcode( string $id ): string {
+		return '[' . SnippetPrinter::SHORTCODE . ' id="' . $id . '"]';
 	}
 
 	/**

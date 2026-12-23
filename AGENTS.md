@@ -20,7 +20,7 @@ inc/
   Settings/Options.php    Reads settings
   Settings/Sanitizer.php  The only way settings are saved (form, AJAX, import)
   Snippets/               Snippets (saves them), Rules (on which pages they show)
-  Support/                Permissions, PhpRunner (runs or removes PHP), PostCode (post meta), Docs (links)
+  Support/                Permissions, SafeMode, PhpRunner (runs or removes PHP), PostCode (post meta), Docs (links)
   Frontend/               What visitors get: code, cleanup, headers, assets, output buffer
   Minify/                 HTML, CSS and JavaScript minifiers; no WordPress hooks except one filter
   Admin/Layout.php        Tabs, sections, labels and help texts of the settings screen
@@ -54,6 +54,7 @@ There is no automated test suite. Test by hand on a local site, as administrator
 - **Option keys, saved values, post meta keys and hooks are public.** Never rename them. Moving a field in `Layout` is safe.
 - **Backslashes:** settings are stored unslashed; `PostCode::store()` slashes post meta because WordPress removes one level. Do not add `stripslashes()`.
 - **Hook callbacks** take untyped parameters with defaults after the first: other plugins run core hooks with fewer arguments.
+- **Safe mode** must turn off everything that can break a page. Check `SafeMode::is_on()` when you add such a feature.
 - **Output buffer:** there is one, in `OutputBuffer`. It must return the original page when anything fails.
 - **Minifiers:** when in doubt, leave the text as it is. A larger page is better than a broken one.
 - **Admin script:** no jQuery, no libraries. The form must also save without JavaScript.

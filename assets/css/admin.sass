@@ -598,6 +598,9 @@ $bp-small: 782px
     grid-template-columns: minmax(0, 1fr)
     padding: 16px 0
 
+input[type="hidden"] + .ehf-field
+  border-top: 0
+
 .ehf-field__label
   padding-top: 6px
 
@@ -650,6 +653,13 @@ $bp-small: 782px
 
   &.ehf-input--small
     max-width: 100px
+
+.ehf-input--policy,
+.ehf-copy
+  max-width: none
+  font-family: Menlo, Consolas, Monaco, monospace
+  font-size: 12px
+  direction: ltr
 
 .ehf-code
   max-width: none

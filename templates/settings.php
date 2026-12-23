@@ -11,10 +11,12 @@
  */
 
 use Ehf\Admin\Fields;
+use Ehf\Admin\SafeModeActions;
 use Ehf\Admin\SettingsPage;
 use Ehf\Admin\SnippetsTab;
 use Ehf\Admin\Tools;
 use Ehf\Support\Docs;
+use Ehf\Support\SafeMode;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -133,6 +135,37 @@ $ehf_head = array(
 				</div>
 
 				<div class="ehf-panel" data-panel="tools">
+					<section class="ehf-section">
+						<div class="ehf-section__header">
+							<h2 class="ehf-section__title"><?php esc_html_e( 'Safe Mode', 'remove-wp-meta-tags' ); ?></h2>
+							<p class="ehf-section__description"><?php esc_html_e( 'Is your site broken? Safe mode turns off your code and snippets, the content security policy, minification and the Scripts & Styles settings. Nothing is deleted.', 'remove-wp-meta-tags' ); ?></p>
+						</div>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body">
+							<input type="hidden" name="action" value="ehf_safe_mode" />
+							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ehf_safe_mode' ) ); ?>" />
+							<div class="ehf-field">
+								<div class="ehf-field__label"><span class="ehf-field__name"><?php echo SafeMode::is_on() ? esc_html__( 'Safe mode is on', 'remove-wp-meta-tags' ) : esc_html__( 'Safe mode is off', 'remove-wp-meta-tags' ); ?></span></div>
+								<div class="ehf-field__control">
+									<?php if ( SafeMode::is_forced() ) : ?>
+										<p class="ehf-field__help"><?php esc_html_e( 'EHF_SAFE_MODE in wp-config.php turns it on. Remove that line to turn it off.', 'remove-wp-meta-tags' ); ?></p>
+									<?php elseif ( SafeMode::is_on() ) : ?>
+										<button type="submit" name="task" value="off" class="button button-primary"><?php esc_html_e( 'Turn Off Safe Mode', 'remove-wp-meta-tags' ); ?></button>
+									<?php else : ?>
+										<button type="submit" name="task" value="on" class="button"><?php esc_html_e( 'Turn On Safe Mode', 'remove-wp-meta-tags' ); ?></button>
+									<?php endif; ?>
+								</div>
+							</div>
+							<div class="ehf-field">
+								<div class="ehf-field__label"><label for="ehf-rescue"><?php esc_html_e( 'Rescue Link', 'remove-wp-meta-tags' ); ?></label></div>
+								<div class="ehf-field__control">
+									<input type="text" class="ehf-input ehf-copy" id="ehf-rescue" value="<?php echo esc_attr( SafeModeActions::url() ); ?>" readonly aria-describedby="ehf-rescue-help" />
+									<p class="ehf-field__help" id="ehf-rescue-help"><?php esc_html_e( 'Turns safe mode on without a login. Keep it somewhere safe outside this site: anyone who has it can turn your code off, but nothing else.', 'remove-wp-meta-tags' ); ?></p>
+									<p><button type="submit" name="task" value="new-link" class="button"><?php esc_html_e( 'Make a New Link', 'remove-wp-meta-tags' ); ?></button></p>
+								</div>
+							</div>
+						</form>
+					</section>
+
 					<section class="ehf-section">
 						<div class="ehf-section__header">
 							<h2 class="ehf-section__title"><?php esc_html_e( 'Posts with Their Own Code', 'remove-wp-meta-tags' ); ?></h2>
@@ -265,7 +298,7 @@ $ehf_head = array(
 							</details>
 							<details>
 								<summary><?php esc_html_e( 'A menu, slider or form stopped working.', 'remove-wp-meta-tags' ); ?></summary>
-								<p><?php esc_html_e( 'On the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors.', 'remove-wp-meta-tags' ); ?></p>
+								<p><?php esc_html_e( 'Turn on safe mode on the Tools tab to see if this plugin is the cause. If it is, on the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors.', 'remove-wp-meta-tags' ); ?></p>
 							</details>
 							<details>
 								<summary><?php esc_html_e( 'Who can add code?', 'remove-wp-meta-tags' ); ?></summary>

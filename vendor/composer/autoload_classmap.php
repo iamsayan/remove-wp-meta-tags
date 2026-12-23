@@ -12,6 +12,7 @@ return array(
     'Ehf\\Admin\\MetaBox' => $baseDir . '/inc/Admin/MetaBox.php',
     'Ehf\\Admin\\Notices' => $baseDir . '/inc/Admin/Notices.php',
     'Ehf\\Admin\\PluginLinks' => $baseDir . '/inc/Admin/PluginLinks.php',
+    'Ehf\\Admin\\SafeModeActions' => $baseDir . '/inc/Admin/SafeModeActions.php',
     'Ehf\\Admin\\SettingsPage' => $baseDir . '/inc/Admin/SettingsPage.php',
     'Ehf\\Admin\\SnippetsTab' => $baseDir . '/inc/Admin/SnippetsTab.php',
     'Ehf\\Admin\\Tools' => $baseDir . '/inc/Admin/Tools.php',
@@ -40,4 +41,5 @@ return array(
     'Ehf\\Support\\Permissions' => $baseDir . '/inc/Support/Permissions.php',
     'Ehf\\Support\\PhpRunner' => $baseDir . '/inc/Support/PhpRunner.php',
     'Ehf\\Support\\PostCode' => $baseDir . '/inc/Support/PostCode.php',
+    'Ehf\\Support\\SafeMode' => $baseDir . '/inc/Support/SafeMode.php',
 );

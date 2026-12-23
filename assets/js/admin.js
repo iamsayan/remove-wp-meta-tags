@@ -126,6 +126,21 @@
 		if ( isOn( 'ehf-enable-xss-cb' ) ) {
 			lines.push( 'X-XSS-Protection: 1; mode=block' );
 		}
+		if ( 'none' !== valueOf( 'ehf-referrer-policy' ) ) {
+			lines.push( `Referrer-Policy: ${ valueOf( 'ehf-referrer-policy' ) }` );
+		}
+		const blocked = [
+			[ 'ehf-block-camera-cb', 'camera=(), microphone=()' ],
+			[ 'ehf-block-location-cb', 'geolocation=()' ],
+			[ 'ehf-block-payment-cb', 'payment=(), usb=()' ],
+		].filter( ( [ id ] ) => isOn( id ) ).map( ( [ , value ] ) => value );
+		if ( blocked.length ) {
+			lines.push( `Permissions-Policy: ${ blocked.join( ', ' ) }` );
+		}
+		const policy = valueOf( 'ehf-csp-policy' ).trim().replace( /\s+/g, ' ' );
+		if ( policy && 'none' !== valueOf( 'ehf-csp-mode' ) ) {
+			lines.push( `Content-Security-Policy${ 'report' === valueOf( 'ehf-csp-mode' ) ? '-Report-Only' : '' }: ${ policy }` );
+		}
 		if ( isOn( 'ehf-enable-hsts-cb' ) ) {
 			const directive = valueOf( 'ehf-enable-hsts-directive' );
 			lines.push( `Strict-Transport-Security: max-age=${ valueOf( 'ehf-hsts-expire-time' ) }`
@@ -271,6 +286,9 @@
 	}
 
 	/* Tools. */
+
+	// Text to copy: a click selects all of it.
+	all( '.ehf-copy' ).forEach( ( field ) => field.addEventListener( 'focus', () => field.select() ) );
 
 	const copyStatus = byId( 'ehf-copy-status' );
 	byId( 'ehf-copy' ).addEventListener( 'click', async () => {

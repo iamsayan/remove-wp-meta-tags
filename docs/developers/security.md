@@ -9,6 +9,8 @@
 | Action | Needs |
 | --- | --- |
 | Open and save the settings, export, import, reset | `manage_options` |
+| Turn safe mode on or off, make a new rescue link | `manage_options` |
+| Turn safe mode on with the rescue link | The key in the link |
 | Change site-wide code and snippets | `manage_options` and `unfiltered_html` |
 | Change the code of a post | `edit_post` for that post and `unfiltered_html` |
 | Turn on PHP, add or approve PHP | `manage_options` and `unfiltered_html`; file editing not turned off; no `EHF_DISABLE_PHP` |
@@ -26,7 +28,8 @@ Site-wide code on a single site needs no hash: only administrators could ever sa
 ## Requests
 
 - Every form and AJAX request checks a nonce and the capability.
-- No action is open to visitors.
+- Only the rescue link is open to visitors. It needs a random key of 40 characters, asks before it does anything, and can only turn safe mode on.
+- The shortcode prints only snippets with the place **Shortcode**. Anyone who can write posts can use it.
 - An import goes through the same checks as the settings form and accepts only known keys. The limit is 1 MB.
 - The plugin makes no requests to other servers.
 

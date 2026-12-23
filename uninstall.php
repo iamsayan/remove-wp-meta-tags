@@ -22,6 +22,8 @@ function ehf_uninstall_site(): void {
 		delete_option( $name );
 	}
 	delete_option( \Ehf\Lifecycle::VERSION_OPTION );
+	delete_option( \Ehf\Support\SafeMode::OPTION );
+	delete_option( \Ehf\Support\SafeMode::KEY_OPTION );
 	delete_transient( \Ehf\Lifecycle::WELCOME_TRANSIENT );
 
 	if ( ! $delete_all ) {

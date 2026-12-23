@@ -10,6 +10,12 @@
 2. Open the page in a private window.
 3. View the page source and search for the code or tag.
 
+## My site is broken
+
+1. Open the **Tools** tab and click **Turn On Safe Mode**. If you cannot log in, open your [rescue link](../settings/tools-tab.md#rescue-link).
+2. Clear the cache and look at your site.
+3. If it works now, one of your codes or settings is the cause. Correct it and turn safe mode off. If it does not, another plugin or the theme is the cause.
+
 ## A menu, slider or form stopped working
 
 Turn these off one at a time, save, clear the cache and test:
@@ -37,15 +43,20 @@ Your account may not add unfiltered HTML. See [Add code to your site](../feature
 
 Turn off **Frame Protection** on the **Security** tab, or choose **My site and the sites below** and add the address of the other site.
 
+## The browser console says "Content Security Policy"
+
+The policy on the **Security** tab does not list a site your page needs. Set **Policy** to **Test only** and [add the site](../settings/security-tab.md#content-security-policy).
+
 ## My site does not open over HTTP any more
 
 **HSTS Header** tells browsers to use HTTPS only. Fix HTTPS on your site; turning the setting off does not help browsers that already remember it.
 
 ## My code broke the admin or the site
 
-Your code is not printed in the admin, so you can always open the settings and remove it. If PHP code causes the problem and you cannot log in, add this line to `wp-config.php`:
+Your code is not printed in the admin, so you can always open the settings and remove it. If you cannot log in, use the [rescue link](../settings/tools-tab.md#rescue-link), or add one of these lines to `wp-config.php`. The first turns off all code, the second only PHP:
 
 ```php
+define( 'EHF_SAFE_MODE', true );
 define( 'EHF_DISABLE_PHP', true );
 ```
 

@@ -20,7 +20,7 @@ These docs describe version **4.0.0**.
 ## Features
 
 - [Add code to your site](features/add-code.md): header, body and footer code on every page.
-- [Snippets](features/snippets.md): separate codes with a switch and rules for the pages.
+- [Snippets](features/snippets.md): separate codes with a switch and rules for the pages, also in the content or as a shortcode.
 - [Code for single posts](features/single-post-code.md): code on one post or page.
 - [PHP code](features/php-code.md): for developers: PHP in your code.
 - [AMP pages](features/amp.md): code for AMP pages.

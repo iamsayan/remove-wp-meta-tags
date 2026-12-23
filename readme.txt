@@ -22,6 +22,8 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 * Add **header code** before `</head>`, **body code** after `<body>` and **footer code** before `</body>`, on every page.
 * Create **code snippets**, each with its own name and on/off switch.
 * **Conditional display**: show a snippet only on chosen pages, post types, categories, tags or addresses, on the WooCommerce checkout or order received page, to logged-in or logged-out visitors, or on mobile or desktop.
+* Insert **ads or HTML in the post content**: before or after it, after a paragraph you choose, or with a **shortcode**.
+* **Safe mode** with a rescue link turns all code off when something breaks, even if you cannot log in.
 * Add scripts to **a single post or page**, in place of the site-wide code or together with it.
 * Set the **priority** to print your code earlier or later.
 * Write in a **code editor** with syntax highlighting.
@@ -53,6 +55,7 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 = Add security headers =
 
 * **HSTS** (Strict-Transport-Security), **X-Frame-Options** or Content-Security-Policy `frame-ancestors`, and **X-Content-Type-Options**. A live preview shows what your site sends.
+* **Referrer-Policy**, **Permissions-Policy** for camera, microphone, location and payments, and your own **Content-Security-Policy (CSP)** with a test mode.
 * **Hide usernames**: stop user enumeration with `?author=1`, the REST API and the user sitemap.
 * **Disable XML-RPC**, RSS feeds, and the REST API for visitors.
 * Remove the X-Powered-By header.
@@ -125,6 +128,14 @@ Administrators can add site-wide code. Administrators and editors can add code t
 
 Before 4.0, authors could add PHP to their posts, so that code now needs the approval of an administrator. Find the post under **Settings → Easy Header Footer → Tools**, open it, read the code, check the box below it and update the post.
 
+= My site broke after I added code. How do I get in? =
+
+Turn on **Safe Mode** on the **Tools** tab. If you cannot log in, open the rescue link you copied from there, or add `define( 'EHF_SAFE_MODE', true );` to `wp-config.php`. Your code is kept, but not printed.
+
+= How do I insert an ad in the middle of a post? =
+
+Add a snippet and set **Place** to **In the content, after a paragraph**.
+
 = A menu, slider or form stopped working. =
 
 Set **Load Scripts** to **Normal** and turn off **Remove jQuery Migrate** on the **Scripts & Styles** tab. If a form does not send, turn off **Disable REST API for Visitors** on the **Features** tab.
@@ -176,6 +187,9 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 **New**
 
 * Added: **Snippets**: separate codes, each with a name, a switch and a place. Choose the pages by kind, ID, category, tag or address, and show them only to logged-in or logged-out visitors, computers or phones.
+* Added: **Snippets** can also go before or after the content, after a paragraph of your choice, or where you put a shortcode.
+* Added: **Safe Mode** turns off all your code at once when the site breaks. A rescue link does it without a login, and `EHF_SAFE_MODE` in `wp-config.php` too.
+* Added: Security headers **Referrer-Policy**, **Permissions-Policy** and **Content-Security-Policy**, which you can test before it blocks anything.
 * Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
 * Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
 * Added: **Remove Version from Scripts** also covers script modules.

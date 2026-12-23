@@ -134,7 +134,7 @@ final class Tools implements Service {
 	public function reset(): void {
 		$this->check( 'ehf_reset' );
 		delete_option( Schema::OPTION );
-		delete_option( Snippets::OPTION );
+		update_option( Snippets::OPTION, array() );
 		$this->finish( 'reset' );
 	}
 

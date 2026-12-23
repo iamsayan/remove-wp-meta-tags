@@ -39,6 +39,41 @@ Tells browsers to open your site only over HTTPS. If HTTPS stops working later, 
 | **Period** | How long browsers remember it. Start with one month. Choices: **1 month**, **2 months**, **3 months**, **4 months**, **5 months**, **6 months**, **12 months**. | **6 months** |
 | **Options** | Preload lists need subdomains, preload and a period of 12 months. Choices: **This domain only**, **This domain, with preload**, **Include subdomains**, **Include subdomains, with preload**. | **This domain only** |
 
+## Privacy and Permissions
+
+What other sites learn from links on yours, and what pages and embeds may ask your visitors for.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Referrer Policy** | How much of the address of your page a browser sends to the sites you link to. Choices: **Do not send this header**, **Only the domain to other sites**, **Only the domain, also on your own site**, **Nothing to other sites**, **Nothing at all**. | **Do not send this header** |
+| **Block Camera and Microphone** | Not for sites with video calls or voice recording. | Off |
+| **Block Location** | Not for sites with a store finder that asks where the visitor is. | Off |
+| **Block Payment Requests and USB** | Not for shops: Apple Pay and Google Pay need payment requests. | Off |
+
+**Only the domain to other sites** is what current browsers do by themselves. Affiliate programs may need to see your domain: do not choose the last two when you use one.
+
+## Content Security Policy
+
+A list of the places your pages may load scripts, styles and other files from. For advanced users: a wrong list breaks the site.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Policy** | Start with a test: the browser console then lists what the policy would block, and nothing is blocked. Choices: **Off**, **Test only**, **Block what is not in the rules**. | **Off** |
+| **Rules** | The policy itself, on one or more lines. | Empty |
+
+1. Enter the rules and choose **Test only**.
+2. Open the pages of your site with the browser console open. Look at forms, videos and the checkout, too.
+3. Add the sites the console lists, and test again.
+4. When nothing is listed any more, choose **Block what is not in the rules**.
+
+A start that allows everything over HTTPS, but no plugins such as Flash:
+
+```text
+default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; object-src 'none'
+```
+
+WordPress and most plugins need `'unsafe-inline'`. The policy is not sent in the admin, in the Customizer or in [safe mode](tools-tab.md#safe-mode). **Frame Protection** with other sites sends a policy of its own; browsers apply both.
+
 ## See the headers
 
 The box at the top of the tab lists the headers your settings send. To check your site, open it in your browser, open the developer tools, choose **Network**, click the first request and read **Response Headers**.

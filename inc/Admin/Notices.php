@@ -12,6 +12,7 @@ namespace Ehf\Admin;
 use Ehf\Lifecycle;
 use Ehf\Service;
 use Ehf\Support\Permissions;
+use Ehf\Support\SafeMode;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,6 +80,7 @@ final class Notices implements Service {
 		}
 
 		$this->result();
+		$this->safe_mode();
 		$this->welcome();
 
 		// One request at a time.
@@ -101,6 +103,8 @@ final class Notices implements Service {
 			'snippet-saved'   => array( 'success', __( 'Snippet saved. If you use a caching plugin, clear its cache.', 'remove-wp-meta-tags' ) ),
 			'snippet-no-php'  => array( 'warning', __( 'Snippet saved, but its code was not changed: you are not allowed to add PHP.', 'remove-wp-meta-tags' ) ),
 			'snippet-deleted' => array( 'success', __( 'Snippet deleted.', 'remove-wp-meta-tags' ) ),
+			'safe-mode-off'   => array( 'success', __( 'Safe mode is off. Your code is back on the site.', 'remove-wp-meta-tags' ) ),
+			'new-link'        => array( 'success', __( 'There is a new rescue link. The old one does not work any more.', 'remove-wp-meta-tags' ) ),
 			'reset'           => array( 'success', __( 'All settings are back to their defaults.', 'remove-wp-meta-tags' ) ),
 		);
 
@@ -108,6 +112,22 @@ final class Notices implements Service {
 		if ( isset( $messages[ $key ] ) ) {
 			printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $messages[ $key ][0] ), esc_html( $messages[ $key ][1] ) );
 		}
+	}
+
+	/**
+	 * A reminder on every screen while safe mode is on.
+	 */
+	private function safe_mode(): void {
+		if ( ! SafeMode::is_on() ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+			esc_html__( 'Safe mode of Easy Header Footer is on: your site gets none of your header, footer and snippet code.', 'remove-wp-meta-tags' ),
+			esc_url( SettingsPage::url() . '#tools' ),
+			esc_html__( 'Open the Tools tab', 'remove-wp-meta-tags' )
+		);
 	}
 
 	/**

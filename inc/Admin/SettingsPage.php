@@ -124,7 +124,7 @@ final class SettingsPage implements Service {
 		// Values that can differ from what was typed, so the screen shows what is saved.
 		$values = array();
 		foreach ( Schema::fields() as $key => $field ) {
-			if ( in_array( $field['type'], array( Schema::PRIORITY, Schema::ORIGINS, Schema::FILES ), true ) ) {
+			if ( in_array( $field['type'], array( Schema::PRIORITY, Schema::ORIGINS, Schema::FILES, Schema::POLICY ), true ) ) {
 				$values[ Fields::id( $key ) ] = $clean[ $key ] ?? '';
 			}
 		}

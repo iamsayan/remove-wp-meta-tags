@@ -128,6 +128,12 @@ final class Fields {
 				<?php
 				break;
 
+			case Schema::POLICY:
+				?>
+				<textarea class="ehf-input ehf-input--policy" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="5" spellcheck="false" <?php $this->described_by( $help_id ); ?>><?php echo "\n" . esc_textarea( $value ); ?></textarea>
+				<?php
+				break;
+
 			case Schema::PRIORITY:
 				?>
 				<input type="number" class="ehf-input ehf-input--small" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" min="0" max="99999" step="1" placeholder="10" <?php $this->described_by( $help_id ); ?> />

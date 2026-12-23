@@ -12,6 +12,7 @@ namespace Ehf\Frontend;
 use Ehf\Service;
 use Ehf\Settings\Options;
 use Ehf\Settings\Sanitizer;
+use Ehf\Support\SafeMode;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -81,6 +82,31 @@ final class SecurityHeaders implements Service {
 
 		if ( $this->options->enabled( 'rm_enable_xframe_cb' ) ) {
 			$headers += $this->frame_headers();
+		}
+
+		if ( 'none' !== $this->options->get( 'rm_referrer_policy' ) ) {
+			$headers['Referrer-Policy'] = $this->options->get( 'rm_referrer_policy' );
+		}
+
+		$blocked = array_merge(
+			$this->options->enabled( 'rm_block_camera_cb' ) ? array( 'camera=()', 'microphone=()' ) : array(),
+			$this->options->enabled( 'rm_block_location_cb' ) ? array( 'geolocation=()' ) : array(),
+			$this->options->enabled( 'rm_block_payment_cb' ) ? array( 'payment=()', 'usb=()' ) : array()
+		);
+		if ( array() !== $blocked ) {
+			$headers['Permissions-Policy'] = implode( ', ', $blocked );
+		}
+
+		// A policy can block scripts: safe mode and the Customizer go without it.
+		$policy = $this->options->get( 'rm_csp_policy' );
+		$mode   = $this->options->get( 'rm_csp_mode' );
+		if ( '' !== $policy && 'none' !== $mode && ! SafeMode::is_on() && ! is_customize_preview() ) {
+			if ( 'report' === $mode ) {
+				$headers['Content-Security-Policy-Report-Only'] = $policy;
+			} else {
+				// A comma separates policies; the browser applies each of them.
+				$headers['Content-Security-Policy'] = isset( $headers['Content-Security-Policy'] ) ? $headers['Content-Security-Policy'] . ', ' . $policy : $policy;
+			}
 		}
 
 		// Browsers ignore this header over plain HTTP.

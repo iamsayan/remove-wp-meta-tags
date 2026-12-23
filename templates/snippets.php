@@ -131,10 +131,32 @@ $ehf_lists   = array(
 						<option value="<?php echo esc_attr( PostCode::HEADER ); ?>" <?php selected( $ehf_open['place'], PostCode::HEADER ); ?>><?php esc_html_e( 'Header, before </head>', 'remove-wp-meta-tags' ); ?></option>
 						<option value="<?php echo esc_attr( PostCode::BODY ); ?>" <?php selected( $ehf_open['place'], PostCode::BODY ); ?>><?php esc_html_e( 'Body, right after <body>', 'remove-wp-meta-tags' ); ?></option>
 						<option value="<?php echo esc_attr( PostCode::FOOTER ); ?>" <?php selected( $ehf_open['place'], PostCode::FOOTER ); ?>><?php esc_html_e( 'Footer, before </body>', 'remove-wp-meta-tags' ); ?></option>
+						<option value="<?php echo esc_attr( Snippets::BEFORE_CONTENT ); ?>" <?php selected( $ehf_open['place'], Snippets::BEFORE_CONTENT ); ?>><?php esc_html_e( 'Before the content of a post or page', 'remove-wp-meta-tags' ); ?></option>
+						<option value="<?php echo esc_attr( Snippets::AFTER_CONTENT ); ?>" <?php selected( $ehf_open['place'], Snippets::AFTER_CONTENT ); ?>><?php esc_html_e( 'After the content of a post or page', 'remove-wp-meta-tags' ); ?></option>
+						<option value="<?php echo esc_attr( Snippets::IN_CONTENT ); ?>" <?php selected( $ehf_open['place'], Snippets::IN_CONTENT ); ?>><?php esc_html_e( 'In the content, after a paragraph', 'remove-wp-meta-tags' ); ?></option>
+						<option value="<?php echo esc_attr( Snippets::SHORTCODE ); ?>" <?php selected( $ehf_open['place'], Snippets::SHORTCODE ); ?>><?php esc_html_e( 'Where I put its shortcode', 'remove-wp-meta-tags' ); ?></option>
 					</select>
 				</div>
 			</div>
-			<div class="ehf-field">
+			<div class="ehf-field" data-condition="ehf-snippet-place" data-values="<?php echo esc_attr( Snippets::IN_CONTENT ); ?>">
+				<div class="ehf-field__label"><label for="ehf-snippet-paragraph"><?php esc_html_e( 'After Paragraph', 'remove-wp-meta-tags' ); ?></label></div>
+				<div class="ehf-field__control">
+					<input type="number" class="ehf-input ehf-input--small" id="ehf-snippet-paragraph" name="snippet[paragraph]" value="<?php echo esc_attr( (string) $ehf_open['paragraph'] ); ?>" min="1" max="999" step="1" aria-describedby="ehf-snippet-paragraph-help" />
+					<p class="ehf-field__help" id="ehf-snippet-paragraph-help"><?php esc_html_e( 'Posts with fewer paragraphs do not show the snippet. Paragraphs in quotes, lists and tables do not count.', 'remove-wp-meta-tags' ); ?></p>
+				</div>
+			</div>
+			<div class="ehf-field" data-condition="ehf-snippet-place" data-values="<?php echo esc_attr( Snippets::SHORTCODE ); ?>">
+				<div class="ehf-field__label"><label for="ehf-snippet-shortcode"><?php esc_html_e( 'Shortcode', 'remove-wp-meta-tags' ); ?></label></div>
+				<div class="ehf-field__control">
+					<?php if ( $ehf_is_new ) : ?>
+						<p class="ehf-field__help" id="ehf-snippet-shortcode"><?php esc_html_e( 'Save the snippet first. The list then shows its shortcode.', 'remove-wp-meta-tags' ); ?></p>
+					<?php else : ?>
+						<input type="text" class="ehf-input ehf-copy" id="ehf-snippet-shortcode" value="<?php echo esc_attr( SnippetsTab::shortcode( $ehf_open['id'] ) ); ?>" readonly aria-describedby="ehf-snippet-shortcode-help" />
+						<p class="ehf-field__help" id="ehf-snippet-shortcode-help"><?php esc_html_e( 'Paste it in a post, page or widget. The rules below still apply.', 'remove-wp-meta-tags' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+			<div class="ehf-field" data-condition="ehf-snippet-place" data-values="<?php echo esc_attr( implode( ' ', array_diff( Snippets::places(), array( Snippets::SHORTCODE ) ) ) ); ?>">
 				<div class="ehf-field__label"><label for="ehf-snippet-priority"><?php esc_html_e( 'Priority', 'remove-wp-meta-tags' ); ?></label></div>
 				<div class="ehf-field__control">
 					<input type="number" class="ehf-input ehf-input--small" id="ehf-snippet-priority" name="snippet[priority]" value="<?php echo esc_attr( (string) $ehf_open['priority'] ); ?>" min="0" max="99999" step="1" aria-describedby="ehf-snippet-priority-help" />

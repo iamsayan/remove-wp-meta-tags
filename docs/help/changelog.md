@@ -33,6 +33,9 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 **New**
 
 * Added: **Snippets**: separate codes, each with a name, a switch and a place. Choose the pages by kind, ID, category, tag or address, and show them only to logged-in or logged-out visitors, computers or phones.
+* Added: **Snippets** can also go before or after the content, after a paragraph of your choice, or where you put a shortcode.
+* Added: **Safe Mode** turns off all your code at once when the site breaks. A rescue link does it without a login, and `EHF_SAFE_MODE` in `wp-config.php` too.
+* Added: Security headers **Referrer-Policy**, **Permissions-Policy** and **Content-Security-Policy**, which you can test before it blocks anything.
 * Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
 * Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
 * Added: **Remove Version from Scripts** also covers script modules.

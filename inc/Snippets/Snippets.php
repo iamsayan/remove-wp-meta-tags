@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * This class is the only way they are saved. Callers check first that the user
  * may add code.
  *
- * @phpstan-type Snippet array{id: string, name: string, code: string, place: string, priority: int, active: bool, where: string, kinds: string[], ids: int[], terms: string[], paths: string[], visitors: string, device: string, php_approved: string}
+ * @phpstan-type Snippet array{id: string, name: string, code: string, place: string, paragraph: int, priority: int, active: bool, where: string, kinds: string[], ids: int[], terms: string[], paths: string[], visitors: string, device: string, php_approved: string}
  */
 final class Snippets {
 
@@ -28,6 +28,14 @@ final class Snippets {
 	 * Name of the option that holds all snippets.
 	 */
 	public const OPTION = 'ehf_snippets';
+
+	/**
+	 * Places next to those of PostCode.
+	 */
+	public const BEFORE_CONTENT = 'before_content';
+	public const AFTER_CONTENT  = 'after_content';
+	public const IN_CONTENT     = 'paragraph';
+	public const SHORTCODE      = 'shortcode';
 
 	public const EVERYWHERE = 'everywhere';
 	public const ONLY       = 'only';
@@ -49,6 +57,7 @@ final class Snippets {
 			'name'         => '',
 			'code'         => '',
 			'place'        => PostCode::HEADER,
+			'paragraph'    => 2,
 			'priority'     => 10,
 			'active'       => true,
 			'where'        => self::EVERYWHERE,
@@ -60,6 +69,15 @@ final class Snippets {
 			'device'       => 'all',
 			'php_approved' => '',
 		);
+	}
+
+	/**
+	 * The places a snippet can go.
+	 *
+	 * @return string[]
+	 */
+	public static function places(): array {
+		return array_merge( PostCode::places(), array( self::BEFORE_CONTENT, self::AFTER_CONTENT, self::IN_CONTENT, self::SHORTCODE ) );
 	}
 
 	/**
@@ -228,14 +246,15 @@ final class Snippets {
 		$text    = static fn( string $key ): string => isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? (string) $input[ $key ] : '';
 		$choice  = static fn( string $key, array $choices ): string => in_array( $text( $key ), $choices, true ) ? $text( $key ) : $choices[0];
 
-		$snippet['name']     = sanitize_text_field( $text( 'name' ) );
-		$snippet['code']     = str_replace( "\r\n", "\n", wp_check_invalid_utf8( $text( 'code' ) ) );
-		$snippet['place']    = $choice( 'place', PostCode::places() );
-		$snippet['priority'] = is_numeric( $text( 'priority' ) ) ? min( 99999, max( 0, (int) $text( 'priority' ) ) ) : 10;
-		$snippet['active']   = ! empty( $input['active'] );
-		$snippet['where']    = $choice( 'where', array( self::EVERYWHERE, self::ONLY, self::EXCEPT ) );
-		$snippet['visitors'] = $choice( 'visitors', array( 'all', 'in', 'out' ) );
-		$snippet['device']   = $choice( 'device', array( 'all', 'desktop', 'mobile' ) );
+		$snippet['name']      = sanitize_text_field( $text( 'name' ) );
+		$snippet['code']      = str_replace( "\r\n", "\n", wp_check_invalid_utf8( $text( 'code' ) ) );
+		$snippet['place']     = $choice( 'place', self::places() );
+		$snippet['priority']  = is_numeric( $text( 'priority' ) ) ? min( 99999, max( 0, (int) $text( 'priority' ) ) ) : 10;
+		$snippet['paragraph'] = is_numeric( $text( 'paragraph' ) ) ? min( 999, max( 1, (int) $text( 'paragraph' ) ) ) : 2;
+		$snippet['active']    = ! empty( $input['active'] );
+		$snippet['where']     = $choice( 'where', array( self::EVERYWHERE, self::ONLY, self::EXCEPT ) );
+		$snippet['visitors']  = $choice( 'visitors', array( 'all', 'in', 'out' ) );
+		$snippet['device']    = $choice( 'device', array( 'all', 'desktop', 'mobile' ) );
 
 		$snippet['kinds'] = array_values(
 			array_filter(

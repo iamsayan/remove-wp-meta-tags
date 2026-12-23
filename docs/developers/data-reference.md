@@ -39,6 +39,12 @@ All settings are in one option, `rm_plugin_global_settings` (array). The keys ar
 | `rm_enable_hsts_cb` | Security → HSTS Header | `1` | Empty |
 | `rm_hsts_expire_time` | Security → Period | `2592000`, `5184000`, `7776000`, `10368000`, `12960000`, `15552000`, `31536000` | `15552000` |
 | `rm_enable_hsts_directive` | Security → Options | `default`, `default_preload`, `default_subdomains`, `default_subdomains_preload` | `default` |
+| `rm_referrer_policy` | Security → Referrer Policy | `none`, `strict-origin-when-cross-origin`, `strict-origin`, `same-origin`, `no-referrer` | `none` |
+| `rm_block_camera_cb` | Security → Block Camera and Microphone | `1` | Empty |
+| `rm_block_location_cb` | Security → Block Location | `1` | Empty |
+| `rm_block_payment_cb` | Security → Block Payment Requests and USB | `1` | Empty |
+| `rm_csp_mode` | Security → Policy | `none`, `report`, `enforce` | `none` |
+| `rm_csp_policy` | Security → Rules | Text | Empty |
 | `rm_ver_remove_style_cb` | Scripts & Styles → Remove Version from Stylesheets | `1` | Empty |
 | `rm_ver_remove_script_cb` | Scripts & Styles → Remove Version from Scripts | `1` | Empty |
 | `rm_ver_remove_script_exclude_css` | Scripts & Styles → Files to Skip | Text | Empty |
@@ -62,7 +68,9 @@ A toggle whose default is empty is left out of the array while it is off.
 | Option | Purpose |
 | --- | --- |
 | `rm_plugin_global_settings['rm_php_approved']` | SHA-256 hashes of approved PHP code. Never read from a form or an import. |
-| `ehf_snippets` | List of snippets: `id`, `name`, `code`, `place`, `priority`, `active`, `where`, `kinds`, `ids`, `terms`, `paths`, `visitors`, `device` and `php_approved` (hash of approved PHP). |
+| `ehf_snippets` | List of snippets: `id`, `name`, `code`, `place` (`header`, `body_open`, `footer`, `before_content`, `after_content`, `paragraph` or `shortcode`), `paragraph`, `priority`, `active`, `where`, `kinds`, `ids`, `terms`, `paths`, `visitors`, `device` and `php_approved` (hash of approved PHP). |
+| `ehf_safe_mode` | `1` while safe mode is on. |
+| `ehf_safe_mode_key` | Key of the rescue link. Not exported. |
 | `ehf_plugin_version` | Version that last ran its update step. |
 | `ehf_plugin_installed_time`, `ehf_plugin_dismiss*` | When to ask for a review or a donation. Deleted on deactivation. |
 
@@ -79,10 +87,15 @@ A toggle whose default is empty is left out of the array while it is off.
 | Constant | Effect |
 | --- | --- |
 | `EHF_DISABLE_PHP` | `true` in `wp-config.php`: PHP in codes never runs. |
+| `EHF_SAFE_MODE` | `true` in `wp-config.php`: [safe mode](../settings/tools-tab.md#safe-mode) is on. |
+
+## Shortcode
+
+`[ehf_snippet id="…"]` prints a [snippet](../features/snippets.md) with the place `shortcode`.
 
 ## Uninstall
 
-Deleting the plugin removes its version and notice options. The settings, the snippets and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
+Deleting the plugin removes its version and notice options. The settings, the snippets, the safe mode options and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
 
 ---
 

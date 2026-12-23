@@ -21,7 +21,7 @@ The code printed in one place, after PHP ran and the share links were replaced. 
 | Parameter | Type | |
 | --- | --- | --- |
 | `$code` | string | Code of the site and the post. |
-| `$place` | string | `header`, `body_open` or `footer`. |
+| `$place` | string | `header`, `body_open` or `footer`. For snippets also `before_content`, `after_content`, `paragraph` or `shortcode`. |
 | `$post_id` | int | Current post, or 0. |
 
 ```php
@@ -48,7 +48,7 @@ The headers to send, as `name => value`.
 
 ```php
 add_filter( 'ehf/security_headers', function ( $headers ) {
-	$headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+	$headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups';
 	return $headers;
 } );
 ```
