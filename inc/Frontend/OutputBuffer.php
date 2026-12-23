@@ -21,6 +21,11 @@ defined( 'ABSPATH' ) || exit;
 final class OutputBuffer implements Service {
 
 	/**
+	 * Marks a tag of the user's own code while the page is collected.
+	 */
+	private const OWN_TAG = ' data-ehf-own';
+
+	/**
 	 * Saved settings.
 	 *
 	 * @var Options
@@ -73,7 +78,8 @@ final class OutputBuffer implements Service {
 		$output = $html;
 
 		if ( $this->options->enabled( 'rm_meta_viewport_cb' ) ) {
-			$output = (string) preg_replace( '~<meta\b[^>]*\bname=(["\']?)viewport\1[^>]*>\s*~i', '', $output );
+			$output = (string) preg_replace( '~<meta\b(?!' . self::OWN_TAG . ')[^>]*\bname=(["\']?)viewport\1[^>]*>\s*~i', '', $output );
+			$output = str_replace( '<meta' . self::OWN_TAG, '<meta', $output );
 		}
 
 		$minify   = $this->should_minify();
@@ -94,6 +100,15 @@ final class OutputBuffer implements Service {
 
 		// An empty result means a regular expression failed on this page.
 		return '' === $output ? $html : $output;
+	}
+
+	/**
+	 * Mark the viewport tag in the user's own code, so process() keeps it.
+	 *
+	 * @param string $code Header code.
+	 */
+	public static function keep_viewport( string $code ): string {
+		return (string) preg_replace( '~<meta\b(?=[^>]*\bname=(["\']?)viewport\1)~i', '<meta' . self::OWN_TAG, $code );
 	}
 
 	/**

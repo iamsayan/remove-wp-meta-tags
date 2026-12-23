@@ -174,7 +174,7 @@ final class Sanitizer {
 			$hash = PhpRunner::hash( $code );
 			// On multisite, old code of a site administrator must not be approved
 			// because a super admin saved another setting. Turning PHP on approves it.
-			$changed = $code !== ( $current[ $key ] ?? '' );
+			$changed = ( $current[ $key ] ?? '' ) !== $code;
 			if ( in_array( $hash, $approved, true ) || ( $this->can_run_php && ( $changed || $turned_on ) ) ) {
 				$hashes[] = $hash;
 			}

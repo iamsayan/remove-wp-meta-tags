@@ -1,70 +1,88 @@
-![alt text](https://ps.w.org/remove-wp-meta-tags/assets/banner-1544x500.png "Plugin Banner")
+![Easy Header Footer](https://ps.w.org/remove-wp-meta-tags/assets/banner-1544x500.png "Easy Header Footer")
 
-# Easy Header Footer #
+# Easy Header Footer
 
-It is a very lightweight plugin for customizing WordPress header, add custom code and enable, disable or remove the unwanted meta tags and links from the source code.
+Add your own code to the **header, body and footer** of a WordPress site,
+without editing the theme. Clean up the page head, send security headers and
+minify HTML.
 
-## Description
+[![WordPress plugin version](https://img.shields.io/wordpress/plugin/v/remove-wp-meta-tags?label=wordpress.org)](https://wordpress.org/plugins/remove-wp-meta-tags/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/remove-wp-meta-tags)](https://wordpress.org/plugins/remove-wp-meta-tags/)
+[![Rating](https://img.shields.io/wordpress/plugin/stars/remove-wp-meta-tags)](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/)
+![WordPress](https://img.shields.io/badge/WordPress-5.6%2B-blue)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-green)](license.txt)
 
-It is a very lightweight plugin for customizing WordPress header, add custom code and enable, disable or remove the unwanted meta tags and links from the source code on a WordPress site. It is a simple plugin that lets you insert code like Google Analytics, custom CSS, Facebook Pixel, and more to your WordPress site header and footer. No need to edit your theme files!
+**[📖 Documentation](docs/README.md)** ·
+[Download on wordpress.org](https://wordpress.org/plugins/remove-wp-meta-tags/) ·
+[Support forum](https://wordpress.org/support/plugin/remove-wp-meta-tags/) ·
+[Changelog](CHANGELOG.md)
 
-The simple interface of the Easy Header Footer plugin gives you one place where you can insert scripts, rather than dealing with dozens of different plugins.
+> [!IMPORTANT]
+> Coming from version 3? Read
+> [Update from version 3](docs/getting-started/update-from-3.md). PHP in single
+> posts must be approved by an administrator.
 
-### Features - What does this plugin do?
+## Features
 
-* Quick to set up
-* Simple to insert scripts
-* Insert **header code and/or footer code**
-* Add **Google Analytics** code to any theme
-* Add **custom CSS** across themes
-* Insert **Facebook pixel code**
-* Insert any code or **script, including HTML and Javascript**
-* Remove different **WordPress meta tags** from wp head.
-* Disable **JSON, Rest API, Feed and XML-RPC** functionality.
-* Add some **security headers** and **disable user enumeration** to **prevent brute force attacks**.
-* **Minification of HTML, CSS and JS** code.
-* Remove version number from scripts and css files.
+**Add code**
 
-#### Compatibility
+- Header, body and footer code [for the whole site](docs/features/add-code.md)
+  or [for one post](docs/features/single-post-code.md).
+- Code for [AMP pages](docs/features/amp.md),
+  [share links](docs/features/share-links.md) and, for developers,
+  [PHP](docs/features/php-code.md).
 
-* This plugin is fully compatible with WordPress Version 4.6 and beyond and also compatible with any WordPress theme.
+**Clean up**
 
-#### Support
+- [Remove tags](docs/settings/head-cleanup-tab.md) such as generator, RSD and
+  shortlink, with a live preview.
+- [Scripts and stylesheets](docs/settings/scripts-styles-tab.md): defer or
+  async, no jQuery Migrate, no version in the address.
+- [Minify HTML](docs/settings/minify-tab.md) with the CSS and JavaScript inside
+  the page.
 
-* Community support via the [support forums](https://wordpress.org/support/plugin/remove-wp-meta-tags) at WordPress.org.
+**Protect**
 
-#### Contribute
-* Active development of this plugin is handled [on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/).
-* Feel free to [fork the project on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/) and submit your contributions via pull request.
+- [Security headers](docs/settings/security-tab.md): No-Sniff, frame protection
+  and HSTS. Hide usernames from visitors.
+- [Turn off](docs/settings/features-tab.md) XML-RPC, feeds and the REST API for
+  visitors.
 
-Like Easy Header Footer plugin? Consider leaving a [5 star review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post).
+Everything is off until you turn it on.
 
-## Installation ##
+## Requirements
 
-1. Visit 'Plugins > Add New'.
-1. Search for 'Ultimate WP Header Footer' and install it.
-1. Or you can upload the `remove-wp-meta-tags` folder to the `/wp-content/plugins/` directory manually.
-1. Activate Ultimate WP Header Footer from your Plugins page.
-1. After activation go to 'Settings > WP Header Footer'.
-1. Enable options as per your need and save changes.
+- WordPress 5.6 or later.
+- PHP 7.4 or later.
 
-To go back to default state, just disable the plugin options located into 'Plugins > Easy Header Footer' menu and save changes.
+## Quick start
 
-### Frequently Asked Questions ###
+1. Go to **Plugins → Add New**, search for "Easy Header Footer", install and
+   activate it.
+2. Go to **Settings → Easy Header Footer**.
+3. Paste your code in **Header Code** and click **Save Changes**.
 
-#### How to use this plugin? ####
+More in the [quick start guide](docs/getting-started/quick-start.md).
 
-Go to 'Settings > Easy Header Footer' and check the options and hit 'save changes'.
+## For developers
 
-#### Is there an admin interface for this plugin? ####
+- [Hooks](docs/developers/hooks.md),
+  [data reference](docs/developers/data-reference.md) and
+  [security model](docs/developers/security.md).
+- [AGENTS.md](AGENTS.md): project layout, rules and release steps.
 
-Yes. You can access this from 'Settings > Easy Header Footer'
+```bash
+npm ci && npm run build   # admin.min.css and admin.min.js
+composer tools            # phpcs, phpcbf and PHPStan, once
+composer check            # phpcs and PHPStan
+composer fix              # phpcbf
+npm run zip               # dist/remove-wp-meta-tags.zip
+```
 
-#### How to check this is working? ####
+## Contributing
 
-Open any page's source code of your website and you will see the change.
-
-Use the plugin to test it.
-
-## Changelog ##
-[View Changelog](CHANGELOG.md)
+Bug reports and pull requests are welcome in the
+[issues](https://github.com/iamsayan/remove-wp-meta-tags/issues). For code,
+follow [AGENTS.md](AGENTS.md). Report security problems
+[in private](docs/developers/security.md#report-a-security-problem).

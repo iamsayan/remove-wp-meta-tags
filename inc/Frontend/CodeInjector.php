@@ -120,6 +120,10 @@ final class CodeInjector implements Service {
 		 */
 		$code = (string) apply_filters( 'ehf/code', $code, $place, $post_id );
 
+		if ( ob_get_level() && $this->options->enabled( 'rm_meta_viewport_cb' ) ) {
+			$code = OutputBuffer::keep_viewport( $code );
+		}
+
 		if ( '' !== $code ) {
 			echo $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML and JavaScript of users with "unfiltered_html"; see Sanitizer and MetaBox.
 		}

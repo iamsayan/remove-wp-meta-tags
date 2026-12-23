@@ -1,0 +1,30 @@
+- [Home](/README.md)
+- **Getting started**
+  - [Introduction](/getting-started/introduction.md)
+  - [Installation](/getting-started/installation.md)
+  - [Quick start](/getting-started/quick-start.md)
+  - [Update from version 3](/getting-started/update-from-3.md)
+- **Features**
+  - [Add code to your site](/features/add-code.md)
+  - [Code for single posts](/features/single-post-code.md)
+  - [PHP code](/features/php-code.md)
+  - [AMP pages](/features/amp.md)
+  - [Share links](/features/share-links.md)
+- **Settings reference**
+  - [Settings overview](/settings/overview.md)
+  - [Header & Footer tab](/settings/header-footer-tab.md)
+  - [Head Cleanup tab](/settings/head-cleanup-tab.md)
+  - [Features tab](/settings/features-tab.md)
+  - [Security tab](/settings/security-tab.md)
+  - [Scripts & Styles tab](/settings/scripts-styles-tab.md)
+  - [Minify tab](/settings/minify-tab.md)
+  - [Advanced tab](/settings/advanced-tab.md)
+  - [Tools tab](/settings/tools-tab.md)
+- **Help**
+  - [FAQ](/help/faq.md)
+  - [Troubleshooting](/help/troubleshooting.md)
+  - [Changelog](/help/changelog.md)
+- **Developers**
+  - [Hooks](/developers/hooks.md)
+  - [Data reference](/developers/data-reference.md)
+  - [Security model](/developers/security.md)

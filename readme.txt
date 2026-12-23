@@ -1,92 +1,163 @@
-=== Easy Header Footer - Speedup, Security and Minify ===
+=== Easy Header Footer - Header & Footer Code, Head Cleanup and Minify ===
 Contributors: infosatech
-Tags: header, footer, code, content, css, facebook pixel, footer code, footer scripts, footers, google analytics, head, header code, header scripts, headers, insert, insert code, insert scripts, js, meta, meta tags, scripts, wpmu, amp, php
-Requires at least: 4.6
-Tested up to: 5.2
-Stable tag: 3.2.2
-Requires PHP: 5.6
+Tags: header, footer, google analytics, security headers, minify
+Requires at least: 5.6
+Tested up to: 7.2
+Stable tag: 4.0.0
+Requires PHP: 7.4
 Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
-License URI: http://www.gnu.org/licenses/gpl.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-It is a very lightweight plugin for customizing WordPress header, add custom code and enable, disable or remove the unwanted meta tags and links from the source code.
+Add code to the header, body and footer of your site, clean up the page head, send security headers and minify HTML.
 
 == Description ==
 
-It is a very lightweight plugin for customizing WordPress header, add custom code and enable, disable or remove the unwanted meta tags and links from the source code on a WordPress site. It is a simple plugin that lets you insert code like Google Analytics, custom CSS, Facebook Pixel, and more to your WordPress site header and footer. No need to edit your theme files!
+Easy Header Footer adds your own code to every page of your site: Google Analytics, a tracking pixel, a chat window, meta tags or CSS. You do not edit theme files, so your code stays when you change or update the theme.
 
-The simple interface of the Easy Header Footer plugin gives you one place where you can insert scripts, rather than dealing with dozens of different plugins.
+It also removes what your pages do not need, and sends headers that protect your visitors. Everything is off until you turn it on.
 
-### Features - What does this plugin do?
+= Add code =
 
-* Quick to set up
-* Simple to insert scripts and styles.
-* Supports **Official AMP** Plugin.
-* Allows PHP Execution.
-* Insert **header code and/or footer code**
-* Add **Google Analytics** code to any theme
-* Add **custom CSS** across themes
-* Insert **Facebook pixel code**
-* Insert any code or **script, including HTML and Javascript**
-* Remove different **WordPress meta tags** from wp head.
-* Disable **JSON, Rest API, Feed and XML-RPC** functionality.
-* Add some **security headers** and **disable user enumeration** to **prevent brute force attacks**.
-* **Minification of HTML, CSS and JS** code.
-* Remove version number from scripts and css files.
+* **Header, body and footer code** for the whole site.
+* Code for **a single post or page**, in place of the site-wide code or together with it.
+* Set the **priority** to print your code earlier or later.
+* Code for **AMP pages** of the official AMP plugin.
+* **PHP** in your code, for developers. Off by default, and only for administrators.
+* **Share links**: placeholders for your own share buttons.
 
-#### Compatibility
+= Clean up =
 
-* This plugin is fully compatible with WordPress Version 4.6 and beyond and also compatible with any WordPress theme.
+* Remove **generator tags**, RSD, shortlinks, feed links, DNS prefetch hints and more. A live preview shows what goes.
+* Remove **jQuery Migrate** and the **version** in the address of scripts and stylesheets.
+* **Defer or async** loading of scripts, with exceptions.
+* **Minify HTML** and the CSS and JavaScript inside the page, or remove only HTML comments.
 
-#### Support
+= Protect =
 
-* Community support via the [support forums](https://wordpress.org/support/plugin/remove-wp-meta-tags) at WordPress.org.
+* Send **security headers**: No-Sniff, frame protection and HSTS. A live preview shows them.
+* **Hide usernames** from visitors.
+* Turn off **XML-RPC**, **feeds** and the **REST API** for visitors.
 
-#### Contribute
-* Active development of this plugin is handled [on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/).
-* Feel free to [fork the project on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/) and submit your contributions via pull request.
+= Move and back up =
 
-Like Easy Header Footer plugin? Consider leaving a [5 star review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post).
+* **Export**, copy, **import** and reset your settings.
+
+= Documentation and support =
+
+* [Documentation](https://github.com/iamsayan/remove-wp-meta-tags/blob/master/docs/README.md): every feature and setting.
+* [Support forum](https://wordpress.org/support/plugin/remove-wp-meta-tags/).
+* [Source code on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/).
+
+Do you like Easy Header Footer? Please leave a [5-star review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post).
 
 == Installation ==
 
-1. Visit 'Plugins > Add New'.
-1. Search for 'Easy Header Footer' and install it.
-1. Or you can upload the `remove-wp-meta-tags` folder to the `/wp-content/plugins/` directory manually.
-1. Activate Easy Header Footer from your Plugins page.
-1. After activation go to 'Settings > Easy Header Footer'.
-1. Enable options as per your need and save changes.
-
-To go back to default state, just disable the plugin options located into 'Plugins > Easy Header Footer' menu and save changes.
+1. Go to **Plugins → Add New** and search for "Easy Header Footer".
+2. Click **Install Now**, then **Activate**.
+3. Go to **Settings → Easy Header Footer**, turn on what you need and click **Save Changes**.
 
 == Frequently Asked Questions ==
 
-= How to use this plugin? =
+= How do I add Google Analytics or a tracking pixel? =
 
-Go to 'Settings > Easy Header Footer' and check the options and hit 'Save Changes'.
+Paste the whole code, with its `<script>` tags, in **Header Code** on the **Header & Footer** tab and save. If the service gave you a `<noscript>` part, put it in **Body Code**.
 
-= Is there an admin interface for this plugin? =
+= How do I add code to one page only? =
 
-Yes. You can access this from 'Settings > Easy Header Footer'
+Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code.
 
-= How to check this is working? =
+= I saved a setting but my site did not change. =
 
-Open any page's source code of your website and you will see the change.
+Clear the cache of your caching plugin, host or CDN. Then open the page in a private window and view its source.
 
-Use the plugin to test it.
+= The Body Code does not show. =
+
+Your theme does not call `wp_body_open()`. Ask its author to add it, or use **Footer Code**.
+
+= Who can add code? =
+
+Administrators can add site-wide code. Administrators and editors can add code to single posts. On multisite, only super admins can add code.
+
+= The PHP in a post stopped working after the update to 4.0. =
+
+Before 4.0, authors could add PHP to their posts, so that code now needs the approval of an administrator. Find the post under **Settings → Easy Header Footer → Tools**, open it, read the code, check the box below it and update the post.
+
+= A menu, slider or form stopped working. =
+
+Set **Load Scripts** to **Normal** and turn off **Remove jQuery Migrate** on the **Scripts & Styles** tab. If a form does not send, turn off **Disable REST API for Visitors** on the **Features** tab.
+
+= Does it delete my data when I remove it? =
+
+Only if you turn on **Delete Data on Uninstall** on the **Advanced** tab first.
 
 == Screenshots ==
 
-1. Custom Header Footer Code
-2. WP Head Cleanup
-3. Minify HTML
-4. Security headers
-5. Remove version numbers
-6. Meta Box
+1. Header & Footer: code for every page.
+2. Head Cleanup, with a preview of the page head.
+3. Minify.
+4. Security, with the headers your site sends.
+5. Scripts & Styles.
+6. The Easy Header Footer box in the block editor.
 
 == Changelog ==
 
 If you like Easy Header Footer, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+
+= 4.0.0 =
+Release Date: Unreleased
+
+A complete rewrite. Your settings and codes are kept. Read [Update from version 3](https://github.com/iamsayan/remove-wp-meta-tags/blob/master/docs/getting-started/update-from-3.md) before you update a site that uses PHP in its codes.
+
+**Important changes**
+
+* Changed: Requires WordPress 5.6 and PHP 7.4 or later.
+* Changed: PHP in the code of single posts runs only after an administrator approves it. The new **Posts with Their Own Code** list on the **Tools** tab shows posts to check.
+* Changed: The **Easy Header Footer** box in the editor is only for users who can add unfiltered HTML. Authors no longer see it.
+* Changed: Deleting the plugin keeps your settings, unless you turn on the new **Delete Data on Uninstall**.
+* Changed: **Shorten Internal Links** in the minifier is off for new installs.
+
+**Security**
+
+* Security: Authors could add JavaScript to their posts, and PHP when PHP execution was on. Code now needs the `unfiltered_html` capability, and PHP needs an administrator.
+* Security: On multisite, the administrator of any site could add code and run PHP. Only super admins can now, and PHP saved before must be approved.
+* Security: PHP cannot be added when `DISALLOW_FILE_EDIT` is set, and `EHF_DISABLE_PHP` in `wp-config.php` turns it off.
+* Security: PHP was printed as text in the page when PHP execution was off. It is now removed.
+* Security: Anyone logged in could make the site rebuild its permalinks through an unprotected request. The request is gone.
+* Security: Imported settings were saved without checks. They now go through the same checks as the settings form.
+* Security: **Hide Usernames from Visitors** could be bypassed, and did not cover the REST API and the user sitemap.
+* Security: **Disable XML-RPC** left pingbacks and other methods on that need no login.
+* Security: **Disable Feeds** could be bypassed with addresses such as `/?feed=rss2`.
+* Security: Allowing other sites to frame yours sent a header browsers ignore. It is now `Content-Security-Policy: frame-ancestors`, with checked addresses.
+
+**New**
+
+* Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
+* Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
+* Added: **Remove Version from Scripts** also covers script modules.
+* Added: Filters `ehf/code`, `ehf/security_headers`, `ehf/minify`, `ehf/keep_html_comment`, `ehf/meta_box_post_types` and `ehf/sanitize_settings`, and the action `ehf/loaded`.
+* Added: Documentation for every setting.
+
+**Improvements**
+
+* Improved: Settings are grouped by what they change: jQuery Migrate is on **Scripts & Styles**, HTML comments on **Minify**, DNS prefetch on **Head Cleanup**, and PHP on the new **Advanced** tab.
+* Improved: An error in your PHP code no longer breaks the page.
+* Improved: Nothing of the plugin is loaded on your site except the code you add.
+
+**Bug fixes**
+
+* Fixed: Backslashes were removed from your codes.
+* Fixed: The AMP header code was never printed, and the AMP CSS was printed twice.
+* Fixed: Removing `media` from stylesheets broke mobile and print styles. Only `media="all"` is removed now.
+* Fixed: The viewport tag you add as Header Code was removed too when **Remove Viewport Tag** was on.
+* Fixed: Defer and async were added to scripts inside the page.
+* Fixed: The DNS prefetch setting removed the wrong hints.
+* Fixed: Footer code could use the settings of another post, after a list of posts.
+* Fixed: The code of a post could be copied to other posts saved at the same time.
+* Fixed: The minifier joined words, changed canonical and social media addresses, and broke scripts with `//` in a text.
+* Fixed: The minifier no longer changes `https:` addresses.
+* Fixed: AMP and HSTS settings were lost when you saved while they were hidden.
+* Removed: The setting for multibyte encoding. Every character is safe now.
 
 = 3.2.2 =
 Release Date: June 20, 2019
@@ -99,36 +170,11 @@ Release Date: June 20, 2019
 * From now this plugin will keep plugin settings after uninstalltion. But you can remove it from Tools > Reset Settings.
 * Added new icons.
 
-= 3.2.1 =
-Release Date: April 28, 2019
-
-* Added: An option in WP Meta tabs to remove HTML comments.
-* Fixed: The Rest API disable mechanism for WP Version 4.7+.
-* Fixed: Twitter share link.
-* Improved: From now, plugin will automatically regenrate permalinks, if you enable or disable feed from Disable Tab.
-* Removed: Some unused codes.
-* Compatibility upto WordPress 5.2.
-
-= 3.2.0 =
-Release Date: April 24, 2019
-
-* Added: An option in WP Meta tabs to remove HTML comments.
-* Added: An option to Load Javascript files Asyncrhronously.
-* Improved: The header footer code output mechanism. From now it will show the codes directly from the individual post meta, even if no codes exist on plugin settings.
-* Improved: The Disable User Enumeration process.
-* Improved: The feed disable mechanism.
-* Improved: HSTS option wiil be visible in plugin settings, if SSL is active on your site.
-* Improved: Admin UI.
-* Fixed: Duplicate HTML Tag error in Browser Console.
-* Fixed: Some Error Notice.
-* Fixed: Some untranslated strings.
-* Compatibility upto WordPress 5.1.
-
 = Other Versions =
 
-* View the <a href="https://plugins.svn.wordpress.org/remove-wp-meta-tags/trunk/changelog.txt" target="_blank">Changelog</a> file.
+* View the [changelog](https://plugins.svn.wordpress.org/remove-wp-meta-tags/trunk/changelog.txt) of older versions.
 
 == Upgrade Notice ==
 
-= 3.2.0 =
-In this release, several bug fixes and enhancements has been introduced. Please update the plugin on your website now to get these fixes and enhancements.
+= 4.0.0 =
+Security release and complete rewrite. Needs PHP 7.4 and WordPress 5.6. Settings are kept. PHP in single posts must be approved by an administrator: see the Tools tab.
