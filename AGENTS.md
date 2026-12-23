@@ -78,4 +78,10 @@ Do this in the same change as the code.
 3. Run `bash .github/scripts/check-version.sh`, all checks above and `npm run zip`, and test the zip.
 4. Merge to `master` and publish a GitHub release with the version as its tag. The workflow deploys it.
 
-`.wordpress-org/` does not exist yet. The deploy leaves the images on wordpress.org alone while it is missing. **If you create it, add every image** (banners, icons, all screenshots): files that are not in it are deleted on wordpress.org.
+## Images on wordpress.org
+
+`.wordpress-org/` holds every image of the plugin page: banners, icons and `screenshot-1.png` to `screenshot-6.png`. The numbers match the captions under **Screenshots** in `readme.txt`.
+
+- The folder is copied to wordpress.org as it is. **A file removed here is deleted there.**
+- `.github/workflows/assets.yml` publishes changed images from `master` without a release, and `deploy.yml` with each release. The first one runs when changed images are pushed to `master` and updates the live plugin page; it stops when plugin files differ from the released version, and the images then go out with the next release.
+- Retake a screenshot when its screen changes. Use a test site without real data.
