@@ -518,7 +518,13 @@ $bp-small: 782px
     color: $ink
 
 .ehf-field--toggle .ehf-field__label
-  padding-top: 2px
+  padding-top: 4px
+  line-height: 20px
+
+  // WordPress centers labels in their line, which moves the text down.
+  label
+    display: block
+    line-height: inherit
 
 .ehf-field__control
   min-width: 0
@@ -528,8 +534,11 @@ $bp-small: 782px
   grid-template-columns: 36px minmax(0, 1fr)
   gap: 0 14px
 
+  // The first line is as high as the toggle and starts at the same place, so
+  // their centers match.
   .ehf-field__help
-    margin-top: 2px
+    margin-top: 4px
+    line-height: 20px
 
   .ehf-field__note
     grid-column: 2
