@@ -27,10 +27,10 @@ $bp-small: 782px
 // Header: name, links and the tabs, kept in view while scrolling.
 
 #wpcontent .ehf-header
-  margin-left: -20px
+  margin-inline-start: -20px
 
   @media screen and (max-width: $bp-small)
-    margin-left: -10px
+    margin-inline-start: -10px
 
 .ehf-header
   position: sticky
@@ -176,14 +176,24 @@ $bp-small: 782px
     .dashicons
       color: $accent
 
+// Keep a focused field clear of the sticky header and the save bar.
+.ehf-main
+  a, button, input, select, textarea, summary
+    scroll-margin: 150px 0 90px
+
+#ehf-save[aria-disabled="true"]
+  opacity: .6
+
 // Page layout: settings on the left, help on the right.
 
 .ehf-wrap
-  margin: 24px 20px 0 0
+  margin: 24px 0 0
+  margin-inline-end: 20px
   max-width: 1240px
 
   @media screen and (max-width: $bp-small)
-    margin: 16px 10px 0 0
+    margin: 16px 0 0
+    margin-inline-end: 10px
 
 .ehf-layout
   display: grid
@@ -345,7 +355,7 @@ $bp-small: 782px
     transform: rotate(90deg)
 
   details > p
-    padding-left: 24px
+    padding-inline-start: 24px
 
   p
     max-width: 72ch
@@ -572,14 +582,16 @@ $bp-small: 782px
 
 .ehf-preview__title
   display: inline-block
-  padding: 14px 0 12px 24px
+  padding: 14px 0 12px
+  padding-inline-start: 24px
 
   @media screen and (max-width: $bp-small)
-    padding-left: 16px
+    padding-inline-start: 16px
 
 .ehf-preview__source
   display: inline-block
-  margin: 0 0 0 10px
+  margin: 0
+  margin-inline-start: 10px
   color: $subtle
 
   // On its own line below the title.
@@ -592,6 +604,8 @@ $bp-small: 782px
   padding: 10px 0
   list-style: none
   counter-reset: line
+  // Code reads from left to right in every language.
+  direction: ltr
   font-size: 12px
   background: #f6f7f7
   border-top: 1px solid $line-soft
@@ -644,7 +658,8 @@ $bp-small: 782px
     padding: 10px 16px
 
 .ehf-savebar__status
-  margin: 0 auto 0 0
+  margin: 0
+  margin-inline-end: auto
   color: $subtle
 
   &[data-state="dirty"]

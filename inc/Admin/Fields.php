@@ -105,7 +105,7 @@ final class Fields {
 				}
 				?>
 				<span class="ehf-toggle">
-					<input type="checkbox" role="switch" class="ehf-toggle__input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $field['on'] ?? '1' ); ?>" aria-describedby="<?php echo esc_attr( $help_id ); ?>" <?php checked( $this->options->enabled( $key ) ); ?> <?php disabled( $disabled && ! $this->options->enabled( $key ) ); ?> />
+					<input type="checkbox" role="switch" class="ehf-toggle__input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $field['on'] ?? '1' ); ?>" <?php $this->described_by( $help_id ); ?> <?php checked( $this->options->enabled( $key ) ); ?> <?php disabled( $disabled && ! $this->options->enabled( $key ) ); ?> />
 					<span class="ehf-toggle__track" aria-hidden="true"></span>
 				</span>
 				<?php
@@ -113,7 +113,7 @@ final class Fields {
 
 			case Schema::SELECT:
 				?>
-				<select class="ehf-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" aria-describedby="<?php echo esc_attr( $help_id ); ?>">
+				<select class="ehf-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" <?php $this->described_by( $help_id ); ?>>
 					<?php foreach ( Layout::choices( $key ) as $choice => $label ) : ?>
 						<option value="<?php echo esc_attr( (string) $choice ); ?>" <?php selected( $value, (string) $choice ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
@@ -124,20 +124,31 @@ final class Fields {
 			case Schema::CODE:
 			case Schema::CSS:
 				?>
-				<textarea class="ehf-input ehf-code" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="8" spellcheck="false" data-mode="<?php echo Schema::CSS === $type ? 'css' : 'html'; ?>" aria-describedby="<?php echo esc_attr( $help_id ); ?>" <?php disabled( $disabled ); ?>><?php echo "\n" . esc_textarea( $value ); ?></textarea>
+				<textarea class="ehf-input ehf-code" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="8" spellcheck="false" data-mode="<?php echo Schema::CSS === $type ? 'css' : 'html'; ?>" <?php $this->described_by( $help_id ); ?> <?php disabled( $disabled ); ?>><?php echo "\n" . esc_textarea( $value ); ?></textarea>
 				<?php
 				break;
 
 			case Schema::PRIORITY:
 				?>
-				<input type="number" class="ehf-input ehf-input--small" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" min="0" max="99999" step="1" placeholder="10" aria-describedby="<?php echo esc_attr( $help_id ); ?>" />
+				<input type="number" class="ehf-input ehf-input--small" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" min="0" max="99999" step="1" placeholder="10" <?php $this->described_by( $help_id ); ?> />
 				<?php
 				break;
 
 			default:
 				?>
-				<input type="text" class="ehf-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" autocomplete="off" spellcheck="false" aria-describedby="<?php echo esc_attr( $help_id ); ?>" />
+				<input type="text" class="ehf-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" autocomplete="off" spellcheck="false" <?php $this->described_by( $help_id ); ?> />
 				<?php
+		}
+	}
+
+	/**
+	 * Connect a field with its help text for screen readers.
+	 *
+	 * @param string $help_id HTML id of the help text, or ''.
+	 */
+	private function described_by( string $help_id ): void {
+		if ( '' !== $help_id ) {
+			echo 'aria-describedby="' . esc_attr( $help_id ) . '"';
 		}
 	}
 

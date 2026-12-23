@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T15:21:22+00:00\n"
+"POT-Creation-Date: 2026-12-23T15:33:50+00:00\n"
 "Project-Id-Version: Easy Header Footer - Speedup, Security and Minify 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
@@ -39,19 +39,19 @@ msgstr ""
 msgid "https://www.sayandatta.co.in"
 msgstr ""
 
-#: inc/Admin/Fields.php:154
+#: inc/Admin/Fields.php:165
 msgid "You cannot turn this on: it needs an administrator who can add unfiltered HTML, and file editing must not be turned off in wp-config.php."
 msgstr ""
 
-#: inc/Admin/Fields.php:155
+#: inc/Admin/Fields.php:166
 msgid "You cannot change this code. Your user account is not allowed to add unfiltered HTML."
 msgstr ""
 
-#: inc/Admin/Fields.php:157
+#: inc/Admin/Fields.php:168
 msgid "The PHP in this code is not approved, so it does not run. A super admin can approve it: read the code, turn Run PHP Code off and save, then turn it on and save again."
 msgstr ""
 
-#: inc/Admin/Fields.php:159
+#: inc/Admin/Fields.php:170
 msgid "You opened this page without HTTPS, so your site may not be ready for this."
 msgstr ""
 
@@ -68,7 +68,7 @@ msgid "Printed on every page of your site. Use it for analytics, tracking pixels
 msgstr ""
 
 #: inc/Admin/Layout.php:45
-#: inc/Admin/MetaBox.php:74
+#: inc/Admin/MetaBox.php:76
 msgid "Header Code"
 msgstr ""
 
@@ -85,7 +85,7 @@ msgid "A lower number prints the code earlier in the header. Default: 10."
 msgstr ""
 
 #: inc/Admin/Layout.php:53
-#: inc/Admin/MetaBox.php:75
+#: inc/Admin/MetaBox.php:77
 msgid "Body Code"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgid "Printed right after <body>. Your theme must support it, as most current t
 msgstr ""
 
 #: inc/Admin/Layout.php:57
-#: inc/Admin/MetaBox.php:76
+#: inc/Admin/MetaBox.php:78
 msgid "Footer Code"
 msgstr ""
 
@@ -662,82 +662,86 @@ msgstr ""
 msgid "Remove id and media"
 msgstr ""
 
-#: inc/Admin/MetaBox.php:62
+#: inc/Admin/MetaBox.php:64
 #: inc/Admin/SettingsPage.php:68
 #: inc/Admin/SettingsPage.php:69
 msgid "Easy Header Footer"
 msgstr ""
 
-#: inc/Admin/MetaBox.php:74
+#: inc/Admin/MetaBox.php:76
 msgid "Do not print the site-wide header code here"
 msgstr ""
 
-#: inc/Admin/MetaBox.php:75
+#: inc/Admin/MetaBox.php:77
 msgid "Do not print the site-wide body code here"
 msgstr ""
 
-#: inc/Admin/MetaBox.php:76
+#: inc/Admin/MetaBox.php:78
 msgid "Do not print the site-wide footer code here"
 msgstr ""
 
-#: inc/Admin/MetaBox.php:79
+#: inc/Admin/MetaBox.php:81
 msgid "This code is printed only on this page, after the site-wide code."
 msgstr ""
 
-#: inc/Admin/MetaBox.php:91
+#: inc/Admin/MetaBox.php:93
 msgid "This code contains PHP that is not approved, so it does not run. Older versions let authors add PHP here."
 msgstr ""
 
-#: inc/Admin/MetaBox.php:93
+#: inc/Admin/MetaBox.php:95
 msgid "I have read the code. Let its PHP run."
 msgstr ""
 
-#: inc/Admin/Notices.php:86
+#: inc/Admin/Notices.php:98
 msgid "The settings were imported."
 msgstr ""
 
-#: inc/Admin/Notices.php:87
+#: inc/Admin/Notices.php:99
+msgid "The settings were imported, except some code that is not allowed."
+msgstr ""
+
+#: inc/Admin/Notices.php:100
 msgid "Nothing was imported. Choose a .json file exported from this plugin, or paste its contents."
 msgstr ""
 
-#: inc/Admin/Notices.php:88
+#: inc/Admin/Notices.php:101
 msgid "All settings are back to their defaults."
 msgstr ""
 
-#: inc/Admin/Notices.php:108
+#: inc/Admin/Notices.php:121
 msgid "Easy Header Footer is active. Nothing changes on your site until you turn something on."
 msgstr ""
 
-#: inc/Admin/Notices.php:110
+#: inc/Admin/Notices.php:123
 msgid "Open the settings"
 msgstr ""
 
-#: inc/Admin/Notices.php:144
+#: inc/Admin/Notices.php:157
 msgid "You have used Easy Header Footer for more than a week. If it helps you, please leave a review on WordPress.org."
 msgstr ""
 
-#: inc/Admin/Notices.php:145
+#: inc/Admin/Notices.php:158
 msgid "Write a review"
 msgstr ""
 
-#: inc/Admin/Notices.php:146
+#: inc/Admin/Notices.php:159
 msgid "I already did"
 msgstr ""
 
-#: inc/Admin/Notices.php:148
+#: inc/Admin/Notices.php:161
 msgid "Easy Header Footer is free. If it is useful to you, a donation supports its development."
 msgstr ""
 
-#: inc/Admin/Notices.php:149
+#: inc/Admin/Notices.php:162
 #: inc/Admin/PluginLinks.php:58
 msgid "Donate"
 msgstr ""
 
-#: inc/Admin/Notices.php:150
+#: inc/Admin/Notices.php:163
 msgid "Do not ask again"
 msgstr ""
 
-#: inc/Admin/Notices.php:159
+#: inc/Admin/Notices.php:172
 msgid "Maybe later"
 msgstr ""
 
@@ -758,7 +762,7 @@ msgstr ""
 
 #: inc/Admin/SettingsPage.php:106
 #: inc/Admin/Tools.php:84
-#: inc/Admin/Tools.php:202
+#: inc/Admin/Tools.php:206
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -770,35 +774,35 @@ msgstr ""
 msgid "Saved, but some code was not changed: you are not allowed to add PHP."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:154
+#: inc/Admin/SettingsPage.php:167
 msgid "Saving…"
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:155
+#: inc/Admin/SettingsPage.php:168
 msgid "You have unsaved changes."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:156
+#: inc/Admin/SettingsPage.php:169
 msgid "That did not work. Reload the page and try again."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:157
+#: inc/Admin/SettingsPage.php:170
 msgid "Copied."
 msgstr ""
 
-#: inc/Admin/SettingsPage.php:158
+#: inc/Admin/SettingsPage.php:171
 msgid "Your browser blocked the clipboard. Use Export Settings instead."
 msgstr ""
 
-#: inc/Admin/Tools.php:155
+#: inc/Admin/Tools.php:159
 msgid "Header"
 msgstr ""
 
-#: inc/Admin/Tools.php:156
+#: inc/Admin/Tools.php:160
 msgid "Body"
 msgstr ""
 
-#: inc/Admin/Tools.php:157
+#: inc/Admin/Tools.php:161
 msgid "Footer"
 msgstr ""
 
@@ -810,7 +814,7 @@ msgstr ""
 msgid "REST API restricted to only authenticated users."
 msgstr ""
 
-#: inc/Frontend/UserEnumeration.php:84
+#: inc/Frontend/UserEnumeration.php:98
 msgid "Sorry, you are not allowed to list users."
 msgstr ""
 

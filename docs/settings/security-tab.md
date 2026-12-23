@@ -14,6 +14,8 @@ Attackers collect usernames before they guess passwords.
 | --- | --- | --- |
 | **Hide Usernames from Visitors** | Blocks `?author=1` addresses, the user list of the REST API and the user sitemap. | Off |
 
+The author name and link are also left out of the data other sites get when they embed one of your posts.
+
 ## Security Headers
 
 Instructions your site sends to browsers with each page. Caching plugins may need their cache cleared before you see a change.

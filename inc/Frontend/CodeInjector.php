@@ -108,7 +108,7 @@ final class CodeInjector implements Service {
 		}
 
 		$code = implode( "\n", array_filter( $parts, static fn( string $part ): bool => '' !== trim( $part ) ) );
-		$code = ShareLinks::replace( $code );
+		$code = ShareLinks::replace( $code, $post_id );
 
 		/**
 		 * Filters the code printed in the header, after the body tag or in the footer.
@@ -120,7 +120,7 @@ final class CodeInjector implements Service {
 		 */
 		$code = (string) apply_filters( 'ehf/code', $code, $place, $post_id );
 
-		if ( ob_get_level() && $this->options->enabled( 'rm_meta_viewport_cb' ) ) {
+		if ( OutputBuffer::is_active() && $this->options->enabled( 'rm_meta_viewport_cb' ) ) {
 			$code = OutputBuffer::keep_viewport( $code );
 		}
 

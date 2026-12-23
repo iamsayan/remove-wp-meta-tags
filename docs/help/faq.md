@@ -53,7 +53,7 @@ The tags on the **Head Cleanup** tab are not used for ranking. Leave the viewpor
 <details>
 <summary>Does "Hide Usernames from Visitors" hide author pages?</summary>
 
-No. Author archives and their links stay. It stops lists of users: `?author=1` addresses, the REST API and the user sitemap.
+No. Author archives and their links stay. It stops lists of users: `?author=1` addresses, the REST API, the user sitemap, and the author name other sites get when they embed a post.
 
 </details>
 

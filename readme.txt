@@ -125,7 +125,7 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 * Security: PHP was printed as text in the page when PHP execution was off. It is now removed.
 * Security: Anyone logged in could make the site rebuild its permalinks through an unprotected request. The request is gone.
 * Security: Imported settings were saved without checks. They now go through the same checks as the settings form.
-* Security: **Hide Usernames from Visitors** could be bypassed, and did not cover the REST API and the user sitemap.
+* Security: **Hide Usernames from Visitors** could be bypassed, and did not cover the REST API, the user sitemap and embeds.
 * Security: **Disable XML-RPC** left pingbacks and other methods on that need no login.
 * Security: **Disable Feeds** could be bypassed with addresses such as `/?feed=rss2`.
 * Security: Allowing other sites to frame yours sent a header browsers ignore. It is now `Content-Security-Policy: frame-ancestors`, with checked addresses.
@@ -150,7 +150,8 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 * Fixed: The AMP header code was never printed, and the AMP CSS was printed twice.
 * Fixed: Removing `media` from stylesheets broke mobile and print styles. Only `media="all"` is removed now.
 * Fixed: The viewport tag you add as Header Code was removed too when **Remove Viewport Tag** was on.
-* Fixed: Defer and async were added to scripts inside the page.
+* Fixed: Defer and async were added to scripts inside the page, and broke scripts that have code right after them. Those scripts, and the ones they need, now load as usual.
+* Fixed: Removing versions also removed all but one font family from Google Fonts addresses.
 * Fixed: The DNS prefetch setting removed the wrong hints.
 * Fixed: Footer code could use the settings of another post, after a list of posts.
 * Fixed: The code of a post could be copied to other posts saved at the same time.

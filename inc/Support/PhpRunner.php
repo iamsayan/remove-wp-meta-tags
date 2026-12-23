@@ -24,6 +24,13 @@ defined( 'ABSPATH' ) || exit;
 final class PhpRunner {
 
 	/**
+	 * A PHP opening tag, also the short ones. Not every "<?": "<?xml" and
+	 * regular expressions such as /<?div/ in JavaScript are not PHP. Code without
+	 * a match is never run, so a miss here cannot run anything.
+	 */
+	private const OPEN_TAG = '/<\?(?:php\b|=|\s|\$|\z|(?:echo|print|if|else|elseif|for|foreach|while|switch|end[a-z]+|include|require|include_once|require_once|function|return|exit|die)\b|(?!xml\b)[a-z_\\\\][\w\\\\]*\s*(?:\(|::))/i';
+
+	/**
 	 * Saved settings.
 	 *
 	 * @var Options
@@ -47,12 +54,12 @@ final class PhpRunner {
 	}
 
 	/**
-	 * Whether a text has a PHP opening tag (also the short ones).
+	 * Whether a text has a PHP opening tag.
 	 *
 	 * @param string $code Code.
 	 */
 	public static function contains_php( string $code ): bool {
-		return 1 === preg_match( '/<\?(?!xml\b)/i', $code );
+		return 1 === preg_match( self::OPEN_TAG, $code );
 	}
 
 	/**
@@ -97,10 +104,44 @@ final class PhpRunner {
 		}
 
 		if ( ! $trusted || self::is_blocked() || ! $this->options->enabled( 'rm_allow_php_exec' ) ) {
-			return (string) preg_replace( '/<\?(?!xml\b).*?(?:\?>\n?|\z)/is', '', $code );
+			return self::remove_php( $code );
 		}
 
 		return self::run( $code );
+	}
+
+	/**
+	 * Remove the PHP from a text.
+	 *
+	 * PHP itself reads the code to find where each part ends: a "?>" inside a
+	 * string does not end it, and what follows would show the source.
+	 *
+	 * @param string $code Code.
+	 */
+	private static function remove_php( string $code ): string {
+		$output = '';
+		while ( preg_match( self::OPEN_TAG, $code, $match, PREG_OFFSET_CAPTURE ) ) {
+			$output .= substr( $code, 0, $match[0][1] );
+			if ( ! function_exists( 'token_get_all' ) ) {
+				// Without the tokenizer, the end is not certain: drop the rest.
+				return $output;
+			}
+
+			// A full tag, so the result does not depend on "short_open_tag".
+			$php    = '<?php ' . preg_replace( '/^<\?(?:php\b|=)?/i', '', substr( $code, $match[0][1] ) );
+			$length = 0;
+			$closed = false;
+			foreach ( @token_get_all( $php ) as $token ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Warns about unfinished comments.
+				$length += strlen( is_array( $token ) ? $token[1] : $token );
+				if ( is_array( $token ) && T_CLOSE_TAG === $token[0] ) {
+					$closed = true;
+					break;
+				}
+			}
+			$code = $closed ? substr( $php, $length ) : '';
+		}
+
+		return $output . $code;
 	}
 
 	/**

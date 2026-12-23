@@ -123,7 +123,7 @@ final class HtmlMinifier {
 				$parts[ $index ] = $this->tag( $part, $html5 );
 			} elseif ( $this->is_on( 'whitespace' ) ) {
 				// One space stays: between inline elements it is visible.
-				$parts[ $index ] = preg_replace( array( '~[ \t\r\f]*\n[ \t\r\n\f]*~', '~[ \t\f]{2,}~' ), array( "\n", ' ' ), $part );
+				$parts[ $index ] = preg_replace( array( '~[ \t\r\f]*\n[ \t\r\n\f]*~', '~[ \t\f]{2,}~' ), array( "\n", ' ' ), $part ) ?? $part;
 			}
 		}
 
@@ -138,7 +138,7 @@ final class HtmlMinifier {
 	 */
 	private function tag( string $tag, bool $html5 ): string {
 		if ( $html5 && $this->is_on( 'void_slash' ) && preg_match( '~^<(?:' . self::VOID_TAGS . ')\b~i', $tag ) ) {
-			$tag = (string) preg_replace( '~(?:\s+|(?<=["\'])|(?<=^<br)|(?<=^<hr)|(?<=^<wbr))/>$~i', '>', $tag );
+			$tag = preg_replace( '~(?:\s+|(?<=["\'])|(?<=^<br)|(?<=^<hr)|(?<=^<wbr))/>$~i', '>', $tag ) ?? $tag;
 		}
 
 		if ( ! $this->is_on( 'relative_urls' ) && ! $this->is_on( 'protocol_urls' ) ) {
@@ -155,11 +155,11 @@ final class HtmlMinifier {
 			return $tag;
 		}
 
-		return (string) preg_replace_callback(
+		return preg_replace_callback(
 			'~(\s(href|src|srcset|imagesrcset|action|poster)=)(["\'])(.*?)\3~is',
-			fn( array $attr ): string => $attr[1] . $attr[3] . $this->urls( $attr[4], in_array( $name, array( 'a', 'area', 'form' ), true ) ) . $attr[3],
+			fn( array $attr ): string => $attr[1] . $attr[3] . $this->urls( $attr[4], in_array( $name, array( 'a', 'area', 'form' ), true ), false !== stripos( $attr[2], 'srcset' ) ) . $attr[3],
 			$tag
-		);
+		) ?? $tag;
 	}
 
 	/**
@@ -167,16 +167,21 @@ final class HtmlMinifier {
 	 *
 	 * @param string $value   Attribute value.
 	 * @param bool   $is_link Whether the attribute is a link to follow, not a file to load.
+	 * @param bool   $is_list Whether the attribute is a list of addresses.
 	 */
-	private function urls( string $value, bool $is_link ): string {
+	private function urls( string $value, bool $is_link, bool $is_list ): string {
+		// An address can have commas in it. In a list, one that separates follows a
+		// size ("2x,") or has a space after it.
+		$start = $is_list ? '(^|,(?=\s)|\s[\d.]+[wxh],)' : '(^)';
+
 		if ( $this->is_on( 'relative_urls' ) && '' !== $this->host ) {
-			$value = (string) preg_replace( '~(^|,)(\s*)(?:https?:)?//' . preg_quote( $this->host, '~' ) . '/(?!/)~i', '$1$2/', $value );
+			$value = preg_replace( '~' . $start . '(\s*)(?:https?:)?//' . preg_quote( $this->host, '~' ) . '/(?!/)~i', '$1$2/', $value ) ?? $value;
 		}
 
 		// Only http: goes. Without https:, a page opened over HTTP would load the
 		// file unencrypted; and links to other sites may not have HTTPS.
 		if ( $this->is_on( 'protocol_urls' ) && ! $is_link ) {
-			$value = (string) preg_replace( '~(^|,)(\s*)http://~i', '$1$2//', $value );
+			$value = preg_replace( '~' . $start . '(\s*)http://~i', '$1$2//', $value ) ?? $value;
 		}
 
 		return $value;
@@ -188,7 +193,7 @@ final class HtmlMinifier {
 	 * @param string $comment Comment.
 	 */
 	private function is_kept_comment( string $comment ): bool {
-		$keep = 1 === preg_match( '~^<!--(?:\[if\b|<!|!|\s*/?noptimize|\s*/?noindex|\s*/?googleo|esi\b|#)~i', $comment )
+		$keep = 1 === preg_match( '~^<!--(?:\[if\b|<!|!|\s*/?noptimize|\s*/?noindex|\s*/?googleo|\s*/?ko\b|\s*/?(?:mfunc|mclude|dynamic-cached-content)\b|/?\$|esi\b|#)~i', $comment )
 			|| false !== strpos( $comment, '<![endif]' );
 
 		/**

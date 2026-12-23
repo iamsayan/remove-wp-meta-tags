@@ -115,7 +115,12 @@ final class Sanitizer {
 
 			case Schema::CSS:
 				// Printed inside <style>, so it must not be able to close it.
-				return (string) preg_replace( '~</\s*style~i', '', wp_check_invalid_utf8( $value ) );
+				// Repeated: removing one can form another.
+				$value = wp_check_invalid_utf8( $value );
+				do {
+					$value = (string) preg_replace( '~</\s*style~i', '', $value, -1, $count );
+				} while ( $count > 0 );
+				return $value;
 
 			case Schema::CODE:
 				// HTML and JavaScript on purpose; may_change() decides who can save it.

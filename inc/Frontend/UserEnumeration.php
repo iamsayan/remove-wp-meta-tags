@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Closes the places where WordPress tells visitors the usernames of a site:
- * ?author=1, the users of the REST API and the user sitemap.
+ * ?author=1, the users of the REST API, the user sitemap and embeds.
  */
 final class UserEnumeration implements Service {
 
@@ -47,6 +47,7 @@ final class UserEnumeration implements Service {
 		add_action( 'parse_request', array( $this, 'block_author_query' ), 1 );
 		add_filter( 'rest_pre_dispatch', array( $this, 'block_rest_users' ), 10, 3 );
 		add_filter( 'wp_sitemaps_add_provider', array( $this, 'remove_user_sitemap' ), 10, 2 );
+		add_filter( 'oembed_response_data', array( $this, 'remove_embed_author' ), 99 );
 	}
 
 	/**
@@ -59,6 +60,19 @@ final class UserEnumeration implements Service {
 	 */
 	public function block_author_query( $wp ): void {
 		if ( is_admin() || is_user_logged_in() || empty( $wp->query_vars['author'] ) ) {
+			return;
+		}
+
+		// The REST API filters posts by author ID and does not show the username.
+		if ( ! empty( $wp->query_vars['rest_route'] ) ) {
+			return;
+		}
+
+		// WordPress reads only the digits. A text without any is not an ID, and a
+		// form of the site may have a field called "author": let it through.
+		$author = $wp->query_vars['author'];
+		if ( ! is_string( $author ) || ! preg_match( '/\d/', $author ) || isset( $_POST['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nothing is saved.
+			unset( $wp->query_vars['author'] );
 			return;
 		}
 
@@ -84,6 +98,20 @@ final class UserEnumeration implements Service {
 			__( 'Sorry, you are not allowed to list users.', 'remove-wp-meta-tags' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
+	}
+
+	/**
+	 * Leave the author out of the data other sites get when they embed a post.
+	 *
+	 * @param mixed $data Embed data.
+	 * @return mixed
+	 */
+	public function remove_embed_author( $data ) {
+		if ( is_array( $data ) ) {
+			unset( $data['author_name'], $data['author_url'] );
+		}
+
+		return $data;
 	}
 
 	/**

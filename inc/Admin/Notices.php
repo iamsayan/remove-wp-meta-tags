@@ -56,6 +56,18 @@ final class Notices implements Service {
 	public function register(): void {
 		add_action( 'admin_init', array( $this, 'handle_click' ) );
 		add_action( 'admin_notices', array( $this, 'show' ) );
+		add_filter( 'removable_query_args', array( $this, 'removable_args' ) );
+	}
+
+	/**
+	 * Let WordPress take the notice out of the address, so it does not come back
+	 * when the page is reloaded.
+	 *
+	 * @param mixed $args Names of query arguments.
+	 * @return array<int|string, mixed>
+	 */
+	public function removable_args( $args ): array {
+		return array_merge( (array) $args, array( 'ehf-notice' ) );
 	}
 
 	/**
@@ -84,6 +96,7 @@ final class Notices implements Service {
 	private function result(): void {
 		$messages = array(
 			'imported'      => array( 'success', __( 'The settings were imported.', 'remove-wp-meta-tags' ) ),
+			'imported-part' => array( 'warning', __( 'The settings were imported, except some code that is not allowed.', 'remove-wp-meta-tags' ) ),
 			'import-failed' => array( 'error', __( 'Nothing was imported. Choose a .json file exported from this plugin, or paste its contents.', 'remove-wp-meta-tags' ) ),
 			'reset'         => array( 'success', __( 'All settings are back to their defaults.', 'remove-wp-meta-tags' ) ),
 		);

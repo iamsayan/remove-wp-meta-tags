@@ -26,6 +26,13 @@ final class OutputBuffer implements Service {
 	private const OWN_TAG = ' data-ehf-own';
 
 	/**
+	 * Whether this page is collected.
+	 *
+	 * @var bool
+	 */
+	private static bool $active = false;
+
+	/**
 	 * Saved settings.
 	 *
 	 * @var Options
@@ -61,8 +68,15 @@ final class OutputBuffer implements Service {
 			|| $this->should_minify();
 
 		if ( $needed ) {
-			ob_start( array( $this, 'process' ) );
+			self::$active = ob_start( array( $this, 'process' ) );
 		}
+	}
+
+	/**
+	 * Whether this page is collected, so marks in it are removed again.
+	 */
+	public static function is_active(): bool {
+		return self::$active;
 	}
 
 	/**
@@ -72,14 +86,14 @@ final class OutputBuffer implements Service {
 	 */
 	public function process( string $html ): string {
 		if ( ! preg_match( '~^\s*(?:<!--.*?-->\s*)*<(?:!doctype\s+html|html)\b~is', substr( $html, 0, 2000 ) ) ) {
-			return $html;
+			return $this->unmark( $html );
 		}
 
 		$output = $html;
 
 		if ( $this->options->enabled( 'rm_meta_viewport_cb' ) ) {
-			$output = (string) preg_replace( '~<meta\b(?!' . self::OWN_TAG . ')[^>]*\bname=(["\']?)viewport\1[^>]*>\s*~i', '', $output );
-			$output = str_replace( '<meta' . self::OWN_TAG, '<meta', $output );
+			$output = preg_replace( '~<meta\b(?!' . self::OWN_TAG . ')[^>]*\bname=(["\']?)viewport\1[^>]*>\s*~i', '', $output ) ?? $output;
+			$output = $this->unmark( $output );
 		}
 
 		$minify   = $this->should_minify();
@@ -99,7 +113,16 @@ final class OutputBuffer implements Service {
 		$output = $minifier->minify( $output );
 
 		// An empty result means a regular expression failed on this page.
-		return '' === $output ? $html : $output;
+		return '' === $output ? $this->unmark( $html ) : $output;
+	}
+
+	/**
+	 * Remove the marks of keep_viewport().
+	 *
+	 * @param string $html Page.
+	 */
+	private function unmark( string $html ): string {
+		return str_replace( '<meta' . self::OWN_TAG, '<meta', $html );
 	}
 
 	/**
@@ -108,7 +131,7 @@ final class OutputBuffer implements Service {
 	 * @param string $code Header code.
 	 */
 	public static function keep_viewport( string $code ): string {
-		return (string) preg_replace( '~<meta\b(?=[^>]*\bname=(["\']?)viewport\1)~i', '<meta' . self::OWN_TAG, $code );
+		return preg_replace( '~<meta\b(?=[^>]*\bname=(["\']?)viewport\1)~i', '<meta' . self::OWN_TAG, $code ) ?? $code;
 	}
 
 	/**

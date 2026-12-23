@@ -77,7 +77,13 @@
 		openTab( tab.dataset.tab );
 	} ) );
 	const tabInAddress = () => window.location.hash.slice( 1 );
-	window.addEventListener( 'hashchange', () => openTab( tabInAddress() ) );
+	// Other addresses are not tabs, such as the "Skip to main content" link.
+	const isTab = ( key ) => tabs.some( ( tab ) => tab.dataset.tab === ( aliases[ key ] || key ) );
+	window.addEventListener( 'hashchange', () => {
+		if ( isTab( tabInAddress() ) ) {
+			openTab( tabInAddress() );
+		}
+	} );
 
 	const isOn = ( id ) => byId( id ).checked;
 	const valueOf = ( id ) => byId( id ).value;
@@ -166,13 +172,22 @@
 		return result.data;
 	};
 
+	// Show what was saved: invalid addresses and numbers are changed by the server.
+	const showSaved = ( values ) => {
+		Object.entries( values || {} ).forEach( ( [ id, value ] ) => {
+			byId( id ).value = value;
+		} );
+		updatePreviews();
+	};
+
 	const save = async () => {
 		if ( saving ) {
 			return;
 		}
 		saving = true;
 		dirty = false;
-		saveButton.disabled = true;
+		// Not "disabled": the keyboard focus would be lost.
+		saveButton.setAttribute( 'aria-disabled', 'true' );
 		setStatus( text.saving );
 
 		const data = new FormData( form );
@@ -180,13 +195,16 @@
 		try {
 			const result = await post( data );
 			// Something may have changed while the request ran.
+			if ( ! dirty ) {
+				showSaved( result.values );
+			}
 			setStatus( dirty ? text.unsaved : result.message, dirty ? 'dirty' : 'saved' );
 		} catch ( error ) {
 			dirty = true;
 			setStatus( error instanceof SyntaxError || error instanceof TypeError ? text.failed : error.message, 'error' );
 		} finally {
 			saving = false;
-			saveButton.disabled = false;
+			saveButton.removeAttribute( 'aria-disabled' );
 		}
 	};
 
@@ -199,6 +217,9 @@
 	};
 	form.addEventListener( 'input', onChange );
 	form.addEventListener( 'change', onChange );
+	// The browser cannot show an error on a tab that is hidden, and then does not
+	// save at all. The server corrects the values.
+	form.noValidate = true;
 	form.addEventListener( 'submit', ( event ) => {
 		event.preventDefault();
 		save();

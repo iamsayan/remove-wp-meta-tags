@@ -27,6 +27,7 @@ final class JsMinifier {
 		|(?<space>[ \t\r\n\f\v]+)
 		|(?<word>[a-zA-Z0-9_$\x80-\xff]+)
 		|(?<slash>/)
+		|(?<step>\+\+|--)
 		|(?<other>.)
 	~xsA';
 
@@ -62,6 +63,9 @@ final class JsMinifier {
 				}
 				$token    = $literal[0];
 				$previous = '`';
+			} elseif ( null !== $match['slash'] && '}' === $previous ) {
+				// After a block it starts a regular expression, after an object it divides.
+				return $js;
 			} elseif ( null !== $match['slash'] && self::starts_regex( $previous, substr( $js, $offset, 500 ) ) ) {
 				if ( ! preg_match( '~/(?:[^/\\\\\[\n]|\\\\.|\[(?:[^\]\\\\\n]|\\\\.)*+\])++/[a-z]*~iA', $js, $regex, 0, $offset ) ) {
 					return $js;
@@ -125,6 +129,6 @@ final class JsMinifier {
 			return true;
 		}
 
-		return 1 === preg_match( '~^[(,=:\[!&|?{};+\-*%<>\~^]$~', $previous );
+		return 1 === preg_match( '~^[(,=:\[!&|?{;+\-*%<>\~^]$~', $previous );
 	}
 }

@@ -49,6 +49,8 @@ The `<link>` tags WordPress prints for stylesheets.
 
 **Defer** and **Async** change only script files that WordPress loads. Scripts written inside the page and script modules stay as they are.
 
+A script also loads as usual when WordPress prints code right after it, because that code runs at once and needs the script. The same goes for **Scripts to Skip**, and for every script these need, such as jQuery.
+
 If something breaks:
 
 1. Open the page and open the **Console** in the developer tools of your browser.

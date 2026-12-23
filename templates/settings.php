@@ -53,7 +53,7 @@ $ehf_head = array(
 				<a class="ehf-header__link" href="https://wordpress.org/support/plugin/remove-wp-meta-tags/" target="_blank" rel="noopener"><span class="dashicons dashicons-sos" aria-hidden="true"></span><?php esc_html_e( 'Support', 'remove-wp-meta-tags' ); ?></a>
 			</div>
 		</div>
-		<nav class="ehf-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'remove-wp-meta-tags' ); ?>">
+		<nav class="ehf-tabs hide-if-no-js" aria-label="<?php esc_attr_e( 'Settings sections', 'remove-wp-meta-tags' ); ?>">
 			<?php foreach ( $ehf_nav as $ehf_key => $ehf_item ) : ?>
 				<a href="#<?php echo esc_attr( $ehf_key ); ?>" class="ehf-tab" data-tab="<?php echo esc_attr( $ehf_key ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $ehf_item[1] ); ?>" aria-hidden="true"></span><?php echo esc_html( $ehf_item[0] ); ?></a>
 			<?php endforeach; ?>
@@ -66,7 +66,7 @@ $ehf_head = array(
 
 		<div class="ehf-layout">
 			<div class="ehf-main">
-				<form id="ehf-settings-form" method="post" action="options.php">
+				<form id="ehf-settings-form" method="post" action="options.php" autocomplete="off">
 					<?php settings_fields( SettingsPage::GROUP ); ?>
 
 					<?php foreach ( $ehf['tabs'] as $ehf_key => $ehf_tab ) : ?>
@@ -184,7 +184,7 @@ $ehf_head = array(
 						</div>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-actions">
 							<input type="hidden" name="action" value="ehf_export" />
-							<?php wp_nonce_field( 'ehf_export', '_wpnonce', false ); ?>
+							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ehf_export' ) ); ?>" />
 							<?php submit_button( __( 'Export Settings', 'remove-wp-meta-tags' ), 'secondary', 'ehf-export', false ); ?>
 							<button type="button" class="button hide-if-no-js" id="ehf-copy"><?php esc_html_e( 'Copy', 'remove-wp-meta-tags' ); ?></button>
 							<span id="ehf-copy-status" role="status" aria-live="polite"></span>
@@ -198,7 +198,7 @@ $ehf_head = array(
 						</div>
 						<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-section__body--padded">
 							<input type="hidden" name="action" value="ehf_import" />
-							<?php wp_nonce_field( 'ehf_import', '_wpnonce', false ); ?>
+							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ehf_import' ) ); ?>" />
 							<p>
 								<label for="ehf-import-file"><?php esc_html_e( 'Settings file (.json)', 'remove-wp-meta-tags' ); ?></label><br />
 								<input type="file" id="ehf-import-file" name="import_file" accept=".json,application/json" />
@@ -218,7 +218,7 @@ $ehf_head = array(
 						</div>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-actions" data-confirm="ehf-reset-dialog">
 							<input type="hidden" name="action" value="ehf_reset" />
-							<?php wp_nonce_field( 'ehf_reset', '_wpnonce', false ); ?>
+							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ehf_reset' ) ); ?>" />
 							<?php submit_button( __( 'Reset All Settings', 'remove-wp-meta-tags' ), 'ehf-button-danger', 'ehf-reset', false ); ?>
 						</form>
 						<dialog id="ehf-reset-dialog" class="ehf-dialog" aria-labelledby="ehf-reset-title">
