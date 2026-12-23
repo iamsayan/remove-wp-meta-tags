@@ -3,7 +3,7 @@
  * The settings screen.
  *
  * Tabs with settings come from Admin\Layout; this file adds the header, the
- * previews, the Tools and Help tabs and the sidebar.
+ * previews, the Snippets, Tools and Help tabs and the sidebar.
  *
  * @package EasyHeaderFooter
  *
@@ -12,6 +12,7 @@
 
 use Ehf\Admin\Fields;
 use Ehf\Admin\SettingsPage;
+use Ehf\Admin\SnippetsTab;
 use Ehf\Admin\Tools;
 use Ehf\Support\Docs;
 
@@ -20,6 +21,9 @@ defined( 'ABSPATH' ) || exit;
 $ehf_nav = array();
 foreach ( $ehf['tabs'] as $ehf_key => $ehf_tab ) {
 	$ehf_nav[ $ehf_key ] = array( $ehf_tab['label'], $ehf_tab['icon'] );
+	if ( 'code' === $ehf_key ) {
+		$ehf_nav[ SnippetsTab::KEY ] = array( __( 'Snippets', 'remove-wp-meta-tags' ), 'shortcode' );
+	}
 }
 $ehf_nav['tools'] = array( __( 'Tools', 'remove-wp-meta-tags' ), 'admin-tools' );
 $ehf_nav['help']  = array( __( 'Help', 'remove-wp-meta-tags' ), 'editor-help' );
@@ -124,6 +128,10 @@ $ehf_head = array(
 					</div>
 				</form>
 
+				<div class="ehf-panel" data-panel="<?php echo esc_attr( SnippetsTab::KEY ); ?>">
+					<?php require __DIR__ . '/snippets.php'; ?>
+				</div>
+
 				<div class="ehf-panel" data-panel="tools">
 					<section class="ehf-section">
 						<div class="ehf-section__header">
@@ -180,7 +188,7 @@ $ehf_head = array(
 					<section class="ehf-section">
 						<div class="ehf-section__header">
 							<h2 class="ehf-section__title"><?php esc_html_e( 'Export Settings', 'remove-wp-meta-tags' ); ?></h2>
-							<p class="ehf-section__description"><?php esc_html_e( 'Download the settings as a .json file, or copy them, to use them on another site. The file holds your header and footer code, so keep it private if the code has keys in it.', 'remove-wp-meta-tags' ); ?></p>
+							<p class="ehf-section__description"><?php esc_html_e( 'Download the settings as a .json file, or copy them, to use them on another site. The file holds your snippets and your header and footer code, so keep it private if the code has keys in it.', 'remove-wp-meta-tags' ); ?></p>
 						</div>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-actions">
 							<input type="hidden" name="action" value="ehf_export" />
@@ -194,7 +202,7 @@ $ehf_head = array(
 					<section class="ehf-section">
 						<div class="ehf-section__header">
 							<h2 class="ehf-section__title"><?php esc_html_e( 'Import Settings', 'remove-wp-meta-tags' ); ?></h2>
-							<p class="ehf-section__description"><?php esc_html_e( 'Replace all settings with ones exported from this plugin. Import only files you trust: they can add code to your site.', 'remove-wp-meta-tags' ); ?></p>
+							<p class="ehf-section__description"><?php esc_html_e( 'Replace all settings and snippets with ones exported from this plugin. Import only files you trust: they can add code to your site.', 'remove-wp-meta-tags' ); ?></p>
 						</div>
 						<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-section__body--padded">
 							<input type="hidden" name="action" value="ehf_import" />
@@ -214,7 +222,7 @@ $ehf_head = array(
 					<section class="ehf-section ehf-section--danger">
 						<div class="ehf-section__header">
 							<h2 class="ehf-section__title"><?php esc_html_e( 'Reset Settings', 'remove-wp-meta-tags' ); ?></h2>
-							<p class="ehf-section__description"><?php esc_html_e( 'Delete all settings, with your site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays.', 'remove-wp-meta-tags' ); ?></p>
+							<p class="ehf-section__description"><?php esc_html_e( 'Delete all settings, with your snippets and site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays.', 'remove-wp-meta-tags' ); ?></p>
 						</div>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ehf-section__body ehf-actions" data-confirm="ehf-reset-dialog">
 							<input type="hidden" name="action" value="ehf_reset" />
@@ -223,7 +231,7 @@ $ehf_head = array(
 						</form>
 						<dialog id="ehf-reset-dialog" class="ehf-dialog" aria-labelledby="ehf-reset-title">
 							<h2 id="ehf-reset-title"><?php esc_html_e( 'Reset all settings?', 'remove-wp-meta-tags' ); ?></h2>
-							<p><?php esc_html_e( 'Your site-wide header, body and footer code is deleted too. Export your settings first if you may need them.', 'remove-wp-meta-tags' ); ?></p>
+							<p><?php esc_html_e( 'Your snippets and your site-wide header, body and footer code are deleted too. Export your settings first if you may need them.', 'remove-wp-meta-tags' ); ?></p>
 							<form method="dialog" class="ehf-dialog__actions">
 								<button class="button" value="cancel"><?php esc_html_e( 'Cancel', 'remove-wp-meta-tags' ); ?></button>
 								<button class="button ehf-button-danger" value="confirm"><?php esc_html_e( 'Reset All Settings', 'remove-wp-meta-tags' ); ?></button>
@@ -249,7 +257,7 @@ $ehf_head = array(
 							</details>
 							<details>
 								<summary><?php esc_html_e( 'How do I add code to one page only?', 'remove-wp-meta-tags' ); ?></summary>
-								<p><?php esc_html_e( 'Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code.', 'remove-wp-meta-tags' ); ?></p>
+								<p><?php esc_html_e( 'Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code. For several pages, add a snippet and choose the pages under Show On.', 'remove-wp-meta-tags' ); ?></p>
 							</details>
 							<details>
 								<summary><?php esc_html_e( 'The Body Code does not show.', 'remove-wp-meta-tags' ); ?></summary>

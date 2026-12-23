@@ -55,4 +55,4 @@ Your account may not add unfiltered HTML. On a multisite network only super admi
 
 ---
 
-**Related:** [Code for single posts](single-post-code.md) · [Header & Footer tab](../settings/header-footer-tab.md)
+**Related:** [Snippets](snippets.md) · [Code for single posts](single-post-code.md) · [Header & Footer tab](../settings/header-footer-tab.md)

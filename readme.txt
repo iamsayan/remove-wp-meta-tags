@@ -20,6 +20,8 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 = Insert header and footer code =
 
 * Add **header code** before `</head>`, **body code** after `<body>` and **footer code** before `</body>`, on every page.
+* Create **code snippets**, each with its own name and on/off switch.
+* **Conditional display**: show a snippet only on chosen pages, post types, categories, tags or addresses, on the WooCommerce checkout or order received page, to logged-in or logged-out visitors, or on mobile or desktop.
 * Add scripts to **a single post or page**, in place of the site-wide code or together with it.
 * Set the **priority** to print your code earlier or later.
 * Write in a **code editor** with syntax highlighting.
@@ -57,7 +59,7 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 
 = Move your settings =
 
-* **Export**, copy, **import** and reset the settings, for a backup or another site.
+* **Export**, copy, **import** and reset the settings and snippets, for a backup or another site.
 
 = Documentation and support =
 
@@ -89,7 +91,11 @@ Choose the "HTML tag" method in Search Console, paste the `<meta>` tag in **Head
 
 = How do I add code to one page only? =
 
-Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code.
+Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code. For several pages, add a snippet and choose the pages under **Show On**.
+
+= How do I add a conversion pixel to the WooCommerce thank you page? =
+
+Open the **Snippets** tab, click **Add Snippet** and paste the code. Set **Show On** to **Only the pages below** and check **Order received**.
 
 = Will I lose my code when I change or update the theme? =
 
@@ -130,11 +136,12 @@ Only if you turn on **Delete Data on Uninstall** on the **Advanced** tab first.
 == Screenshots ==
 
 1. Insert header, body and footer code on every page.
-2. Clean up the WordPress head, with a preview of the tags that are removed.
-3. Minify HTML and the CSS and JavaScript inside the page.
-4. Add security headers and hide usernames, with a preview of the headers your site sends.
-5. Defer JavaScript, and remove versions and jQuery Migrate.
-6. Add code to a single post or page in the block editor.
+2. Code snippets with a switch and the pages they show on.
+3. Clean up the WordPress head, with a preview of the tags that are removed.
+4. Minify HTML and the CSS and JavaScript inside the page.
+5. Add security headers and hide usernames, with a preview of the headers your site sends.
+6. Defer JavaScript, and remove versions and jQuery Migrate.
+7. Add code to a single post or page in the block editor.
 
 == Changelog ==
 
@@ -168,6 +175,7 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 
 **New**
 
+* Added: **Snippets**: separate codes, each with a name, a switch and a place. Choose the pages by kind, ID, category, tag or address, and show them only to logged-in or logged-out visitors, computers or phones.
 * Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
 * Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
 * Added: **Remove Version from Scripts** also covers script modules.

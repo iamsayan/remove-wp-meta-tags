@@ -95,10 +95,13 @@ final class Notices implements Service {
 	 */
 	private function result(): void {
 		$messages = array(
-			'imported'      => array( 'success', __( 'The settings were imported.', 'remove-wp-meta-tags' ) ),
-			'imported-part' => array( 'warning', __( 'The settings were imported, except some code that is not allowed.', 'remove-wp-meta-tags' ) ),
-			'import-failed' => array( 'error', __( 'Nothing was imported. Choose a .json file exported from this plugin, or paste its contents.', 'remove-wp-meta-tags' ) ),
-			'reset'         => array( 'success', __( 'All settings are back to their defaults.', 'remove-wp-meta-tags' ) ),
+			'imported'        => array( 'success', __( 'The settings were imported.', 'remove-wp-meta-tags' ) ),
+			'imported-part'   => array( 'warning', __( 'The settings were imported, except some code that is not allowed.', 'remove-wp-meta-tags' ) ),
+			'import-failed'   => array( 'error', __( 'Nothing was imported. Choose a .json file exported from this plugin, or paste its contents.', 'remove-wp-meta-tags' ) ),
+			'snippet-saved'   => array( 'success', __( 'Snippet saved. If you use a caching plugin, clear its cache.', 'remove-wp-meta-tags' ) ),
+			'snippet-no-php'  => array( 'warning', __( 'Snippet saved, but its code was not changed: you are not allowed to add PHP.', 'remove-wp-meta-tags' ) ),
+			'snippet-deleted' => array( 'success', __( 'Snippet deleted.', 'remove-wp-meta-tags' ) ),
+			'reset'           => array( 'success', __( 'All settings are back to their defaults.', 'remove-wp-meta-tags' ) ),
 		);
 
 		$key = isset( $_GET['ehf-notice'] ) ? sanitize_key( $_GET['ehf-notice'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only chooses a message.

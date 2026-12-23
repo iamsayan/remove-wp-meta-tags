@@ -24,7 +24,7 @@ Before version 4.0, authors could add code to their posts. Check that you know a
 - **Copy** puts the same text on your clipboard.
 
 > [!WARNING]
-> The export holds your header, body and footer code. If that code has keys in it, treat the file as private.
+> The export holds your snippets and your header, body and footer code. If that code has keys in it, treat the file as private.
 
 The code of single posts is not part of the export.
 
@@ -33,14 +33,14 @@ The code of single posts is not part of the export.
 1. Choose the `.json` file, or paste the copied settings.
 2. Click **Import Settings**.
 
-All current settings are replaced. Settings missing from the file go back to their default. The file can be up to 1 MB.
+All current settings and snippets are replaced. A file from before version 4.0 has no snippets; yours stay then. Settings missing from the file go back to their default. The file can be up to 1 MB.
 
 > [!CAUTION]
 > Import only files you trust. They can add code to every page of your site.
 
 ## Reset Settings
 
-**Reset All Settings** deletes every setting, with your site-wide code. The plugin asks before it does this. The code of single posts stays. Export your settings first if you may need them.
+**Reset All Settings** deletes every setting, with your snippets and site-wide code. The plugin asks before it does this. The code of single posts stays. Export your settings first if you may need them.
 
 ---
 

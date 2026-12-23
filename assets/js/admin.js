@@ -16,6 +16,10 @@
 	const all = ( selector, root = document ) => Array.from( root.querySelectorAll( selector ) );
 	const byId = ( id ) => document.getElementById( id );
 
+	// The form of one snippet, when it is open. It is saved with a normal request.
+	const snippetForm = byId( 'ehf-snippet-form' );
+	let snippetDirty = false;
+
 	/* Code editors. */
 
 	const editors = new Map();
@@ -31,10 +35,14 @@
 		editors.set( textarea, editor );
 		editor.on( 'change', () => {
 			editor.save();
-			markDirty();
+			if ( textarea.form === form ) {
+				markDirty();
+			} else {
+				snippetDirty = true;
+			}
 		} );
 		// A click on the label moves the focus into the editor.
-		const label = form.querySelector( `label[for="${ textarea.id }"]` );
+		const label = document.querySelector( `label[for="${ textarea.id }"]` );
 		if ( label ) {
 			label.addEventListener( 'click', () => editor.focus() );
 			editor.getInputField().setAttribute( 'aria-label', label.textContent );
@@ -91,7 +99,7 @@
 	/* Rows that depend on another setting. */
 
 	const updateRows = () => {
-		all( '.ehf-field[data-show-if], .ehf-field[data-condition]', form ).forEach( ( row ) => {
+		all( '.ehf-field[data-show-if], .ehf-field[data-condition]' ).forEach( ( row ) => {
 			const { showIf, condition, values } = row.dataset;
 			row.hidden = ( !! showIf && ! showIf.split( ' ' ).some( isOn ) )
 				|| ( !! condition && ! values.split( ' ' ).includes( valueOf( condition ) ) );
@@ -226,21 +234,40 @@
 	} );
 
 	window.addEventListener( 'beforeunload', ( event ) => {
-		if ( dirty ) {
+		if ( dirty || snippetDirty ) {
 			event.preventDefault();
 			event.returnValue = '';
 		}
 	} );
 
 	document.addEventListener( 'keydown', ( event ) => {
-		if ( ( event.ctrlKey || event.metaKey ) && ! event.altKey && 's' === event.key.toLowerCase() && ! saveBar.hidden ) {
-			event.preventDefault();
-			save();
+		if ( ( event.ctrlKey || event.metaKey ) && ! event.altKey && 's' === event.key.toLowerCase() ) {
+			if ( ! saveBar.hidden ) {
+				event.preventDefault();
+				save();
+			} else if ( snippetForm && ! snippetForm.closest( '.ehf-panel' ).hidden ) {
+				event.preventDefault();
+				snippetForm.requestSubmit();
+			}
 		}
 	} );
 
 	if ( /Mac|iPhone|iPad/.test( window.navigator.platform ) ) {
 		form.querySelector( '.ehf-savebar__hint kbd' ).textContent = '\u2318S';
+	}
+
+	/* Snippets. */
+
+	if ( snippetForm ) {
+		snippetForm.addEventListener( 'input', ( event ) => {
+			updateRows();
+			if ( event.target.name ) {
+				snippetDirty = true;
+			}
+		} );
+		snippetForm.addEventListener( 'submit', () => {
+			snippetDirty = false;
+		} );
 	}
 
 	/* Tools. */
@@ -278,6 +305,7 @@
 		dialog.addEventListener( 'close', () => {
 			if ( 'confirm' === dialog.returnValue ) {
 				dirty = false;
+				snippetDirty = false;
 				confirmed.submit();
 			}
 		} );

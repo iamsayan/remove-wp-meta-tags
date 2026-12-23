@@ -30,6 +30,7 @@ JavaScript.
 
 - Header, body and footer code [for the whole site](docs/features/add-code.md)
   or [for one post](docs/features/single-post-code.md).
+- [Snippets](docs/features/snippets.md) with a switch and rules for the pages.
 - Code for [AMP pages](docs/features/amp.md),
   [share links](docs/features/share-links.md) and, for developers,
   [PHP](docs/features/php-code.md).

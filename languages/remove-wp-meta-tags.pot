@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T15:37:31+00:00\n"
+"POT-Creation-Date: 2026-12-23T15:44:34+00:00\n"
 "Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
@@ -689,6 +689,7 @@ msgid "This code contains PHP that is not approved, so it does not run. Older ve
 msgstr ""
 
 #: inc/Admin/MetaBox.php:95
+#: templates/snippets.php:122
 msgid "I have read the code. Let its PHP run."
 msgstr ""
 
@@ -705,43 +706,55 @@ msgid "Nothing was imported. Choose a .json file exported from this plugin, or p
 msgstr ""
 
 #: inc/Admin/Notices.php:101
+msgid "Snippet saved. If you use a caching plugin, clear its cache."
+msgstr ""
+
+#: inc/Admin/Notices.php:102
+msgid "Snippet saved, but its code was not changed: you are not allowed to add PHP."
+msgstr ""
+
+#: inc/Admin/Notices.php:103
+msgid "Snippet deleted."
+msgstr ""
+
+#: inc/Admin/Notices.php:104
 msgid "All settings are back to their defaults."
 msgstr ""
 
-#: inc/Admin/Notices.php:121
+#: inc/Admin/Notices.php:124
 msgid "Easy Header Footer is active. Nothing changes on your site until you turn something on."
 msgstr ""
 
-#: inc/Admin/Notices.php:123
+#: inc/Admin/Notices.php:126
 msgid "Open the settings"
 msgstr ""
 
-#: inc/Admin/Notices.php:157
+#: inc/Admin/Notices.php:160
 msgid "You have used Easy Header Footer for more than a week. If it helps you, please leave a review on WordPress.org."
 msgstr ""
 
-#: inc/Admin/Notices.php:158
+#: inc/Admin/Notices.php:161
 msgid "Write a review"
 msgstr ""
 
-#: inc/Admin/Notices.php:159
+#: inc/Admin/Notices.php:162
 msgid "I already did"
 msgstr ""
 
-#: inc/Admin/Notices.php:161
+#: inc/Admin/Notices.php:164
 msgid "Easy Header Footer is free. If it is useful to you, a donation supports its development."
 msgstr ""
 
-#: inc/Admin/Notices.php:162
+#: inc/Admin/Notices.php:165
 #: inc/Admin/PluginLinks.php:58
 msgid "Donate"
 msgstr ""
 
-#: inc/Admin/Notices.php:163
+#: inc/Admin/Notices.php:166
 msgid "Do not ask again"
 msgstr ""
 
-#: inc/Admin/Notices.php:172
+#: inc/Admin/Notices.php:175
 msgid "Maybe later"
 msgstr ""
 
@@ -750,19 +763,20 @@ msgid "Settings"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:56
-#: templates/settings.php:52
-#: templates/settings.php:273
+#: templates/settings.php:56
+#: templates/settings.php:281
 msgid "Documentation"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:57
-#: templates/settings.php:53
+#: templates/settings.php:57
 msgid "Support"
 msgstr ""
 
 #: inc/Admin/SettingsPage.php:106
-#: inc/Admin/Tools.php:84
-#: inc/Admin/Tools.php:206
+#: inc/Admin/SnippetsTab.php:269
+#: inc/Admin/Tools.php:85
+#: inc/Admin/Tools.php:220
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -794,16 +808,120 @@ msgstr ""
 msgid "Your browser blocked the clipboard. Use Export Settings instead."
 msgstr ""
 
-#: inc/Admin/Tools.php:159
+#: inc/Admin/SnippetsTab.php:120
+#: inc/Admin/Tools.php:169
 msgid "Header"
 msgstr ""
 
-#: inc/Admin/Tools.php:160
+#: inc/Admin/SnippetsTab.php:121
+#: inc/Admin/Tools.php:170
 msgid "Body"
 msgstr ""
 
-#: inc/Admin/Tools.php:161
+#: inc/Admin/SnippetsTab.php:122
+#: inc/Admin/Tools.php:171
 msgid "Footer"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:133
+msgid "Every page"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:134
+msgid "Only the pages below"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:135
+msgid "Every page except those below"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:146
+msgid "Everyone"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:147
+msgid "Logged-out visitors"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:148
+msgid "Logged-in users"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:159
+msgid "All devices"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:160
+msgid "Computers"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:161
+msgid "Phones and tablets"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:173
+msgid "Home page"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:174
+msgid "Blog page"
+msgstr ""
+
+#. translators: %s: name of a post type, such as Posts.
+#: inc/Admin/SnippetsTab.php:179
+#, php-format
+msgid "Single: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:183
+msgid "Archives"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:184
+msgid "Search results"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:185
+msgid "Page not found (404)"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:190
+msgid "Shop"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:191
+msgid "Cart"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:192
+msgid "Checkout"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:193
+msgid "Order received"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:194
+msgid "My account"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:224
+msgid "No pages chosen, so it does not show"
+msgstr ""
+
+#. translators: %s: list of pages.
+#: inc/Admin/SnippetsTab.php:228
+#, php-format
+msgid "Only on: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:228
+#, php-format
+msgid "Not on: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:251
+msgid "Snippet without a name"
 msgstr ""
 
 #: inc/Frontend/Features.php:74
@@ -818,274 +936,433 @@ msgstr ""
 msgid "Sorry, you are not allowed to list users."
 msgstr ""
 
-#: templates/settings.php:24
+#: templates/settings.php:25
+#: templates/snippets.php:28
+msgid "Snippets"
+msgstr ""
+
+#: templates/settings.php:28
 msgid "Tools"
 msgstr ""
 
-#: templates/settings.php:25
+#: templates/settings.php:29
 msgid "Help"
 msgstr ""
 
-#: templates/settings.php:56
+#: templates/settings.php:60
 msgid "Settings sections"
 msgstr ""
 
-#: templates/settings.php:64
+#: templates/settings.php:68
 msgid "Easy Header Footer Settings"
 msgstr ""
 
-#: templates/settings.php:76
+#: templates/settings.php:80
 msgid "Your page head"
 msgstr ""
 
-#: templates/settings.php:77
+#: templates/settings.php:81
 msgid "An example. Crossed-out lines are removed."
 msgstr ""
 
-#: templates/settings.php:91
+#: templates/settings.php:95
 msgid "Headers your site sends"
 msgstr ""
 
-#: templates/settings.php:92
+#: templates/settings.php:96
 msgid "Added by the settings below."
 msgstr ""
 
-#: templates/settings.php:93
+#: templates/settings.php:97
 msgid "None yet. Turn on a header below."
 msgstr ""
 
 #. translators: %s: keyboard shortcut, Ctrl+S or ⌘S.
-#: templates/settings.php:120
+#: templates/settings.php:124
 #, php-format
 msgid "Press %s to save"
 msgstr ""
 
-#: templates/settings.php:123
+#: templates/settings.php:127
 msgid "Save Changes"
 msgstr ""
 
-#: templates/settings.php:130
+#: templates/settings.php:138
 msgid "Posts with Their Own Code"
 msgstr ""
 
-#: templates/settings.php:131
+#: templates/settings.php:139
 msgid "Pages and posts with code in their Easy Header Footer box. Check that you know all of it: older versions also let authors add code."
 msgstr ""
 
-#: templates/settings.php:135
+#: templates/settings.php:143
 msgid "No post has its own code."
 msgstr ""
 
-#: templates/settings.php:141
+#: templates/settings.php:149
 msgid "Title"
 msgstr ""
 
-#: templates/settings.php:142
+#: templates/settings.php:150
 msgid "Author"
 msgstr ""
 
-#: templates/settings.php:143
+#: templates/settings.php:151
 msgid "Code in"
 msgstr ""
 
-#: templates/settings.php:144
+#: templates/settings.php:152
 msgid "PHP"
 msgstr ""
 
-#: templates/settings.php:155
+#: templates/settings.php:163
 msgid "Approved"
 msgstr ""
 
-#: templates/settings.php:157
+#: templates/settings.php:165
 msgid "Not approved"
 msgstr ""
 
-#: templates/settings.php:159
+#: templates/settings.php:167
 msgid "None"
 msgstr ""
 
-#: templates/settings.php:167
+#: templates/settings.php:175
 msgid "PHP that is not approved does not run. To approve it, open the post, read the code, check the box below it and update the post. Only an administrator can do this."
 msgstr ""
 
 #. translators: %d: number of posts.
-#: templates/settings.php:172
+#: templates/settings.php:180
 #, php-format
 msgid "Only the %d posts changed last are listed."
 msgstr ""
 
-#: templates/settings.php:182
-#: templates/settings.php:188
+#: templates/settings.php:190
+#: templates/settings.php:196
 msgid "Export Settings"
 msgstr ""
 
-#: templates/settings.php:183
-msgid "Download the settings as a .json file, or copy them, to use them on another site. The file holds your header and footer code, so keep it private if the code has keys in it."
-msgstr ""
-
-#: templates/settings.php:189
-msgid "Copy"
-msgstr ""
-
-#: templates/settings.php:196
-#: templates/settings.php:210
-msgid "Import Settings"
+#: templates/settings.php:191
+msgid "Download the settings as a .json file, or copy them, to use them on another site. The file holds your snippets and your header and footer code, so keep it private if the code has keys in it."
 msgstr ""
 
 #: templates/settings.php:197
-msgid "Replace all settings with ones exported from this plugin. Import only files you trust: they can add code to your site."
+msgid "Copy"
 msgstr ""
 
-#: templates/settings.php:203
+#: templates/settings.php:204
+#: templates/settings.php:218
+msgid "Import Settings"
+msgstr ""
+
+#: templates/settings.php:205
+msgid "Replace all settings and snippets with ones exported from this plugin. Import only files you trust: they can add code to your site."
+msgstr ""
+
+#: templates/settings.php:211
 msgid "Settings file (.json)"
 msgstr ""
 
-#: templates/settings.php:207
+#: templates/settings.php:215
 msgid "Or paste the copied settings"
 msgstr ""
 
-#: templates/settings.php:216
+#: templates/settings.php:224
 msgid "Reset Settings"
 msgstr ""
 
-#: templates/settings.php:217
-msgid "Delete all settings, with your site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays."
+#: templates/settings.php:225
+msgid "Delete all settings, with your snippets and site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays."
 msgstr ""
 
-#: templates/settings.php:222
-#: templates/settings.php:229
+#: templates/settings.php:230
+#: templates/settings.php:237
 msgid "Reset All Settings"
 msgstr ""
 
-#: templates/settings.php:225
+#: templates/settings.php:233
 msgid "Reset all settings?"
 msgstr ""
 
-#: templates/settings.php:226
-msgid "Your site-wide header, body and footer code is deleted too. Export your settings first if you may need them."
+#: templates/settings.php:234
+msgid "Your snippets and your site-wide header, body and footer code are deleted too. Export your settings first if you may need them."
 msgstr ""
 
-#: templates/settings.php:228
+#: templates/settings.php:236
+#: templates/snippets.php:217
 msgid "Cancel"
 msgstr ""
 
-#: templates/settings.php:238
+#: templates/settings.php:246
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: templates/settings.php:239
+#: templates/settings.php:247
 msgid "The documentation has more answers and explains every setting."
 msgstr ""
 
-#: templates/settings.php:243
+#: templates/settings.php:251
 msgid "I saved a setting but my site did not change."
 msgstr ""
 
-#: templates/settings.php:244
+#: templates/settings.php:252
 msgid "Clear the cache of your caching plugin, host or CDN. Then open the page in a private window and view its source."
 msgstr ""
 
-#: templates/settings.php:247
+#: templates/settings.php:255
 msgid "How do I add Google Analytics or a tracking pixel?"
 msgstr ""
 
-#: templates/settings.php:248
+#: templates/settings.php:256
 msgid "Paste the whole code, with its <script> tags, in Header Code on the Header & Footer tab and save. Some services also give you a <noscript> part: put it in Body Code."
 msgstr ""
 
-#: templates/settings.php:251
+#: templates/settings.php:259
 msgid "How do I add code to one page only?"
 msgstr ""
 
-#: templates/settings.php:252
-msgid "Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code."
-msgstr ""
-
-#: templates/settings.php:255
-msgid "The Body Code does not show."
-msgstr ""
-
-#: templates/settings.php:256
-msgid "Your theme does not call wp_body_open(). Ask its author to add it, or put the code in Footer Code."
-msgstr ""
-
-#: templates/settings.php:259
-msgid "A menu, slider or form stopped working."
-msgstr ""
-
 #: templates/settings.php:260
-msgid "On the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors."
+msgid "Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code. For several pages, add a snippet and choose the pages under Show On."
 msgstr ""
 
 #: templates/settings.php:263
-msgid "Who can add code?"
+msgid "The Body Code does not show."
 msgstr ""
 
 #: templates/settings.php:264
-msgid "Administrators can add site-wide code. Administrators and editors can add code to single posts. On a multisite network, only super admins can add code."
+msgid "Your theme does not call wp_body_open(). Ask its author to add it, or put the code in Footer Code."
+msgstr ""
+
+#: templates/settings.php:267
+msgid "A menu, slider or form stopped working."
+msgstr ""
+
+#: templates/settings.php:268
+msgid "On the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors."
 msgstr ""
 
 #: templates/settings.php:271
-msgid "Help and support"
+msgid "Who can add code?"
 msgstr ""
 
-#: templates/settings.php:274
-msgid "Every feature and setting, explained step by step."
-msgstr ""
-
-#: templates/settings.php:276
-msgid "Quick start"
-msgstr ""
-
-#: templates/settings.php:277
-msgid "Settings reference"
-msgstr ""
-
-#: templates/settings.php:278
-msgid "FAQ"
+#: templates/settings.php:272
+msgid "Administrators can add site-wide code. Administrators and editors can add code to single posts. On a multisite network, only super admins can add code."
 msgstr ""
 
 #: templates/settings.php:279
-msgid "Troubleshooting"
+msgid "Help and support"
+msgstr ""
+
+#: templates/settings.php:282
+msgid "Every feature and setting, explained step by step."
 msgstr ""
 
 #: templates/settings.php:284
-#: templates/settings.php:294
-msgid "Buy me a coffee!"
+msgid "Quick start"
 msgstr ""
 
 #: templates/settings.php:285
-msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
+msgid "Settings reference"
+msgstr ""
+
+#: templates/settings.php:286
+msgid "FAQ"
 msgstr ""
 
 #: templates/settings.php:287
-msgid "Amount"
+msgid "Troubleshooting"
 msgstr ""
 
 #: templates/settings.php:292
-msgid "Custom"
+#: templates/settings.php:302
+msgid "Buy me a coffee!"
 msgstr ""
 
-#: templates/settings.php:299
-msgid "Spread the word"
+#: templates/settings.php:293
+msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
+msgstr ""
+
+#: templates/settings.php:295
+msgid "Amount"
 msgstr ""
 
 #: templates/settings.php:300
+msgid "Custom"
+msgstr ""
+
+#: templates/settings.php:307
+msgid "Spread the word"
+msgstr ""
+
+#: templates/settings.php:308
 msgid "A review or a share helps others find the plugin."
 msgstr ""
 
-#: templates/settings.php:302
+#: templates/settings.php:310
 msgid "Rate 5 stars"
 msgstr ""
 
-#: templates/settings.php:303
+#: templates/settings.php:311
 msgid "Share on X"
 msgstr ""
 
-#: templates/settings.php:304
+#: templates/settings.php:312
 msgid "Share on Facebook"
 msgstr ""
 
-#: templates/settings.php:309
+#: templates/settings.php:317
 msgid "More plugins by the author"
+msgstr ""
+
+#: templates/snippets.php:29
+msgid "Keep each code apart, with its own name and switch, and choose the pages it shows on."
+msgstr ""
+
+#: templates/snippets.php:32
+#: templates/snippets.php:95
+msgid "Add Snippet"
+msgstr ""
+
+#: templates/snippets.php:37
+msgid "You cannot change snippets. Your user account is not allowed to add unfiltered HTML."
+msgstr ""
+
+#: templates/snippets.php:40
+msgid "No snippets yet. Add one for each service, for example \"Google Analytics\" on every page and \"Purchase pixel\" only after an order."
+msgstr ""
+
+#: templates/snippets.php:60
+msgid "Its PHP is not approved, so it does not run. Open the snippet to approve it."
+msgstr ""
+
+#: templates/snippets.php:62
+msgid "Its PHP does not run: Run PHP Code on the Advanced tab is off."
+msgstr ""
+
+#: templates/snippets.php:77
+msgid "Show On"
+msgstr ""
+
+#: templates/snippets.php:78
+msgid "Show To"
+msgstr ""
+
+#: templates/snippets.php:79
+msgid "Devices"
+msgstr ""
+
+#: templates/snippets.php:79
+msgid "If you use a page cache, choose this only when it keeps separate pages for phones."
+msgstr ""
+
+#: templates/snippets.php:82
+msgid "Post IDs"
+msgstr ""
+
+#: templates/snippets.php:82
+msgid "IDs of posts or pages, separated by commas. The ID is in the address of the edit screen: post=123."
+msgstr ""
+
+#: templates/snippets.php:83
+msgid "Categories and Tags"
+msgstr ""
+
+#: templates/snippets.php:83
+msgid "Slugs, separated by commas, for example news, summer-sale. Covers their archives and all posts in them."
+msgstr ""
+
+#: templates/snippets.php:91
+msgid "All snippets"
+msgstr ""
+
+#: templates/snippets.php:95
+msgid "Edit Snippet"
+msgstr ""
+
+#: templates/snippets.php:99
+msgid "Name"
+msgstr ""
+
+#: templates/snippets.php:102
+msgid "Only you see it, in the list of snippets."
+msgstr ""
+
+#: templates/snippets.php:106
+msgid "Active"
+msgstr ""
+
+#: templates/snippets.php:115
+msgid "Code"
+msgstr ""
+
+#: templates/snippets.php:118
+msgid "HTML with its tags, such as <script>, <style> or <meta>. To use PHP, see the Advanced tab."
+msgstr ""
+
+#: templates/snippets.php:120
+msgid "This code contains PHP that is not approved, so it does not run."
+msgstr ""
+
+#: templates/snippets.php:128
+msgid "Place"
+msgstr ""
+
+#: templates/snippets.php:131
+msgid "Header, before </head>"
+msgstr ""
+
+#: templates/snippets.php:132
+msgid "Body, right after <body>"
+msgstr ""
+
+#: templates/snippets.php:133
+msgid "Footer, before </body>"
+msgstr ""
+
+#: templates/snippets.php:138
+msgid "Priority"
+msgstr ""
+
+#: templates/snippets.php:141
+msgid "A lower number prints the code earlier. Default: 10."
+msgstr ""
+
+#: templates/snippets.php:149
+msgid "Where It Shows"
+msgstr ""
+
+#: templates/snippets.php:150
+msgid "If you name pages in several ways, a page only has to match one of them."
+msgstr ""
+
+#: templates/snippets.php:173
+msgid "Kinds of Pages"
+msgstr ""
+
+#: templates/snippets.php:190
+msgid "Addresses"
+msgstr ""
+
+#: templates/snippets.php:193
+msgid "One per line, without the domain, for example /contact/. A * stands for any text: /shop/* is every page under /shop/."
+msgstr ""
+
+#: templates/snippets.php:202
+msgid "Delete"
+msgstr ""
+
+#: templates/snippets.php:204
+msgid "Save Snippet"
+msgstr ""
+
+#: templates/snippets.php:214
+msgid "Delete this snippet?"
+msgstr ""
+
+#: templates/snippets.php:215
+msgid "This cannot be undone. To keep the code for later, turn the snippet off instead."
+msgstr ""
+
+#: templates/snippets.php:218
+msgid "Delete Snippet"
 msgstr ""

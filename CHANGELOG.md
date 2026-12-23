@@ -29,6 +29,7 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 
 **New**
 
+* Added: **Snippets**: separate codes, each with a name, a switch and a place. Choose the pages by kind, ID, category, tag or address, and show them only to logged-in or logged-out visitors, computers or phones.
 * Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
 * Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
 * Added: **Remove Version from Scripts** also covers script modules.

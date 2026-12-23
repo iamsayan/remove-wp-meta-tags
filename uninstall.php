@@ -2,7 +2,7 @@
 /**
  * Runs when the plugin is deleted.
  *
- * Settings and the code of posts are deleted only when "Delete Data on
+ * Settings, snippets and the code of posts are deleted only when "Delete Data on
  * Uninstall" is on.
  *
  * @package EasyHeaderFooter
@@ -29,6 +29,7 @@ function ehf_uninstall_site(): void {
 	}
 
 	delete_option( \Ehf\Settings\Schema::OPTION );
+	delete_option( \Ehf\Snippets\Snippets::OPTION );
 	foreach ( \Ehf\Support\PostCode::meta_keys() as $key ) {
 		delete_post_meta_by_key( $key );
 	}

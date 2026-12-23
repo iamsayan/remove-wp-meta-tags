@@ -100,6 +100,7 @@ final class Plugin {
 			new Frontend\UserEnumeration( $this->options ),
 			new Frontend\Assets( $this->options ),
 			new Frontend\CodeInjector( $this->options, $runner ),
+			new Frontend\SnippetPrinter( $this->options, $runner ),
 			new Frontend\AmpCode( $this->options, $runner ),
 			new Frontend\OutputBuffer( $this->options ),
 		);
@@ -107,6 +108,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			$services[] = new Lifecycle();
 			$services[] = new Admin\SettingsPage( $this->options );
+			$services[] = new Admin\SnippetsTab();
 			$services[] = new Admin\Tools( $this->options );
 			$services[] = new Admin\MetaBox();
 			$services[] = new Admin\Notices();

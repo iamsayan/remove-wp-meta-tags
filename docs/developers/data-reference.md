@@ -62,6 +62,7 @@ A toggle whose default is empty is left out of the array while it is off.
 | Option | Purpose |
 | --- | --- |
 | `rm_plugin_global_settings['rm_php_approved']` | SHA-256 hashes of approved PHP code. Never read from a form or an import. |
+| `ehf_snippets` | List of snippets: `id`, `name`, `code`, `place`, `priority`, `active`, `where`, `kinds`, `ids`, `terms`, `paths`, `visitors`, `device` and `php_approved` (hash of approved PHP). |
 | `ehf_plugin_version` | Version that last ran its update step. |
 | `ehf_plugin_installed_time`, `ehf_plugin_dismiss*` | When to ask for a review or a donation. Deleted on deactivation. |
 
@@ -81,7 +82,7 @@ A toggle whose default is empty is left out of the array while it is off.
 
 ## Uninstall
 
-Deleting the plugin removes its version and notice options. The settings and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
+Deleting the plugin removes its version and notice options. The settings, the snippets and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
 
 ---
 

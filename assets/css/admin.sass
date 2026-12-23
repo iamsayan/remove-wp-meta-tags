@@ -302,6 +302,94 @@ $bp-small: 782px
 .ehf-toggle__input:focus-visible + .ehf-toggle__track
   +focus-ring
 
+// Snippets.
+
+.ehf-section__header--action
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+
+  .button
+    flex: none
+
+.ehf-snippets
+  margin: 0
+
+.ehf-snippets__item
+  display: grid
+  grid-template-columns: 36px minmax(0, 1fr)
+  gap: 14px
+  margin: 0
+  padding: 16px 0
+  border-top: 1px solid $line-soft
+
+  &:first-child
+    border-top: 0
+
+.ehf-snippets__name
+  font-size: 13px
+  font-weight: 600
+  line-height: 20px
+  text-decoration: none
+  overflow-wrap: anywhere
+
+.ehf-snippets__summary
+  margin: 2px 0 0
+  color: $subtle
+  overflow-wrap: anywhere
+
+.ehf-snippets__empty
+  margin: 20px 0
+  max-width: 68ch
+  color: $muted
+
+// A toggle that is a button: it saves at once.
+.ehf-switch
+  display: block
+  padding: 0
+  background: none
+  border: 0
+  border-radius: 10px
+  cursor: pointer
+
+  &:focus
+    outline: none
+
+  &:focus-visible
+    +focus-ring
+
+  &:disabled
+    cursor: default
+    opacity: .5
+
+  &[aria-checked="true"] .ehf-toggle__track
+    background: $accent
+    border-color: $accent
+
+    &::before
+      background: $surface
+      transform: translateX(16px)
+
+.ehf-back
+  margin: 0 0 12px
+
+  a
+    text-decoration: none
+
+.ehf-checks
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr))
+  gap: 10px 16px
+  padding-top: 6px
+
+.ehf-field__name
+  font-weight: 600
+  color: $ink
+
+.ehf-savebar .ehf-savebar__delete
+  margin-inline-end: auto
+
 // Help.
 
 .ehf-faq
@@ -568,7 +656,7 @@ $bp-small: 782px
   font-family: Menlo, Consolas, Monaco, monospace
   font-size: 13px
 
-#ehf-settings-form .CodeMirror
+.ehf-main .CodeMirror
   height: 200px
   border: 1px solid #8c8f94
   border-radius: $radius

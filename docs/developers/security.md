@@ -9,7 +9,7 @@
 | Action | Needs |
 | --- | --- |
 | Open and save the settings, export, import, reset | `manage_options` |
-| Change site-wide code | `manage_options` and `unfiltered_html` |
+| Change site-wide code and snippets | `manage_options` and `unfiltered_html` |
 | Change the code of a post | `edit_post` for that post and `unfiltered_html` |
 | Turn on PHP, add or approve PHP | `manage_options` and `unfiltered_html`; file editing not turned off; no `EHF_DISABLE_PHP` |
 
@@ -21,7 +21,7 @@ When a user may not change a value, the saved value stays and the rest of the fo
 
 PHP runs only when its SHA-256 hash is approved. The hash is saved when someone who may add PHP writes or changes the code, or approves it. If the code changes in any other way, such as directly in the database, the hash no longer matches and the PHP is removed from the page.
 
-Site-wide code on a single site needs no hash: only administrators could ever save it. On multisite it does.
+Site-wide code on a single site needs no hash: only administrators could ever save it. On multisite it does. Snippets always need it.
 
 ## Requests
 
