@@ -2,9 +2,10 @@
 
 # Easy Header Footer
 
-Add your own code to the **header, body and footer** of a WordPress site,
-without editing the theme. Clean up the page head, send security headers and
-minify HTML.
+A WordPress plugin to insert **header, body and footer code** such as Google
+Analytics, Google Tag Manager or Meta Pixel, without editing the theme. It also
+cleans up the page head, adds security headers, minifies HTML and defers
+JavaScript.
 
 [![WordPress plugin version](https://img.shields.io/wordpress/plugin/v/remove-wp-meta-tags?label=wordpress.org)](https://wordpress.org/plugins/remove-wp-meta-tags/)
 [![Active installs](https://img.shields.io/wordpress/plugin/installs/remove-wp-meta-tags)](https://wordpress.org/plugins/remove-wp-meta-tags/)

@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T15:33:50+00:00\n"
-"Project-Id-Version: Easy Header Footer - Speedup, Security and Minify 4.0.0\n"
+"POT-Creation-Date: 2026-12-23T15:37:31+00:00\n"
+"Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: remove-wp-meta-tags.php:3
-msgid "Easy Header Footer - Speedup, Security and Minify"
+msgid "Easy Header Footer - Header and Footer Code, Security Headers & Minify"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: remove-wp-meta-tags.php:5
-msgid "Add code to the header, body and footer of your site, remove tags WordPress adds to the page head, send security headers and minify HTML."
+msgid "Insert header, body and footer code such as Google Analytics or Meta Pixel. Clean up the head, add security headers, minify HTML and defer scripts."
 msgstr ""
 
 #. Author of the plugin

@@ -1,6 +1,6 @@
-=== Easy Header Footer - Header & Footer Code, Head Cleanup and Minify ===
+=== Easy Header Footer - Header and Footer Code, Security Headers & Minify ===
 Contributors: infosatech
-Tags: header, footer, google analytics, security headers, minify
+Tags: header footer, tracking code, google analytics, security headers, minify
 Requires at least: 5.6
 Tested up to: 7.2
 Stable tag: 4.0.0
@@ -9,39 +9,55 @@ Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Add code to the header, body and footer of your site, clean up the page head, send security headers and minify HTML.
+Insert header, body and footer code such as Google Analytics or Meta Pixel. Clean up the head, add security headers, minify HTML and defer scripts.
 
 == Description ==
 
-Easy Header Footer adds your own code to every page of your site: Google Analytics, a tracking pixel, a chat window, meta tags or CSS. You do not edit theme files, so your code stays when you change or update the theme.
+**Easy Header Footer** lets you insert code in the header, body and footer of your WordPress site without editing theme files. Add Google Analytics, Google Tag Manager, Meta Pixel (Facebook Pixel), a site verification tag, a chat widget or your own CSS and JavaScript. Your code stays when you update or change the theme.
 
-It also removes what your pages do not need, and sends headers that protect your visitors. Everything is off until you turn it on.
+The same plugin removes tags you do not need from the page head, adds HTTP security headers, minifies HTML and defers JavaScript. Everything is off until you turn it on.
 
-= Add code =
+= Insert header and footer code =
 
-* **Header, body and footer code** for the whole site.
-* Code for **a single post or page**, in place of the site-wide code or together with it.
+* Add **header code** before `</head>`, **body code** after `<body>` and **footer code** before `</body>`, on every page.
+* Add scripts to **a single post or page**, in place of the site-wide code or together with it.
 * Set the **priority** to print your code earlier or later.
-* Code for **AMP pages** of the official AMP plugin.
-* **PHP** in your code, for developers. Off by default, and only for administrators.
-* **Share links**: placeholders for your own share buttons.
+* Write in a **code editor** with syntax highlighting.
+* Add code to **AMP pages** of the official AMP plugin.
+* Run **PHP** in your code, for developers. Off by default, and only for administrators.
+* Use placeholders for your own **share buttons**.
 
-= Clean up =
+= What you can add =
 
-* Remove **generator tags**, RSD, shortlinks, feed links, DNS prefetch hints and more. A live preview shows what goes.
-* Remove **jQuery Migrate** and the **version** in the address of scripts and stylesheets.
-* **Defer or async** loading of scripts, with exceptions.
-* **Minify HTML** and the CSS and JavaScript inside the page, or remove only HTML comments.
+* Google Analytics 4 (GA4), Google Tag Manager and Google Ads tags
+* Meta Pixel, TikTok, Pinterest and LinkedIn tracking codes
+* Verification meta tags for Google Search Console, Bing and Pinterest
+* Google AdSense code, live chat and heatmap scripts
+* Custom CSS, JavaScript, fonts and meta tags
 
-= Protect =
+= Clean up the WordPress head =
 
-* Send **security headers**: No-Sniff, frame protection and HSTS. A live preview shows them.
-* **Hide usernames** from visitors.
-* Turn off **XML-RPC**, **feeds** and the **REST API** for visitors.
+* Remove the **WordPress version** (generator tag), also of WooCommerce, WPBakery, WPML and LayerSlider.
+* Remove the RSD link, shortlink, feed links, Windows Live Writer link and DNS prefetch hints. A live preview shows what goes.
+* Remove **jQuery Migrate**.
+* Remove **version query strings** (`?ver=`) from scripts and stylesheets.
 
-= Move and back up =
+= Speed up your pages =
 
-* **Export**, copy, **import** and reset your settings.
+* **Minify HTML**, and the CSS and JavaScript inside the page.
+* **Defer or async JavaScript**, with exceptions. Scripts that must load at once are left alone.
+* Remove HTML comments.
+
+= Add security headers =
+
+* **HSTS** (Strict-Transport-Security), **X-Frame-Options** or Content-Security-Policy `frame-ancestors`, and **X-Content-Type-Options**. A live preview shows what your site sends.
+* **Hide usernames**: stop user enumeration with `?author=1`, the REST API and the user sitemap.
+* **Disable XML-RPC**, RSS feeds, and the REST API for visitors.
+* Remove the X-Powered-By header.
+
+= Move your settings =
+
+* **Export**, copy, **import** and reset the settings, for a backup or another site.
 
 = Documentation and support =
 
@@ -63,9 +79,29 @@ Do you like Easy Header Footer? Please leave a [5-star review](https://wordpress
 
 Paste the whole code, with its `<script>` tags, in **Header Code** on the **Header & Footer** tab and save. If the service gave you a `<noscript>` part, put it in **Body Code**.
 
+= How do I add Google Tag Manager to WordPress? =
+
+Google gives you two pieces of code. Paste the `<script>` part in **Header Code** and the `<noscript>` part in **Body Code**, then save.
+
+= How do I verify my site with Google Search Console? =
+
+Choose the "HTML tag" method in Search Console, paste the `<meta>` tag in **Header Code** and save. Then click **Verify** in Search Console. Bing and Pinterest work the same way.
+
 = How do I add code to one page only? =
 
 Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code.
+
+= Will I lose my code when I change or update the theme? =
+
+No. The code is saved in the database, not in the theme.
+
+= How do I remove the WordPress version from my site? =
+
+Turn on **Remove Generator Tags** on the **Head Cleanup** tab. To remove it from the addresses of scripts and stylesheets too, turn on **Remove Version from Stylesheets** and **Remove Version from Scripts** on the **Scripts & Styles** tab.
+
+= Does it work with caching plugins? =
+
+Yes. Clear the cache after you change a setting. If your caching plugin also minifies HTML or defers JavaScript, turn that on in only one of the two plugins.
 
 = I saved a setting but my site did not change. =
 
@@ -93,12 +129,12 @@ Only if you turn on **Delete Data on Uninstall** on the **Advanced** tab first.
 
 == Screenshots ==
 
-1. Header & Footer: code for every page.
-2. Head Cleanup, with a preview of the page head.
-3. Minify.
-4. Security, with the headers your site sends.
-5. Scripts & Styles.
-6. The Easy Header Footer box in the block editor.
+1. Insert header, body and footer code on every page.
+2. Clean up the WordPress head, with a preview of the tags that are removed.
+3. Minify HTML and the CSS and JavaScript inside the page.
+4. Add security headers and hide usernames, with a preview of the headers your site sends.
+5. Defer JavaScript, and remove versions and jQuery Migrate.
+6. Add code to a single post or page in the block editor.
 
 == Changelog ==
 
