@@ -27,7 +27,9 @@ class ComposerStaticInitdbb77953ef361a978025c995bc087db4
         'Ehf\\Admin\\MetaBox' => __DIR__ . '/../..' . '/inc/Admin/MetaBox.php',
         'Ehf\\Admin\\Notices' => __DIR__ . '/../..' . '/inc/Admin/Notices.php',
         'Ehf\\Admin\\PluginLinks' => __DIR__ . '/../..' . '/inc/Admin/PluginLinks.php',
+        'Ehf\\Admin\\SafeModeActions' => __DIR__ . '/../..' . '/inc/Admin/SafeModeActions.php',
         'Ehf\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/inc/Admin/SettingsPage.php',
+        'Ehf\\Admin\\SnippetsTab' => __DIR__ . '/../..' . '/inc/Admin/SnippetsTab.php',
         'Ehf\\Admin\\Tools' => __DIR__ . '/../..' . '/inc/Admin/Tools.php',
         'Ehf\\Frontend\\AmpCode' => __DIR__ . '/../..' . '/inc/Frontend/AmpCode.php',
         'Ehf\\Frontend\\Assets' => __DIR__ . '/../..' . '/inc/Frontend/Assets.php',
@@ -37,6 +39,7 @@ class ComposerStaticInitdbb77953ef361a978025c995bc087db4
         'Ehf\\Frontend\\OutputBuffer' => __DIR__ . '/../..' . '/inc/Frontend/OutputBuffer.php',
         'Ehf\\Frontend\\SecurityHeaders' => __DIR__ . '/../..' . '/inc/Frontend/SecurityHeaders.php',
         'Ehf\\Frontend\\ShareLinks' => __DIR__ . '/../..' . '/inc/Frontend/ShareLinks.php',
+        'Ehf\\Frontend\\SnippetPrinter' => __DIR__ . '/../..' . '/inc/Frontend/SnippetPrinter.php',
         'Ehf\\Frontend\\UserEnumeration' => __DIR__ . '/../..' . '/inc/Frontend/UserEnumeration.php',
         'Ehf\\Lifecycle' => __DIR__ . '/../..' . '/inc/Lifecycle.php',
         'Ehf\\Minify\\CssMinifier' => __DIR__ . '/../..' . '/inc/Minify/CssMinifier.php',
@@ -47,10 +50,13 @@ class ComposerStaticInitdbb77953ef361a978025c995bc087db4
         'Ehf\\Settings\\Options' => __DIR__ . '/../..' . '/inc/Settings/Options.php',
         'Ehf\\Settings\\Sanitizer' => __DIR__ . '/../..' . '/inc/Settings/Sanitizer.php',
         'Ehf\\Settings\\Schema' => __DIR__ . '/../..' . '/inc/Settings/Schema.php',
+        'Ehf\\Snippets\\Rules' => __DIR__ . '/../..' . '/inc/Snippets/Rules.php',
+        'Ehf\\Snippets\\Snippets' => __DIR__ . '/../..' . '/inc/Snippets/Snippets.php',
         'Ehf\\Support\\Docs' => __DIR__ . '/../..' . '/inc/Support/Docs.php',
         'Ehf\\Support\\Permissions' => __DIR__ . '/../..' . '/inc/Support/Permissions.php',
         'Ehf\\Support\\PhpRunner' => __DIR__ . '/../..' . '/inc/Support/PhpRunner.php',
         'Ehf\\Support\\PostCode' => __DIR__ . '/../..' . '/inc/Support/PostCode.php',
+        'Ehf\\Support\\SafeMode' => __DIR__ . '/../..' . '/inc/Support/SafeMode.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

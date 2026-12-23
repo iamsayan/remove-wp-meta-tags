@@ -70,7 +70,9 @@ final class Sanitizer {
 				$value = $saved;
 			}
 
-			if ( ! $this->may_change( $key, $field['type'], $value, $saved ) ) {
+			// Only other line breaks: the saved code stays, with its approval.
+			$is_code = Schema::CODE === $field['type'] || Schema::CSS === $field['type'];
+			if ( ( $is_code && PhpRunner::is_same( $value, $saved ) ) || ! $this->may_change( $key, $field['type'], $value, $saved ) ) {
 				$value = $saved;
 			}
 
@@ -112,6 +114,9 @@ final class Sanitizer {
 
 			case Schema::ORIGINS:
 				return implode( ' ', self::origins( $value ) );
+
+			case Schema::POLICY:
+				return self::policy( $value );
 
 			case Schema::CSS:
 				// Printed inside <style>, so it must not be able to close it.
@@ -186,6 +191,17 @@ final class Sanitizer {
 		}
 
 		return array_values( array_unique( $hashes ) );
+	}
+
+	/**
+	 * A content policy on one line, with only characters a header may have.
+	 *
+	 * @param string $value Policy, also with the name of the header in front.
+	 */
+	private static function policy( string $value ): string {
+		$value = (string) preg_replace( array( '/[^\x20-\x7E\s]/', '/\s+/' ), array( '', ' ' ), $value );
+
+		return trim( (string) preg_replace( '/^\s*content-security-policy(?:-report-only)?\s*:/i', '', $value ) );
 	}
 
 	/**

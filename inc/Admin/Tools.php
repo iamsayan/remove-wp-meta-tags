@@ -13,6 +13,7 @@ use Ehf\Service;
 use Ehf\Settings\Options;
 use Ehf\Settings\Sanitizer;
 use Ehf\Settings\Schema;
+use Ehf\Snippets\Snippets;
 use Ehf\Support\Permissions;
 use Ehf\Support\PhpRunner;
 use Ehf\Support\PostCode;
@@ -105,8 +106,10 @@ final class Tools implements Service {
 		// Some editors on Windows add a byte order mark, which is not valid JSON.
 		$json     = (string) preg_replace( '/^\xEF\xBB\xBF/', '', $json );
 		$settings = strlen( $json ) <= self::MAX_IMPORT ? json_decode( $json, true ) : null;
-		$settings = is_array( $settings ) ? array_intersect_key( $settings, Schema::fields() ) : array();
-		if ( array() === $settings ) {
+		$settings = is_array( $settings ) ? $settings : array();
+		$snippets = $settings[ Snippets::OPTION ] ?? null;
+		$settings = array_intersect_key( $settings, Schema::fields() );
+		if ( array() === $settings && ! is_array( $snippets ) ) {
 			$this->finish( 'import-failed' );
 		}
 
@@ -115,16 +118,23 @@ final class Tools implements Service {
 		$clean    = ( new Sanitizer( Permissions::edit_code(), Permissions::run_php() ) )->sanitize( $settings, $this->options->all() );
 		update_option( Schema::OPTION, $clean );
 
-		$refused = array_filter( Schema::code_keys(), static fn( string $key ): bool => is_string( $settings[ $key ] ) && $settings[ $key ] !== $clean[ $key ] );
-		$this->finish( array() === $refused ? 'imported' : 'imported-part' );
+		// Files of older versions have no snippets: the ones here stay then.
+		$complete = true;
+		if ( is_array( $snippets ) ) {
+			$complete = Permissions::edit_code() && Snippets::import( $snippets, Permissions::run_php() );
+		}
+
+		$refused = array_filter( Schema::code_keys(), static fn( string $key ): bool => is_string( $settings[ $key ] ) && ! PhpRunner::is_same( $settings[ $key ], $clean[ $key ] ) );
+		$this->finish( array() === $refused && $complete ? 'imported' : 'imported-part' );
 	}
 
 	/**
-	 * Delete the settings. The code of single posts stays.
+	 * Delete the settings and the snippets. The code of single posts stays.
 	 */
 	public function reset(): void {
 		$this->check( 'ehf_reset' );
 		delete_option( Schema::OPTION );
+		update_option( Snippets::OPTION, array() );
 		$this->finish( 'reset' );
 	}
 
@@ -138,14 +148,13 @@ final class Tools implements Service {
 		$ids  = get_posts(
 			array(
 				// Every type: the box can be added to others with a filter.
-				'post_type'        => array_values( array_diff( get_post_types(), array( 'revision' ) ) ),
-				'post_status'      => 'any',
-				'fields'           => 'ids',
-				'posts_per_page'   => self::REVIEW_LIMIT,
-				'orderby'          => 'modified',
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
-				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only on the settings screen.
+				'post_type'      => array_values( array_diff( get_post_types(), array( 'revision' ) ) ),
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => self::REVIEW_LIMIT,
+				'orderby'        => 'modified',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only on the settings screen.
 					array(
 						'key'     => $keys,
 						'compare' => 'EXISTS',
@@ -192,7 +201,11 @@ final class Tools implements Service {
 	 * The settings as JSON.
 	 */
 	private function json(): string {
-		return (string) wp_json_encode( array_intersect_key( $this->options->all(), Schema::fields() ), JSON_PRETTY_PRINT );
+		$data = array_intersect_key( $this->options->all(), Schema::fields() );
+
+		$data[ Snippets::OPTION ] = Snippets::export();
+
+		return (string) wp_json_encode( $data, JSON_PRETTY_PRINT );
 	}
 
 	/**

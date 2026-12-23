@@ -223,6 +223,43 @@ final class Layout {
 							),
 						),
 					),
+					'privacy' => array(
+						'title'       => __( 'Privacy and Permissions', 'remove-wp-meta-tags' ),
+						'description' => __( 'What other sites learn from links on yours, and what pages and embeds may ask your visitors for.', 'remove-wp-meta-tags' ),
+						'fields'      => array(
+							'rm_referrer_policy'   => array(
+								'label' => __( 'Referrer Policy', 'remove-wp-meta-tags' ),
+								'help'  => __( 'How much of the address of your page a browser sends to the sites you link to.', 'remove-wp-meta-tags' ),
+							),
+							'rm_block_camera_cb'   => array(
+								'label' => __( 'Block Camera and Microphone', 'remove-wp-meta-tags' ),
+								'help'  => __( 'Not for sites with video calls or voice recording.', 'remove-wp-meta-tags' ),
+							),
+							'rm_block_location_cb' => array(
+								'label' => __( 'Block Location', 'remove-wp-meta-tags' ),
+								'help'  => __( 'Not for sites with a store finder that asks where the visitor is.', 'remove-wp-meta-tags' ),
+							),
+							'rm_block_payment_cb'  => array(
+								'label' => __( 'Block Payment Requests and USB', 'remove-wp-meta-tags' ),
+								'help'  => __( 'Not for shops: Apple Pay and Google Pay need payment requests.', 'remove-wp-meta-tags' ),
+							),
+						),
+					),
+					'csp'     => array(
+						'title'       => __( 'Content Security Policy', 'remove-wp-meta-tags' ),
+						'description' => __( 'A list of the places your pages may load scripts, styles and other files from. For advanced users: a wrong list breaks the site.', 'remove-wp-meta-tags' ),
+						'fields'      => array(
+							'rm_csp_mode'   => array(
+								'label' => __( 'Policy', 'remove-wp-meta-tags' ),
+								'help'  => __( 'Start with a test: the browser console then lists what the policy would block, and nothing is blocked.', 'remove-wp-meta-tags' ),
+							),
+							'rm_csp_policy' => array(
+								'label'     => __( 'Rules', 'remove-wp-meta-tags' ),
+								'help'      => __( 'For example: default-src \'self\' https: data:; script-src \'self\' \'unsafe-inline\' https:; object-src \'none\'. Code you add on the other tabs needs its sites in this list, too.', 'remove-wp-meta-tags' ),
+								'condition' => array( 'rm_csp_mode', array( 'report', 'enforce' ) ),
+							),
+						),
+					),
 				),
 			),
 			'script'   => array(
@@ -406,6 +443,18 @@ final class Layout {
 				'12960000' => __( '5 months', 'remove-wp-meta-tags' ),
 				'15552000' => __( '6 months', 'remove-wp-meta-tags' ),
 				'31536000' => __( '12 months', 'remove-wp-meta-tags' ),
+			),
+			'rm_referrer_policy'       => array(
+				'none'                            => __( 'Do not send this header', 'remove-wp-meta-tags' ),
+				'strict-origin-when-cross-origin' => __( 'Only the domain to other sites', 'remove-wp-meta-tags' ),
+				'strict-origin'                   => __( 'Only the domain, also on your own site', 'remove-wp-meta-tags' ),
+				'same-origin'                     => __( 'Nothing to other sites', 'remove-wp-meta-tags' ),
+				'no-referrer'                     => __( 'Nothing at all', 'remove-wp-meta-tags' ),
+			),
+			'rm_csp_mode'              => array(
+				'none'    => __( 'Off', 'remove-wp-meta-tags' ),
+				'report'  => __( 'Test only', 'remove-wp-meta-tags' ),
+				'enforce' => __( 'Block what is not in the rules', 'remove-wp-meta-tags' ),
 			),
 			'rm_add_defer_script_cb'   => array(
 				'none'  => __( 'Normal', 'remove-wp-meta-tags' ),

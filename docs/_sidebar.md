@@ -6,6 +6,7 @@
   - [Update from version 3](/getting-started/update-from-3.md)
 - **Features**
   - [Add code to your site](/features/add-code.md)
+  - [Snippets](/features/snippets.md)
   - [Code for single posts](/features/single-post-code.md)
   - [PHP code](/features/php-code.md)
   - [AMP pages](/features/amp.md)

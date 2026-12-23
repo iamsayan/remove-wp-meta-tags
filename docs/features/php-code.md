@@ -28,10 +28,11 @@ Write PHP between tags, as in a theme file:
 - **Run PHP Code** is off.
 - The code is not approved (see below).
 - `wp-config.php` has `define( 'EHF_DISABLE_PHP', true );`.
+- The server forbids `eval()` with the Suhosin extension. The **Advanced** tab then says so. `disable_functions` in `php.ini` does not affect it: `eval` is a part of the PHP language, not a function.
 
 PHP that does not run is removed. Visitors never see it; the HTML around it is still printed.
 
-If your code has an error, the rest of the page still loads. With `WP_DEBUG` on, the error is in the PHP error log.
+If your code has an error, the rest of the page still loads. A few errors cannot be caught, such as adding a function that already exists or using all memory. They stop the page; turn on [safe mode](../settings/tools-tab.md#safe-mode) then. With `WP_DEBUG` on, the error is in the PHP error log.
 
 ## Who can add PHP
 

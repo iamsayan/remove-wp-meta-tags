@@ -113,7 +113,7 @@ final class Assets implements Service {
 
 		// Only the tag that loads the file: async and defer mean nothing on inline
 		// code, and module scripts are deferred already.
-		return (string) preg_replace_callback(
+		$delayed = preg_replace_callback(
 			'~<script\b(?=[^>]*\ssrc=)([^>]*)>~i',
 			static function ( array $found ) use ( $attributes ): string {
 				if ( preg_match( '~\stype=(["\'])module\1~i', $found[1] ) ) {
@@ -126,6 +126,8 @@ final class Assets implements Service {
 			$tag,
 			1
 		);
+
+		return is_string( $delayed ) ? $delayed : $tag;
 	}
 
 	/**

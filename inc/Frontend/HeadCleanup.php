@@ -11,6 +11,7 @@ namespace Ehf\Frontend;
 
 use Ehf\Service;
 use Ehf\Settings\Options;
+use Ehf\Support\SafeMode;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -96,7 +97,7 @@ final class HeadCleanup implements Service {
 	 * @param \WP_Scripts $scripts Registered scripts.
 	 */
 	public function remove_jquery_migrate( $scripts ): void {
-		if ( is_admin() || ! $this->options->enabled( 'rm_jquery_migrate_cb' ) || empty( $scripts->registered['jquery'] ) ) {
+		if ( is_admin() || SafeMode::is_on() || ! $this->options->enabled( 'rm_jquery_migrate_cb' ) || empty( $scripts->registered['jquery'] ) ) {
 			return;
 		}
 

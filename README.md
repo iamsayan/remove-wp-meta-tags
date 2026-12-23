@@ -30,6 +30,10 @@ JavaScript.
 
 - Header, body and footer code [for the whole site](docs/features/add-code.md)
   or [for one post](docs/features/single-post-code.md).
+- [Snippets](docs/features/snippets.md) with a switch and rules for the
+  pages, also inside the content or as a shortcode.
+- [Safe mode](docs/settings/tools-tab.md#safe-mode) with a rescue link for when
+  code breaks the site.
 - Code for [AMP pages](docs/features/amp.md),
   [share links](docs/features/share-links.md) and, for developers,
   [PHP](docs/features/php-code.md).
@@ -45,8 +49,8 @@ JavaScript.
 
 **Protect**
 
-- [Security headers](docs/settings/security-tab.md): No-Sniff, frame protection
-  and HSTS. Hide usernames from visitors.
+- [Security headers](docs/settings/security-tab.md): No-Sniff, frame protection,
+  HSTS, referrer and permissions policy, and your own content security policy. Hide usernames from visitors.
 - [Turn off](docs/settings/features-tab.md) XML-RPC, feeds and the REST API for
   visitors.
 

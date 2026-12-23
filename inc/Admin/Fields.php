@@ -128,6 +128,12 @@ final class Fields {
 				<?php
 				break;
 
+			case Schema::POLICY:
+				?>
+				<textarea class="ehf-input ehf-input--policy" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="5" spellcheck="false" <?php $this->described_by( $help_id ); ?>><?php echo "\n" . esc_textarea( $value ); ?></textarea>
+				<?php
+				break;
+
 			case Schema::PRIORITY:
 				?>
 				<input type="number" class="ehf-input ehf-input--small" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" min="0" max="99999" step="1" placeholder="10" <?php $this->described_by( $help_id ); ?> />
@@ -160,7 +166,9 @@ final class Fields {
 	 */
 	private function note( string $key, string $type ): void {
 		$note = '';
-		if ( ! $this->can_change( $key, $type ) ) {
+		if ( 'rm_allow_php_exec' === $key && PhpRunner::is_blocked() ) {
+			$note = __( 'PHP in your code does not run on this site: EHF_DISABLE_PHP in wp-config.php or the security settings of the server block it.', 'remove-wp-meta-tags' );
+		} elseif ( ! $this->can_change( $key, $type ) ) {
 			$note = Schema::TOGGLE === $type
 				? __( 'You cannot turn this on: it needs an administrator who can add unfiltered HTML, and file editing must not be turned off in wp-config.php.', 'remove-wp-meta-tags' )
 				: __( 'You cannot change this code. Your user account is not allowed to add unfiltered HTML.', 'remove-wp-meta-tags' );

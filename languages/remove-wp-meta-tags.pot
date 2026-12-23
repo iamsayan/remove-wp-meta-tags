@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T15:37:31+00:00\n"
+"POT-Creation-Date: 2026-12-23T16:05:34+00:00\n"
 "Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
@@ -39,19 +39,23 @@ msgstr ""
 msgid "https://www.sayandatta.co.in"
 msgstr ""
 
-#: inc/Admin/Fields.php:165
+#: inc/Admin/Fields.php:170
+msgid "PHP in your code does not run on this site: EHF_DISABLE_PHP in wp-config.php or the security settings of the server block it."
+msgstr ""
+
+#: inc/Admin/Fields.php:173
 msgid "You cannot turn this on: it needs an administrator who can add unfiltered HTML, and file editing must not be turned off in wp-config.php."
 msgstr ""
 
-#: inc/Admin/Fields.php:166
+#: inc/Admin/Fields.php:174
 msgid "You cannot change this code. Your user account is not allowed to add unfiltered HTML."
 msgstr ""
 
-#: inc/Admin/Fields.php:168
+#: inc/Admin/Fields.php:176
 msgid "The PHP in this code is not approved, so it does not run. A super admin can approve it: read the code, turn Run PHP Code off and save, then turn it on and save again."
 msgstr ""
 
-#: inc/Admin/Fields.php:170
+#: inc/Admin/Fields.php:178
 msgid "You opened this page without HTTPS, so your site may not be ready for this."
 msgstr ""
 
@@ -366,299 +370,395 @@ msgstr ""
 msgid "Preload lists need subdomains, preload and a period of 12 months."
 msgstr ""
 
-#: inc/Admin/Layout.php:229
-msgid "Scripts & Styles"
+#: inc/Admin/Layout.php:227
+msgid "Privacy and Permissions"
 msgstr ""
 
-#: inc/Admin/Layout.php:233
-msgid "File Versions"
+#: inc/Admin/Layout.php:228
+msgid "What other sites learn from links on yours, and what pages and embeds may ask your visitors for."
 msgstr ""
 
-#: inc/Admin/Layout.php:234
-msgid "WordPress adds ?ver= to the address of scripts and stylesheets. Without it, visitors may keep an old file after an update until their browser cache ends."
+#: inc/Admin/Layout.php:231
+msgid "Referrer Policy"
 msgstr ""
 
-#: inc/Admin/Layout.php:237
-msgid "Remove Version from Stylesheets"
+#: inc/Admin/Layout.php:232
+msgid "How much of the address of your page a browser sends to the sites you link to."
+msgstr ""
+
+#: inc/Admin/Layout.php:235
+msgid "Block Camera and Microphone"
+msgstr ""
+
+#: inc/Admin/Layout.php:236
+msgid "Not for sites with video calls or voice recording."
+msgstr ""
+
+#: inc/Admin/Layout.php:239
+msgid "Block Location"
 msgstr ""
 
 #: inc/Admin/Layout.php:240
-msgid "Remove Version from Scripts"
+msgid "Not for sites with a store finder that asks where the visitor is."
 msgstr ""
 
 #: inc/Admin/Layout.php:243
-msgid "Files to Skip"
+msgid "Block Payment Requests and USB"
 msgstr ""
 
 #: inc/Admin/Layout.php:244
-msgid "File names separated by commas, for example style.css, main.js. Their version stays."
+msgid "Not for shops: Apple Pay and Google Pay need payment requests."
+msgstr ""
+
+#: inc/Admin/Layout.php:249
+msgid "Content Security Policy"
 msgstr ""
 
 #: inc/Admin/Layout.php:250
-msgid "Script Loading"
+msgid "A list of the places your pages may load scripts, styles and other files from. For advanced users: a wrong list breaks the site."
 msgstr ""
 
-#: inc/Admin/Layout.php:251
-msgid "Let the page appear before scripts are loaded."
+#: inc/Admin/Layout.php:253
+msgid "Policy"
 msgstr ""
 
 #: inc/Admin/Layout.php:254
-msgid "Load Scripts"
+msgid "Start with a test: the browser console then lists what the policy would block, and nothing is blocked."
 msgstr ""
 
-#: inc/Admin/Layout.php:255
-msgid "Defer keeps the order of scripts and is the safer choice. Async does not, and can break scripts that need jQuery."
+#: inc/Admin/Layout.php:257
+msgid "Rules"
 msgstr ""
 
 #: inc/Admin/Layout.php:258
-msgid "Scripts to Skip"
-msgstr ""
-
-#: inc/Admin/Layout.php:259
-msgid "File names or script handles separated by commas, for example jquery.min.js. They load as usual."
-msgstr ""
-
-#: inc/Admin/Layout.php:265
-msgid "jQuery Migrate"
+msgid "For example: default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https:; object-src 'none'. Code you add on the other tabs needs its sites in this list, too."
 msgstr ""
 
 #: inc/Admin/Layout.php:266
-msgid "WordPress loads this script for themes and plugins made for old versions of jQuery."
-msgstr ""
-
-#: inc/Admin/Layout.php:269
-msgid "Remove jQuery Migrate"
+msgid "Scripts & Styles"
 msgstr ""
 
 #: inc/Admin/Layout.php:270
-msgid "If a slider, menu or form stops working, turn this off."
+msgid "File Versions"
 msgstr ""
 
-#: inc/Admin/Layout.php:275
-msgid "Stylesheet Tags"
+#: inc/Admin/Layout.php:271
+msgid "WordPress adds ?ver= to the address of scripts and stylesheets. Without it, visitors may keep an old file after an update until their browser cache ends."
 msgstr ""
 
-#: inc/Admin/Layout.php:276
-msgid "The <link> tags WordPress prints for stylesheets."
+#: inc/Admin/Layout.php:274
+msgid "Remove Version from Stylesheets"
 msgstr ""
 
-#: inc/Admin/Layout.php:279
-msgid "Clean Up Stylesheet Tags"
+#: inc/Admin/Layout.php:277
+msgid "Remove Version from Scripts"
 msgstr ""
 
 #: inc/Admin/Layout.php:280
-msgid "Removes attributes browsers do not need. Only media=\"all\" is removed; other media values change the design."
+msgid "Files to Skip"
+msgstr ""
+
+#: inc/Admin/Layout.php:281
+msgid "File names separated by commas, for example style.css, main.js. Their version stays."
 msgstr ""
 
 #: inc/Admin/Layout.php:287
-msgid "Minify"
+msgid "Script Loading"
+msgstr ""
+
+#: inc/Admin/Layout.php:288
+msgid "Let the page appear before scripts are loaded."
 msgstr ""
 
 #: inc/Admin/Layout.php:291
-msgid "HTML Minification"
+msgid "Load Scripts"
 msgstr ""
 
 #: inc/Admin/Layout.php:292
-msgid "Makes pages smaller by removing spaces and comments. If you use a caching plugin that minifies HTML, use only one of the two."
+msgid "Defer keeps the order of scripts and is the safer choice. Async does not, and can break scripts that need jQuery."
 msgstr ""
 
 #: inc/Admin/Layout.php:295
-msgid "Minify HTML"
+msgid "Scripts to Skip"
 msgstr ""
 
 #: inc/Admin/Layout.php:296
-msgid "Also minifies the CSS inside the page."
+msgid "File names or script handles separated by commas, for example jquery.min.js. They load as usual."
 msgstr ""
 
-#: inc/Admin/Layout.php:299
-msgid "Minify for Logged-in Users"
+#: inc/Admin/Layout.php:302
+msgid "jQuery Migrate"
 msgstr ""
 
 #: inc/Admin/Layout.php:303
-msgid "Minify Inline JavaScript"
+msgid "WordPress loads this script for themes and plugins made for old versions of jQuery."
 msgstr ""
 
-#: inc/Admin/Layout.php:304
-msgid "Scripts inside the page. Script files do not change."
+#: inc/Admin/Layout.php:306
+msgid "Remove jQuery Migrate"
 msgstr ""
 
-#: inc/Admin/Layout.php:308
-msgid "Remove Comments"
+#: inc/Admin/Layout.php:307
+msgid "If a slider, menu or form stops working, turn this off."
 msgstr ""
 
-#: inc/Admin/Layout.php:309
-msgid "From the HTML and from the CSS and JavaScript inside the page. Conditional comments and license comments (/*!) stay."
+#: inc/Admin/Layout.php:312
+msgid "Stylesheet Tags"
 msgstr ""
 
 #: inc/Admin/Layout.php:313
-msgid "Remove Closing Slashes"
+msgid "The <link> tags WordPress prints for stylesheets."
 msgstr ""
 
-#: inc/Admin/Layout.php:314
-msgid "Writes <br /> as <br>."
+#: inc/Admin/Layout.php:316
+msgid "Clean Up Stylesheet Tags"
 msgstr ""
 
-#: inc/Admin/Layout.php:320
-msgid "Addresses in the Page"
-msgstr ""
-
-#: inc/Admin/Layout.php:321
-msgid "Changes to the links and files of the minified page."
+#: inc/Admin/Layout.php:317
+msgid "Removes attributes browsers do not need. Only media=\"all\" is removed; other media values change the design."
 msgstr ""
 
 #: inc/Admin/Layout.php:324
-msgid "Shorten Internal Links"
+msgid "Minify"
 msgstr ""
 
-#: inc/Admin/Layout.php:325
-msgid "Writes https://your-site.com/page/ as /page/. Canonical and social media tags keep the full address."
+#: inc/Admin/Layout.php:328
+msgid "HTML Minification"
 msgstr ""
 
 #: inc/Admin/Layout.php:329
-msgid "Load http:// Files over HTTPS"
+msgid "Makes pages smaller by removing spaces and comments. If you use a caching plugin that minifies HTML, use only one of the two."
 msgstr ""
 
-#: inc/Admin/Layout.php:330
-msgid "Removes \"http:\" from images, scripts and stylesheets, which fixes mixed content warnings. Links do not change."
+#: inc/Admin/Layout.php:332
+msgid "Minify HTML"
+msgstr ""
+
+#: inc/Admin/Layout.php:333
+msgid "Also minifies the CSS inside the page."
 msgstr ""
 
 #: inc/Admin/Layout.php:336
-msgid "HTML Comments"
-msgstr ""
-
-#: inc/Admin/Layout.php:337
-msgid "For sites that do not minify HTML. When Minify HTML is on, Remove Comments above does the same and more."
+msgid "Minify for Logged-in Users"
 msgstr ""
 
 #: inc/Admin/Layout.php:340
-msgid "Remove HTML Comments"
+msgid "Minify Inline JavaScript"
 msgstr ""
 
 #: inc/Admin/Layout.php:341
-msgid "Removes the comments plugins and themes add to the page. Conditional comments stay."
+msgid "Scripts inside the page. Script files do not change."
 msgstr ""
 
-#: inc/Admin/Layout.php:348
-msgid "Advanced"
+#: inc/Admin/Layout.php:345
+msgid "Remove Comments"
 msgstr ""
 
-#: inc/Admin/Layout.php:352
-msgid "PHP in Code"
+#: inc/Admin/Layout.php:346
+msgid "From the HTML and from the CSS and JavaScript inside the page. Conditional comments and license comments (/*!) stay."
 msgstr ""
 
-#: inc/Admin/Layout.php:353
-msgid "For developers. Lets the code of the Header & Footer tab, and of single posts, contain PHP."
+#: inc/Admin/Layout.php:350
+msgid "Remove Closing Slashes"
 msgstr ""
 
-#: inc/Admin/Layout.php:356
-msgid "Run PHP Code"
+#: inc/Admin/Layout.php:351
+msgid "Writes <br /> as <br>."
 msgstr ""
 
 #: inc/Admin/Layout.php:357
-msgid "PHP between <?php and ?> runs on every page view. Only code saved by an administrator runs. While this is off, PHP is removed from the page."
+msgid "Addresses in the Page"
+msgstr ""
+
+#: inc/Admin/Layout.php:358
+msgid "Changes to the links and files of the minified page."
+msgstr ""
+
+#: inc/Admin/Layout.php:361
+msgid "Shorten Internal Links"
 msgstr ""
 
 #: inc/Admin/Layout.php:362
-msgid "Plugin Data"
-msgstr ""
-
-#: inc/Admin/Layout.php:363
-msgid "What happens to your data when you delete this plugin."
+msgid "Writes https://your-site.com/page/ as /page/. Canonical and social media tags keep the full address."
 msgstr ""
 
 #: inc/Admin/Layout.php:366
-msgid "Delete Data on Uninstall"
+msgid "Load http:// Files over HTTPS"
 msgstr ""
 
 #: inc/Admin/Layout.php:367
-msgid "Deletes all settings and the code of single posts when you delete the plugin. Leave it off to keep them."
+msgid "Removes \"http:\" from images, scripts and stylesheets, which fixes mixed content warnings. Links do not change."
 msgstr ""
 
-#: inc/Admin/Layout.php:391
-msgid "Only my own site"
+#: inc/Admin/Layout.php:373
+msgid "HTML Comments"
 msgstr ""
 
-#: inc/Admin/Layout.php:392
-msgid "Nobody"
+#: inc/Admin/Layout.php:374
+msgid "For sites that do not minify HTML. When Minify HTML is on, Remove Comments above does the same and more."
+msgstr ""
+
+#: inc/Admin/Layout.php:377
+msgid "Remove HTML Comments"
+msgstr ""
+
+#: inc/Admin/Layout.php:378
+msgid "Removes the comments plugins and themes add to the page. Conditional comments stay."
+msgstr ""
+
+#: inc/Admin/Layout.php:385
+msgid "Advanced"
+msgstr ""
+
+#: inc/Admin/Layout.php:389
+msgid "PHP in Code"
+msgstr ""
+
+#: inc/Admin/Layout.php:390
+msgid "For developers. Lets the code of the Header & Footer tab, and of single posts, contain PHP."
 msgstr ""
 
 #: inc/Admin/Layout.php:393
-msgid "My site and the sites below"
+msgid "Run PHP Code"
 msgstr ""
 
-#: inc/Admin/Layout.php:396
-msgid "This domain only"
-msgstr ""
-
-#: inc/Admin/Layout.php:397
-msgid "This domain, with preload"
-msgstr ""
-
-#: inc/Admin/Layout.php:398
-msgid "Include subdomains"
+#: inc/Admin/Layout.php:394
+msgid "PHP between <?php and ?> runs on every page view. Only code saved by an administrator runs. While this is off, PHP is removed from the page."
 msgstr ""
 
 #: inc/Admin/Layout.php:399
-msgid "Include subdomains, with preload"
+msgid "Plugin Data"
 msgstr ""
 
-#: inc/Admin/Layout.php:402
-msgid "1 month"
+#: inc/Admin/Layout.php:400
+msgid "What happens to your data when you delete this plugin."
 msgstr ""
 
 #: inc/Admin/Layout.php:403
-msgid "2 months"
+msgid "Delete Data on Uninstall"
 msgstr ""
 
 #: inc/Admin/Layout.php:404
+msgid "Deletes all settings and the code of single posts when you delete the plugin. Leave it off to keep them."
+msgstr ""
+
+#: inc/Admin/Layout.php:428
+msgid "Only my own site"
+msgstr ""
+
+#: inc/Admin/Layout.php:429
+msgid "Nobody"
+msgstr ""
+
+#: inc/Admin/Layout.php:430
+msgid "My site and the sites below"
+msgstr ""
+
+#: inc/Admin/Layout.php:433
+msgid "This domain only"
+msgstr ""
+
+#: inc/Admin/Layout.php:434
+msgid "This domain, with preload"
+msgstr ""
+
+#: inc/Admin/Layout.php:435
+msgid "Include subdomains"
+msgstr ""
+
+#: inc/Admin/Layout.php:436
+msgid "Include subdomains, with preload"
+msgstr ""
+
+#: inc/Admin/Layout.php:439
+msgid "1 month"
+msgstr ""
+
+#: inc/Admin/Layout.php:440
+msgid "2 months"
+msgstr ""
+
+#: inc/Admin/Layout.php:441
 msgid "3 months"
 msgstr ""
 
-#: inc/Admin/Layout.php:405
+#: inc/Admin/Layout.php:442
 msgid "4 months"
 msgstr ""
 
-#: inc/Admin/Layout.php:406
+#: inc/Admin/Layout.php:443
 msgid "5 months"
 msgstr ""
 
-#: inc/Admin/Layout.php:407
+#: inc/Admin/Layout.php:444
 msgid "6 months"
 msgstr ""
 
-#: inc/Admin/Layout.php:408
+#: inc/Admin/Layout.php:445
 msgid "12 months"
 msgstr ""
 
-#: inc/Admin/Layout.php:411
+#: inc/Admin/Layout.php:448
+msgid "Do not send this header"
+msgstr ""
+
+#: inc/Admin/Layout.php:449
+msgid "Only the domain to other sites"
+msgstr ""
+
+#: inc/Admin/Layout.php:450
+msgid "Only the domain, also on your own site"
+msgstr ""
+
+#: inc/Admin/Layout.php:451
+msgid "Nothing to other sites"
+msgstr ""
+
+#: inc/Admin/Layout.php:452
+msgid "Nothing at all"
+msgstr ""
+
+#: inc/Admin/Layout.php:455
+msgid "Off"
+msgstr ""
+
+#: inc/Admin/Layout.php:456
+msgid "Test only"
+msgstr ""
+
+#: inc/Admin/Layout.php:457
+msgid "Block what is not in the rules"
+msgstr ""
+
+#: inc/Admin/Layout.php:460
 msgid "Normal"
 msgstr ""
 
-#: inc/Admin/Layout.php:412
+#: inc/Admin/Layout.php:461
 msgid "Defer"
 msgstr ""
 
-#: inc/Admin/Layout.php:413
+#: inc/Admin/Layout.php:462
 msgid "Async"
 msgstr ""
 
-#: inc/Admin/Layout.php:414
+#: inc/Admin/Layout.php:463
 msgid "Async and defer"
 msgstr ""
 
-#: inc/Admin/Layout.php:417
+#: inc/Admin/Layout.php:466
 msgid "Keep all attributes"
 msgstr ""
 
-#: inc/Admin/Layout.php:418
+#: inc/Admin/Layout.php:467
 msgid "Remove id"
 msgstr ""
 
-#: inc/Admin/Layout.php:419
+#: inc/Admin/Layout.php:468
 msgid "Remove media"
 msgstr ""
 
-#: inc/Admin/Layout.php:420
+#: inc/Admin/Layout.php:469
 msgid "Remove id and media"
 msgstr ""
 
@@ -689,59 +789,90 @@ msgid "This code contains PHP that is not approved, so it does not run. Older ve
 msgstr ""
 
 #: inc/Admin/MetaBox.php:95
+#: templates/snippets.php:122
 msgid "I have read the code. Let its PHP run."
 msgstr ""
 
-#: inc/Admin/Notices.php:98
+#: inc/Admin/Notices.php:100
 msgid "The settings were imported."
 msgstr ""
 
-#: inc/Admin/Notices.php:99
+#: inc/Admin/Notices.php:101
 msgid "The settings were imported, except some code that is not allowed."
 msgstr ""
 
-#: inc/Admin/Notices.php:100
+#: inc/Admin/Notices.php:102
 msgid "Nothing was imported. Choose a .json file exported from this plugin, or paste its contents."
 msgstr ""
 
-#: inc/Admin/Notices.php:101
+#: inc/Admin/Notices.php:103
+msgid "Snippet saved. If you use a caching plugin, clear its cache."
+msgstr ""
+
+#: inc/Admin/Notices.php:104
+msgid "Snippet saved, but its code was not changed: you are not allowed to add PHP."
+msgstr ""
+
+#: inc/Admin/Notices.php:105
+msgid "Snippet deleted."
+msgstr ""
+
+#: inc/Admin/Notices.php:106
+msgid "Safe mode is off. Your code is back on the site."
+msgstr ""
+
+#: inc/Admin/Notices.php:107
+msgid "There is a new rescue link. The old one does not work any more."
+msgstr ""
+
+#: inc/Admin/Notices.php:108
 msgid "All settings are back to their defaults."
 msgstr ""
 
-#: inc/Admin/Notices.php:121
+#: inc/Admin/Notices.php:127
+msgid "Safe mode of Easy Header Footer is on: your site gets none of your header, footer and snippet code."
+msgstr ""
+
+#: inc/Admin/Notices.php:129
+msgid "Open the Tools tab"
+msgstr ""
+
+#: inc/Admin/Notices.php:144
 msgid "Easy Header Footer is active. Nothing changes on your site until you turn something on."
 msgstr ""
 
-#: inc/Admin/Notices.php:123
+#: inc/Admin/Notices.php:146
+#: inc/Admin/SafeModeActions.php:101
 msgid "Open the settings"
 msgstr ""
 
-#: inc/Admin/Notices.php:157
+#: inc/Admin/Notices.php:180
 msgid "You have used Easy Header Footer for more than a week. If it helps you, please leave a review on WordPress.org."
 msgstr ""
 
-#: inc/Admin/Notices.php:158
+#: inc/Admin/Notices.php:181
+#: templates/settings.php:343
 msgid "Write a review"
 msgstr ""
 
-#: inc/Admin/Notices.php:159
+#: inc/Admin/Notices.php:182
 msgid "I already did"
 msgstr ""
 
-#: inc/Admin/Notices.php:161
+#: inc/Admin/Notices.php:184
 msgid "Easy Header Footer is free. If it is useful to you, a donation supports its development."
 msgstr ""
 
-#: inc/Admin/Notices.php:162
+#: inc/Admin/Notices.php:185
 #: inc/Admin/PluginLinks.php:58
 msgid "Donate"
 msgstr ""
 
-#: inc/Admin/Notices.php:163
+#: inc/Admin/Notices.php:186
 msgid "Do not ask again"
 msgstr ""
 
-#: inc/Admin/Notices.php:172
+#: inc/Admin/Notices.php:195
 msgid "Maybe later"
 msgstr ""
 
@@ -750,20 +881,49 @@ msgid "Settings"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:56
-#: templates/settings.php:52
-#: templates/settings.php:273
+#: templates/settings.php:58
+#: templates/settings.php:314
 msgid "Documentation"
 msgstr ""
 
 #: inc/Admin/PluginLinks.php:57
-#: templates/settings.php:53
+#: templates/settings.php:59
 msgid "Support"
 msgstr ""
 
+#: inc/Admin/SafeModeActions.php:56
 #: inc/Admin/SettingsPage.php:106
-#: inc/Admin/Tools.php:84
-#: inc/Admin/Tools.php:206
+#: inc/Admin/SnippetsTab.php:289
+#: inc/Admin/Tools.php:85
+#: inc/Admin/Tools.php:219
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:84
+msgid "This link does not work any more."
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:87
+#: templates/settings.php:140
+msgid "Safe Mode"
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:90
+msgid "This turns off all code that Easy Header Footer adds to your site. Nothing is deleted, and an administrator can turn it on again."
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:92
+#: templates/settings.php:154
+msgid "Turn On Safe Mode"
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:100
+#: templates/settings.php:147
+msgid "Safe mode is on"
+msgstr ""
+
+#: inc/Admin/SafeModeActions.php:100
+msgid "If your site still looks broken, clear its cache. Then log in, correct your code and turn safe mode off on the Tools tab."
 msgstr ""
 
 #: inc/Admin/SettingsPage.php:114
@@ -794,16 +954,143 @@ msgstr ""
 msgid "Your browser blocked the clipboard. Use Export Settings instead."
 msgstr ""
 
-#: inc/Admin/Tools.php:159
+#: inc/Admin/SnippetsTab.php:121
+#: inc/Admin/Tools.php:168
 msgid "Header"
 msgstr ""
 
-#: inc/Admin/Tools.php:160
+#: inc/Admin/SnippetsTab.php:122
+#: inc/Admin/Tools.php:169
 msgid "Body"
 msgstr ""
 
-#: inc/Admin/Tools.php:161
+#: inc/Admin/SnippetsTab.php:123
+#: inc/Admin/Tools.php:170
 msgid "Footer"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:124
+msgid "Before the content"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:125
+msgid "After the content"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:126
+msgid "After a paragraph"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:127
+#: templates/snippets.php:149
+msgid "Shortcode"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:138
+msgid "Every page"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:139
+msgid "Only the pages below"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:140
+msgid "Every page except those below"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:151
+msgid "Everyone"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:152
+msgid "Logged-out visitors"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:153
+msgid "Logged-in users"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:164
+msgid "All devices"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:165
+msgid "Computers"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:166
+msgid "Phones and tablets"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:178
+msgid "Home page"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:179
+msgid "Blog page"
+msgstr ""
+
+#. translators: %s: name of a post type, such as Posts.
+#: inc/Admin/SnippetsTab.php:184
+#, php-format
+msgid "Single: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:188
+msgid "Archives"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:189
+msgid "Search results"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:190
+msgid "Page not found (404)"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:195
+msgid "Shop"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:196
+msgid "Cart"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:197
+msgid "Checkout"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:198
+msgid "Order received"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:199
+msgid "My account"
+msgstr ""
+
+#. translators: %d: number of a paragraph.
+#: inc/Admin/SnippetsTab.php:222
+#, php-format
+msgid "After paragraph %d"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:235
+msgid "No pages chosen, so it does not show"
+msgstr ""
+
+#. translators: %s: list of pages.
+#: inc/Admin/SnippetsTab.php:239
+#, php-format
+msgid "Only on: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:239
+#, php-format
+msgid "Not on: %s"
+msgstr ""
+
+#: inc/Admin/SnippetsTab.php:271
+msgid "Snippet without a name"
 msgstr ""
 
 #: inc/Frontend/Features.php:74
@@ -818,274 +1105,489 @@ msgstr ""
 msgid "Sorry, you are not allowed to list users."
 msgstr ""
 
-#: templates/settings.php:24
+#: templates/settings.php:27
+#: templates/snippets.php:28
+msgid "Snippets"
+msgstr ""
+
+#: templates/settings.php:30
 msgid "Tools"
 msgstr ""
 
-#: templates/settings.php:25
+#: templates/settings.php:31
 msgid "Help"
 msgstr ""
 
-#: templates/settings.php:56
+#: templates/settings.php:62
 msgid "Settings sections"
 msgstr ""
 
-#: templates/settings.php:64
+#: templates/settings.php:70
 msgid "Easy Header Footer Settings"
 msgstr ""
 
-#: templates/settings.php:76
+#: templates/settings.php:82
 msgid "Your page head"
 msgstr ""
 
-#: templates/settings.php:77
+#: templates/settings.php:83
 msgid "An example. Crossed-out lines are removed."
 msgstr ""
 
-#: templates/settings.php:91
+#: templates/settings.php:97
 msgid "Headers your site sends"
 msgstr ""
 
-#: templates/settings.php:92
+#: templates/settings.php:98
 msgid "Added by the settings below."
 msgstr ""
 
-#: templates/settings.php:93
+#: templates/settings.php:99
 msgid "None yet. Turn on a header below."
 msgstr ""
 
 #. translators: %s: keyboard shortcut, Ctrl+S or ⌘S.
-#: templates/settings.php:120
+#: templates/settings.php:126
 #, php-format
 msgid "Press %s to save"
 msgstr ""
 
-#: templates/settings.php:123
+#: templates/settings.php:129
 msgid "Save Changes"
 msgstr ""
 
-#: templates/settings.php:130
-msgid "Posts with Their Own Code"
-msgstr ""
-
-#: templates/settings.php:131
-msgid "Pages and posts with code in their Easy Header Footer box. Check that you know all of it: older versions also let authors add code."
-msgstr ""
-
-#: templates/settings.php:135
-msgid "No post has its own code."
-msgstr ""
-
 #: templates/settings.php:141
-msgid "Title"
+msgid "Is your site broken? Safe mode turns off your code and snippets, the content security policy, minification and the Scripts & Styles settings. Nothing is deleted."
 msgstr ""
 
-#: templates/settings.php:142
-msgid "Author"
+#: templates/settings.php:147
+msgid "Safe mode is off"
 msgstr ""
 
-#: templates/settings.php:143
-msgid "Code in"
+#: templates/settings.php:150
+msgid "EHF_SAFE_MODE in wp-config.php turns it on. Remove that line to turn it off."
 msgstr ""
 
-#: templates/settings.php:144
-msgid "PHP"
-msgstr ""
-
-#: templates/settings.php:155
-msgid "Approved"
-msgstr ""
-
-#: templates/settings.php:157
-msgid "Not approved"
+#: templates/settings.php:152
+msgid "Turn Off Safe Mode"
 msgstr ""
 
 #: templates/settings.php:159
+msgid "Rescue Link"
+msgstr ""
+
+#: templates/settings.php:162
+msgid "Turns safe mode on without a login. Keep it somewhere safe outside this site: anyone who has it can turn your code off, but nothing else."
+msgstr ""
+
+#: templates/settings.php:163
+msgid "Make a New Link"
+msgstr ""
+
+#: templates/settings.php:171
+msgid "Posts with Their Own Code"
+msgstr ""
+
+#: templates/settings.php:172
+msgid "Pages and posts with code in their Easy Header Footer box. Check that you know all of it: older versions also let authors add code."
+msgstr ""
+
+#: templates/settings.php:176
+msgid "No post has its own code."
+msgstr ""
+
+#: templates/settings.php:182
+msgid "Title"
+msgstr ""
+
+#: templates/settings.php:183
+msgid "Author"
+msgstr ""
+
+#: templates/settings.php:184
+msgid "Code in"
+msgstr ""
+
+#: templates/settings.php:185
+msgid "PHP"
+msgstr ""
+
+#: templates/settings.php:196
+msgid "Approved"
+msgstr ""
+
+#: templates/settings.php:198
+msgid "Not approved"
+msgstr ""
+
+#: templates/settings.php:200
 msgid "None"
 msgstr ""
 
-#: templates/settings.php:167
+#: templates/settings.php:208
 msgid "PHP that is not approved does not run. To approve it, open the post, read the code, check the box below it and update the post. Only an administrator can do this."
 msgstr ""
 
 #. translators: %d: number of posts.
-#: templates/settings.php:172
+#: templates/settings.php:213
 #, php-format
 msgid "Only the %d posts changed last are listed."
 msgstr ""
 
-#: templates/settings.php:182
-#: templates/settings.php:188
+#: templates/settings.php:223
+#: templates/settings.php:229
 msgid "Export Settings"
 msgstr ""
 
-#: templates/settings.php:183
-msgid "Download the settings as a .json file, or copy them, to use them on another site. The file holds your header and footer code, so keep it private if the code has keys in it."
+#: templates/settings.php:224
+msgid "Download the settings as a .json file, or copy them, to use them on another site. The file holds your snippets and your header and footer code, so keep it private if the code has keys in it."
 msgstr ""
 
-#: templates/settings.php:189
+#: templates/settings.php:230
 msgid "Copy"
 msgstr ""
 
-#: templates/settings.php:196
-#: templates/settings.php:210
+#: templates/settings.php:237
+#: templates/settings.php:251
 msgid "Import Settings"
 msgstr ""
 
-#: templates/settings.php:197
-msgid "Replace all settings with ones exported from this plugin. Import only files you trust: they can add code to your site."
-msgstr ""
-
-#: templates/settings.php:203
-msgid "Settings file (.json)"
-msgstr ""
-
-#: templates/settings.php:207
-msgid "Or paste the copied settings"
-msgstr ""
-
-#: templates/settings.php:216
-msgid "Reset Settings"
-msgstr ""
-
-#: templates/settings.php:217
-msgid "Delete all settings, with your site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays."
-msgstr ""
-
-#: templates/settings.php:222
-#: templates/settings.php:229
-msgid "Reset All Settings"
-msgstr ""
-
-#: templates/settings.php:225
-msgid "Reset all settings?"
-msgstr ""
-
-#: templates/settings.php:226
-msgid "Your site-wide header, body and footer code is deleted too. Export your settings first if you may need them."
-msgstr ""
-
-#: templates/settings.php:228
-msgid "Cancel"
-msgstr ""
-
 #: templates/settings.php:238
-msgid "Frequently Asked Questions"
-msgstr ""
-
-#: templates/settings.php:239
-msgid "The documentation has more answers and explains every setting."
-msgstr ""
-
-#: templates/settings.php:243
-msgid "I saved a setting but my site did not change."
+msgid "Replace all settings and snippets with ones exported from this plugin. Import only files you trust: they can add code to your site."
 msgstr ""
 
 #: templates/settings.php:244
-msgid "Clear the cache of your caching plugin, host or CDN. Then open the page in a private window and view its source."
-msgstr ""
-
-#: templates/settings.php:247
-msgid "How do I add Google Analytics or a tracking pixel?"
+msgid "Settings file (.json)"
 msgstr ""
 
 #: templates/settings.php:248
-msgid "Paste the whole code, with its <script> tags, in Header Code on the Header & Footer tab and save. Some services also give you a <noscript> part: put it in Body Code."
+msgid "Or paste the copied settings"
 msgstr ""
 
-#: templates/settings.php:251
-msgid "How do I add code to one page only?"
+#: templates/settings.php:257
+msgid "Reset Settings"
 msgstr ""
 
-#: templates/settings.php:252
-msgid "Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code."
-msgstr ""
-
-#: templates/settings.php:255
-msgid "The Body Code does not show."
-msgstr ""
-
-#: templates/settings.php:256
-msgid "Your theme does not call wp_body_open(). Ask its author to add it, or put the code in Footer Code."
-msgstr ""
-
-#: templates/settings.php:259
-msgid "A menu, slider or form stopped working."
-msgstr ""
-
-#: templates/settings.php:260
-msgid "On the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors."
+#: templates/settings.php:258
+msgid "Delete all settings, with your snippets and site-wide code, and go back to the defaults. This cannot be undone. Code in single posts stays."
 msgstr ""
 
 #: templates/settings.php:263
-msgid "Who can add code?"
+#: templates/settings.php:270
+msgid "Reset All Settings"
 msgstr ""
 
-#: templates/settings.php:264
-msgid "Administrators can add site-wide code. Administrators and editors can add code to single posts. On a multisite network, only super admins can add code."
+#: templates/settings.php:266
+msgid "Reset all settings?"
 msgstr ""
 
-#: templates/settings.php:271
-msgid "Help and support"
+#: templates/settings.php:267
+msgid "Your snippets and your site-wide header, body and footer code are deleted too. Export your settings first if you may need them."
 msgstr ""
 
-#: templates/settings.php:274
-msgid "Every feature and setting, explained step by step."
-msgstr ""
-
-#: templates/settings.php:276
-msgid "Quick start"
-msgstr ""
-
-#: templates/settings.php:277
-msgid "Settings reference"
-msgstr ""
-
-#: templates/settings.php:278
-msgid "FAQ"
+#: templates/settings.php:269
+#: templates/snippets.php:239
+msgid "Cancel"
 msgstr ""
 
 #: templates/settings.php:279
-msgid "Troubleshooting"
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: templates/settings.php:280
+msgid "The documentation has more answers and explains every setting."
 msgstr ""
 
 #: templates/settings.php:284
-#: templates/settings.php:294
-msgid "Buy me a coffee!"
+msgid "I saved a setting but my site did not change."
 msgstr ""
 
 #: templates/settings.php:285
-msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
+msgid "Clear the cache of your caching plugin, host or CDN. Then open the page in a private window and view its source."
 msgstr ""
 
-#: templates/settings.php:287
-msgid "Amount"
+#: templates/settings.php:288
+msgid "How do I add Google Analytics or a tracking pixel?"
+msgstr ""
+
+#: templates/settings.php:289
+msgid "Paste the whole code, with its <script> tags, in Header Code on the Header & Footer tab and save. Some services also give you a <noscript> part: put it in Body Code."
 msgstr ""
 
 #: templates/settings.php:292
-msgid "Custom"
+msgid "How do I add code to one page only?"
 msgstr ""
 
-#: templates/settings.php:299
-msgid "Spread the word"
+#: templates/settings.php:293
+msgid "Edit the page and use the Easy Header Footer box below the content. There you can also leave out the site-wide code. For several pages, add a snippet and choose the pages under Show On."
+msgstr ""
+
+#: templates/settings.php:296
+msgid "The Body Code does not show."
+msgstr ""
+
+#: templates/settings.php:297
+msgid "Your theme does not call wp_body_open(). Ask its author to add it, or put the code in Footer Code."
 msgstr ""
 
 #: templates/settings.php:300
-msgid "A review or a share helps others find the plugin."
+msgid "A menu, slider or form stopped working."
 msgstr ""
 
-#: templates/settings.php:302
-msgid "Rate 5 stars"
-msgstr ""
-
-#: templates/settings.php:303
-msgid "Share on X"
+#: templates/settings.php:301
+msgid "Turn on safe mode on the Tools tab to see if this plugin is the cause. If it is, on the Scripts & Styles tab, set Load Scripts to Normal and turn off Remove jQuery Migrate. If a form does not send, turn off Disable REST API for Visitors."
 msgstr ""
 
 #: templates/settings.php:304
+msgid "Who can add code?"
+msgstr ""
+
+#: templates/settings.php:305
+msgid "Administrators can add site-wide code. Administrators and editors can add code to single posts. On a multisite network, only super admins can add code."
+msgstr ""
+
+#: templates/settings.php:312
+msgid "Help and support"
+msgstr ""
+
+#: templates/settings.php:315
+msgid "Every feature and setting, explained step by step."
+msgstr ""
+
+#: templates/settings.php:317
+msgid "Quick start"
+msgstr ""
+
+#: templates/settings.php:318
+msgid "Settings reference"
+msgstr ""
+
+#: templates/settings.php:319
+msgid "FAQ"
+msgstr ""
+
+#: templates/settings.php:320
+msgid "Troubleshooting"
+msgstr ""
+
+#: templates/settings.php:325
+#: templates/settings.php:335
+msgid "Buy me a coffee!"
+msgstr ""
+
+#: templates/settings.php:326
+msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
+msgstr ""
+
+#: templates/settings.php:328
+msgid "Amount"
+msgstr ""
+
+#: templates/settings.php:333
+msgid "Custom"
+msgstr ""
+
+#: templates/settings.php:340
+msgid "Spread the word"
+msgstr ""
+
+#: templates/settings.php:341
+msgid "A review or a share helps others find the plugin."
+msgstr ""
+
+#: templates/settings.php:344
+msgid "Share on X"
+msgstr ""
+
+#: templates/settings.php:345
 msgid "Share on Facebook"
 msgstr ""
 
-#: templates/settings.php:309
+#: templates/settings.php:350
 msgid "More plugins by the author"
+msgstr ""
+
+#: templates/snippets.php:29
+msgid "Keep each code apart, with its own name and switch, and choose the pages it shows on."
+msgstr ""
+
+#: templates/snippets.php:32
+#: templates/snippets.php:95
+msgid "Add Snippet"
+msgstr ""
+
+#: templates/snippets.php:37
+msgid "You cannot change snippets. Your user account is not allowed to add unfiltered HTML."
+msgstr ""
+
+#: templates/snippets.php:40
+msgid "No snippets yet. Add one for each service, for example \"Google Analytics\" on every page and \"Purchase pixel\" only after an order."
+msgstr ""
+
+#: templates/snippets.php:60
+msgid "Its PHP is not approved, so it does not run. Open the snippet to approve it."
+msgstr ""
+
+#: templates/snippets.php:62
+msgid "Its PHP does not run: Run PHP Code on the Advanced tab is off."
+msgstr ""
+
+#: templates/snippets.php:77
+msgid "Show On"
+msgstr ""
+
+#: templates/snippets.php:78
+msgid "Show To"
+msgstr ""
+
+#: templates/snippets.php:79
+msgid "Devices"
+msgstr ""
+
+#: templates/snippets.php:79
+msgid "If you use a page cache, choose this only when it keeps separate pages for phones."
+msgstr ""
+
+#: templates/snippets.php:82
+msgid "Post IDs"
+msgstr ""
+
+#: templates/snippets.php:82
+msgid "IDs of posts or pages, separated by commas. The ID is in the address of the edit screen: post=123."
+msgstr ""
+
+#: templates/snippets.php:83
+msgid "Categories and Tags"
+msgstr ""
+
+#: templates/snippets.php:83
+msgid "Slugs, separated by commas, for example news, summer-sale. Covers their archives and all posts in them."
+msgstr ""
+
+#: templates/snippets.php:91
+msgid "All snippets"
+msgstr ""
+
+#: templates/snippets.php:95
+msgid "Edit Snippet"
+msgstr ""
+
+#: templates/snippets.php:99
+msgid "Name"
+msgstr ""
+
+#: templates/snippets.php:102
+msgid "Only you see it, in the list of snippets."
+msgstr ""
+
+#: templates/snippets.php:106
+msgid "Active"
+msgstr ""
+
+#: templates/snippets.php:115
+msgid "Code"
+msgstr ""
+
+#: templates/snippets.php:118
+msgid "HTML with its tags, such as <script>, <style> or <meta>. To use PHP, see the Advanced tab."
+msgstr ""
+
+#: templates/snippets.php:120
+msgid "This code contains PHP that is not approved, so it does not run."
+msgstr ""
+
+#: templates/snippets.php:128
+msgid "Place"
+msgstr ""
+
+#: templates/snippets.php:131
+msgid "Header, before </head>"
+msgstr ""
+
+#: templates/snippets.php:132
+msgid "Body, right after <body>"
+msgstr ""
+
+#: templates/snippets.php:133
+msgid "Footer, before </body>"
+msgstr ""
+
+#: templates/snippets.php:134
+msgid "Before the content of a post or page"
+msgstr ""
+
+#: templates/snippets.php:135
+msgid "After the content of a post or page"
+msgstr ""
+
+#: templates/snippets.php:136
+msgid "In the content, after a paragraph"
+msgstr ""
+
+#: templates/snippets.php:137
+msgid "Where I put its shortcode"
+msgstr ""
+
+#: templates/snippets.php:142
+msgid "After Paragraph"
+msgstr ""
+
+#: templates/snippets.php:145
+msgid "Posts with fewer paragraphs do not show the snippet. Paragraphs in quotes, lists and tables do not count."
+msgstr ""
+
+#: templates/snippets.php:152
+msgid "Save the snippet first. The list then shows its shortcode."
+msgstr ""
+
+#: templates/snippets.php:155
+msgid "Paste it in a post, page or widget. The rules below still apply."
+msgstr ""
+
+#: templates/snippets.php:160
+msgid "Priority"
+msgstr ""
+
+#: templates/snippets.php:163
+msgid "A lower number prints the code earlier. Default: 10."
+msgstr ""
+
+#: templates/snippets.php:171
+msgid "Where It Shows"
+msgstr ""
+
+#: templates/snippets.php:172
+msgid "If you name pages in several ways, a page only has to match one of them."
+msgstr ""
+
+#: templates/snippets.php:195
+msgid "Kinds of Pages"
+msgstr ""
+
+#: templates/snippets.php:212
+msgid "Addresses"
+msgstr ""
+
+#: templates/snippets.php:215
+msgid "One per line, without the domain, for example /contact/. A * stands for any text: /shop/* is every page under /shop/."
+msgstr ""
+
+#: templates/snippets.php:224
+msgid "Delete"
+msgstr ""
+
+#: templates/snippets.php:226
+msgid "Save Snippet"
+msgstr ""
+
+#: templates/snippets.php:236
+msgid "Delete this snippet?"
+msgstr ""
+
+#: templates/snippets.php:237
+msgid "This cannot be undone. To keep the code for later, turn the snippet off instead."
+msgstr ""
+
+#: templates/snippets.php:240
+msgid "Delete Snippet"
 msgstr ""

@@ -15,7 +15,7 @@ The code is printed only on this page, after the site-wide code.
 
 ## Leave out the site-wide code
 
-Check **Do not print the site-wide header code here** (or the one for the body or footer). The code of the post itself is still printed.
+Check **Do not print the site-wide header code here** (or the one for the body or footer). The [snippets](snippets.md) of that place are left out too. The code of the post itself is still printed.
 
 Example: your landing page uses another analytics account. Put that code in the box and leave out the site-wide header code.
 
@@ -29,4 +29,4 @@ The box shows on all public post types. Change that with the [`ehf/meta_box_post
 
 ---
 
-**Related:** [Add code to your site](add-code.md) · [PHP code](php-code.md)
+**Related:** [Snippets](snippets.md) · [Add code to your site](add-code.md) · [PHP code](php-code.md)

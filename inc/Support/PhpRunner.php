@@ -47,10 +47,13 @@ final class PhpRunner {
 	}
 
 	/**
-	 * Whether wp-config.php blocks PHP with EHF_DISABLE_PHP.
+	 * Whether PHP is blocked: by EHF_DISABLE_PHP in wp-config.php, or by a server
+	 * that forbids eval(). "disable_functions" cannot do that, but the Suhosin
+	 * extension can, and it would then stop the page in the middle.
 	 */
 	public static function is_blocked(): bool {
-		return defined( 'EHF_DISABLE_PHP' ) && constant( 'EHF_DISABLE_PHP' );
+		return ( defined( 'EHF_DISABLE_PHP' ) && constant( 'EHF_DISABLE_PHP' ) )
+			|| filter_var( ini_get( 'suhosin.executor.disable_eval' ), FILTER_VALIDATE_BOOLEAN );
 	}
 
 	/**
@@ -69,6 +72,17 @@ final class PhpRunner {
 	 */
 	public static function hash( string $code ): string {
 		return hash( 'sha256', $code );
+	}
+
+	/**
+	 * Whether two texts are the same code. Browsers change the line breaks of a
+	 * form field, and that alone does not mean someone wrote or read the code.
+	 *
+	 * @param string $first  Code.
+	 * @param string $second Code.
+	 */
+	public static function is_same( string $first, string $second ): bool {
+		return str_replace( "\r\n", "\n", $first ) === str_replace( "\r\n", "\n", $second );
 	}
 
 	/**

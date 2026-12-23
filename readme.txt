@@ -20,6 +20,10 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 = Insert header and footer code =
 
 * Add **header code** before `</head>`, **body code** after `<body>` and **footer code** before `</body>`, on every page.
+* Create **code snippets**, each with its own name and on/off switch.
+* **Conditional display**: show a snippet only on chosen pages, post types, categories, tags or addresses, on the WooCommerce checkout or order received page, to logged-in or logged-out visitors, or on mobile or desktop.
+* Insert **ads or HTML in the post content**: before or after it, after a paragraph you choose, or with a **shortcode**.
+* **Safe mode** with a rescue link turns all code off when something breaks, even if you cannot log in.
 * Add scripts to **a single post or page**, in place of the site-wide code or together with it.
 * Set the **priority** to print your code earlier or later.
 * Write in a **code editor** with syntax highlighting.
@@ -51,13 +55,14 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 = Add security headers =
 
 * **HSTS** (Strict-Transport-Security), **X-Frame-Options** or Content-Security-Policy `frame-ancestors`, and **X-Content-Type-Options**. A live preview shows what your site sends.
+* **Referrer-Policy**, **Permissions-Policy** for camera, microphone, location and payments, and your own **Content-Security-Policy (CSP)** with a test mode.
 * **Hide usernames**: stop user enumeration with `?author=1`, the REST API and the user sitemap.
 * **Disable XML-RPC**, RSS feeds, and the REST API for visitors.
 * Remove the X-Powered-By header.
 
 = Move your settings =
 
-* **Export**, copy, **import** and reset the settings, for a backup or another site.
+* **Export**, copy, **import** and reset the settings and snippets, for a backup or another site.
 
 = Documentation and support =
 
@@ -65,7 +70,7 @@ The same plugin removes tags you do not need from the page head, adds HTTP secur
 * [Support forum](https://wordpress.org/support/plugin/remove-wp-meta-tags/).
 * [Source code on GitHub](https://github.com/iamsayan/remove-wp-meta-tags/).
 
-Do you like Easy Header Footer? Please leave a [5-star review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post).
+Do you like Easy Header Footer? Please leave a [review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/#new-post).
 
 == Installation ==
 
@@ -89,7 +94,11 @@ Choose the "HTML tag" method in Search Console, paste the `<meta>` tag in **Head
 
 = How do I add code to one page only? =
 
-Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code.
+Edit the page and use the **Easy Header Footer** box below the content. There you can also leave out the site-wide code. For several pages, add a snippet and choose the pages under **Show On**.
+
+= How do I add a conversion pixel to the WooCommerce thank you page? =
+
+Open the **Snippets** tab, click **Add Snippet** and paste the code. Set **Show On** to **Only the pages below** and check **Order received**.
 
 = Will I lose my code when I change or update the theme? =
 
@@ -119,6 +128,14 @@ Administrators can add site-wide code. Administrators and editors can add code t
 
 Before 4.0, authors could add PHP to their posts, so that code now needs the approval of an administrator. Find the post under **Settings → Easy Header Footer → Tools**, open it, read the code, check the box below it and update the post.
 
+= My site broke after I added code. How do I get in? =
+
+Turn on **Safe Mode** on the **Tools** tab. If you cannot log in, open the rescue link you copied from there, or add `define( 'EHF_SAFE_MODE', true );` to `wp-config.php`. Your code is kept, but not printed.
+
+= How do I insert an ad in the middle of a post? =
+
+Add a snippet and set **Place** to **In the content, after a paragraph**.
+
 = A menu, slider or form stopped working. =
 
 Set **Load Scripts** to **Normal** and turn off **Remove jQuery Migrate** on the **Scripts & Styles** tab. If a form does not send, turn off **Disable REST API for Visitors** on the **Features** tab.
@@ -130,18 +147,19 @@ Only if you turn on **Delete Data on Uninstall** on the **Advanced** tab first.
 == Screenshots ==
 
 1. Insert header, body and footer code on every page.
-2. Clean up the WordPress head, with a preview of the tags that are removed.
-3. Minify HTML and the CSS and JavaScript inside the page.
-4. Add security headers and hide usernames, with a preview of the headers your site sends.
-5. Defer JavaScript, and remove versions and jQuery Migrate.
-6. Add code to a single post or page in the block editor.
+2. Code snippets with a switch and the pages they show on.
+3. Clean up the WordPress head, with a preview of the tags that are removed.
+4. Minify HTML and the CSS and JavaScript inside the page.
+5. Add security headers and hide usernames, with a preview of the headers your site sends.
+6. Defer JavaScript, and remove versions and jQuery Migrate.
+7. Add code to a single post or page in the block editor.
 
 == Changelog ==
 
-If you like Easy Header Footer, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+If you like Easy Header Footer, please take a moment to [leave a review](https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/#new-post). It helps to keep development and support going strong. Thank you!
 
 = 4.0.0 =
-Release Date: Unreleased
+Release Date: December 23, 2026
 
 A complete rewrite. Your settings and codes are kept. Read [Update from version 3](https://github.com/iamsayan/remove-wp-meta-tags/blob/master/docs/getting-started/update-from-3.md) before you update a site that uses PHP in its codes.
 
@@ -168,6 +186,10 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 
 **New**
 
+* Added: **Snippets**: separate codes, each with a name, a switch and a place. Choose the pages by kind, ID, category, tag or address, and show them only to logged-in or logged-out visitors, computers or phones.
+* Added: **Snippets** can also go before or after the content, after a paragraph of your choice, or where you put a shortcode.
+* Added: **Safe Mode** turns off all your code at once when the site breaks. A rescue link does it without a login, and `EHF_SAFE_MODE` in `wp-config.php` too.
+* Added: Security headers **Referrer-Policy**, **Permissions-Policy** and **Content-Security-Policy**, which you can test before it blocks anything.
 * Added: A new settings screen in the style of WordPress, with live previews of the page head and of the headers you send, code editors, and saving with Ctrl+S.
 * Added: **Export**, **Copy**, **Import** and **Reset** work without extra plugins and also from pasted text.
 * Added: **Remove Version from Scripts** also covers script modules.
@@ -195,17 +217,6 @@ A complete rewrite. Your settings and codes are kept. Read [Update from version 
 * Fixed: The minifier no longer changes `https:` addresses.
 * Fixed: AMP and HSTS settings were lost when you saved while they were hidden.
 * Removed: The setting for multibyte encoding. Every character is safe now.
-
-= 3.2.2 =
-Release Date: June 20, 2019
-
-* Added: An option to remove css id and media property from style tags.
-* Added: An option to add code after <body> tag using `wp_body_open()` which is introduced in WordPress Version 5.2.0. It will works if your theme supports `wp_body_open()`.
-* Added: Ability to execute conditional PHP codes in header footer codes.
-* Added: Options to add Custom header, footer and css code to the AMP pages generated by Official AMP Plugin.
-* Improved: the hook that minified the entire code of the webisite and it will now only works on fronted.
-* From now this plugin will keep plugin settings after uninstalltion. But you can remove it from Tools > Reset Settings.
-* Added new icons.
 
 = Other Versions =
 

@@ -16,12 +16,12 @@ Runs when the plugin is ready. No parameters.
 
 ### ehf/code
 
-The code printed in one place, after PHP ran and the share links were replaced.
+The code printed in one place, after PHP ran and the share links were replaced. Runs once for the site-wide and post code together, and once for each snippet that shows.
 
 | Parameter | Type | |
 | --- | --- | --- |
 | `$code` | string | Code of the site and the post. |
-| `$place` | string | `header`, `body_open` or `footer`. |
+| `$place` | string | `header`, `body_open` or `footer`. For snippets also `before_content`, `after_content`, `paragraph` or `shortcode`. |
 | `$post_id` | int | Current post, or 0. |
 
 ```php
@@ -31,13 +31,24 @@ add_filter( 'ehf/code', function ( $code, $place ) {
 }, 10, 2 );
 ```
 
+### ehf/show_snippet
+
+Whether a [snippet](../features/snippets.md) shows on the current page. Parameters: `$show` (bool, from its rules), `$snippet` (array, with `id`, `name`, `place` and its rules).
+
+```php
+// Never show snippets to administrators.
+add_filter( 'ehf/show_snippet', function ( $show ) {
+	return $show && ! current_user_can( 'manage_options' );
+} );
+```
+
 ### ehf/security_headers
 
 The headers to send, as `name => value`.
 
 ```php
 add_filter( 'ehf/security_headers', function ( $headers ) {
-	$headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+	$headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups';
 	return $headers;
 } );
 ```

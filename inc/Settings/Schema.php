@@ -39,6 +39,7 @@ final class Schema {
 	public const PRIORITY = 'priority';
 	public const FILES    = 'files';
 	public const ORIGINS  = 'origins';
+	public const POLICY   = 'policy';
 
 	/**
 	 * All fields by option key.
@@ -88,6 +89,12 @@ final class Schema {
 			'rm_enable_hsts_cb'                => self::toggle(),
 			'rm_enable_hsts_directive'         => self::select( array( 'default', 'default_preload', 'default_subdomains', 'default_subdomains_preload' ), 'default' ),
 			'rm_hsts_expire_time'              => self::select( array( '2592000', '5184000', '7776000', '10368000', '12960000', '15552000', '31536000' ), '15552000' ),
+			'rm_referrer_policy'               => self::select( array( 'none', 'strict-origin-when-cross-origin', 'strict-origin', 'same-origin', 'no-referrer' ), 'none' ),
+			'rm_block_camera_cb'               => self::toggle(),
+			'rm_block_location_cb'             => self::toggle(),
+			'rm_block_payment_cb'              => self::toggle(),
+			'rm_csp_mode'                      => self::select( array( 'none', 'report', 'enforce' ), 'none' ),
+			'rm_csp_policy'                    => self::field( self::POLICY ),
 
 			// Scripts & Styles.
 			'rm_ver_remove_style_cb'           => self::toggle(),

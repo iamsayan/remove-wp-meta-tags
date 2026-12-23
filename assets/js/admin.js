@@ -16,6 +16,10 @@
 	const all = ( selector, root = document ) => Array.from( root.querySelectorAll( selector ) );
 	const byId = ( id ) => document.getElementById( id );
 
+	// The form of one snippet, when it is open. It is saved with a normal request.
+	const snippetForm = byId( 'ehf-snippet-form' );
+	let snippetDirty = false;
+
 	/* Code editors. */
 
 	const editors = new Map();
@@ -31,10 +35,14 @@
 		editors.set( textarea, editor );
 		editor.on( 'change', () => {
 			editor.save();
-			markDirty();
+			if ( textarea.form === form ) {
+				markDirty();
+			} else {
+				snippetDirty = true;
+			}
 		} );
 		// A click on the label moves the focus into the editor.
-		const label = form.querySelector( `label[for="${ textarea.id }"]` );
+		const label = document.querySelector( `label[for="${ textarea.id }"]` );
 		if ( label ) {
 			label.addEventListener( 'click', () => editor.focus() );
 			editor.getInputField().setAttribute( 'aria-label', label.textContent );
@@ -91,7 +99,7 @@
 	/* Rows that depend on another setting. */
 
 	const updateRows = () => {
-		all( '.ehf-field[data-show-if], .ehf-field[data-condition]', form ).forEach( ( row ) => {
+		all( '.ehf-field[data-show-if], .ehf-field[data-condition]' ).forEach( ( row ) => {
 			const { showIf, condition, values } = row.dataset;
 			row.hidden = ( !! showIf && ! showIf.split( ' ' ).some( isOn ) )
 				|| ( !! condition && ! values.split( ' ' ).includes( valueOf( condition ) ) );
@@ -117,6 +125,21 @@
 		}
 		if ( isOn( 'ehf-enable-xss-cb' ) ) {
 			lines.push( 'X-XSS-Protection: 1; mode=block' );
+		}
+		if ( 'none' !== valueOf( 'ehf-referrer-policy' ) ) {
+			lines.push( `Referrer-Policy: ${ valueOf( 'ehf-referrer-policy' ) }` );
+		}
+		const blocked = [
+			[ 'ehf-block-camera-cb', 'camera=(), microphone=()' ],
+			[ 'ehf-block-location-cb', 'geolocation=()' ],
+			[ 'ehf-block-payment-cb', 'payment=(), usb=()' ],
+		].filter( ( [ id ] ) => isOn( id ) ).map( ( [ , value ] ) => value );
+		if ( blocked.length ) {
+			lines.push( `Permissions-Policy: ${ blocked.join( ', ' ) }` );
+		}
+		const policy = valueOf( 'ehf-csp-policy' ).trim().replace( /\s+/g, ' ' );
+		if ( policy && 'none' !== valueOf( 'ehf-csp-mode' ) ) {
+			lines.push( `Content-Security-Policy${ 'report' === valueOf( 'ehf-csp-mode' ) ? '-Report-Only' : '' }: ${ policy }` );
 		}
 		if ( isOn( 'ehf-enable-hsts-cb' ) ) {
 			const directive = valueOf( 'ehf-enable-hsts-directive' );
@@ -226,16 +249,21 @@
 	} );
 
 	window.addEventListener( 'beforeunload', ( event ) => {
-		if ( dirty ) {
+		if ( dirty || snippetDirty ) {
 			event.preventDefault();
 			event.returnValue = '';
 		}
 	} );
 
 	document.addEventListener( 'keydown', ( event ) => {
-		if ( ( event.ctrlKey || event.metaKey ) && ! event.altKey && 's' === event.key.toLowerCase() && ! saveBar.hidden ) {
-			event.preventDefault();
-			save();
+		if ( ( event.ctrlKey || event.metaKey ) && ! event.altKey && 's' === event.key.toLowerCase() ) {
+			if ( ! saveBar.hidden ) {
+				event.preventDefault();
+				save();
+			} else if ( snippetForm && ! snippetForm.closest( '.ehf-panel' ).hidden ) {
+				event.preventDefault();
+				snippetForm.requestSubmit();
+			}
 		}
 	} );
 
@@ -243,7 +271,26 @@
 		form.querySelector( '.ehf-savebar__hint kbd' ).textContent = '\u2318S';
 	}
 
+	/* Snippets. */
+
+	if ( snippetForm ) {
+		// As above: a wrong number in a hidden row would stop the save without a word.
+		snippetForm.noValidate = true;
+		snippetForm.addEventListener( 'input', ( event ) => {
+			updateRows();
+			if ( event.target.name ) {
+				snippetDirty = true;
+			}
+		} );
+		snippetForm.addEventListener( 'submit', () => {
+			snippetDirty = false;
+		} );
+	}
+
 	/* Tools. */
+
+	// Text to copy: a click selects all of it.
+	all( '.ehf-copy' ).forEach( ( field ) => field.addEventListener( 'focus', () => field.select() ) );
 
 	const copyStatus = byId( 'ehf-copy-status' );
 	byId( 'ehf-copy' ).addEventListener( 'click', async () => {
@@ -278,6 +325,7 @@
 		dialog.addEventListener( 'close', () => {
 			if ( 'confirm' === dialog.returnValue ) {
 				dirty = false;
+				snippetDirty = false;
 				confirmed.submit();
 			}
 		} );

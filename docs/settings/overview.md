@@ -11,18 +11,19 @@ Only administrators can open the settings.
 | Tab | What you do there |
 | --- | --- |
 | [Header & Footer](header-footer-tab.md) | Add code to every page. |
+| [Snippets](../features/snippets.md) | Add separate codes and choose their pages. |
 | [Head Cleanup](head-cleanup-tab.md) | Remove tags from the page head. |
 | [Features](features-tab.md) | Turn off feeds, XML-RPC and the REST API for visitors. |
 | [Security](security-tab.md) | Hide usernames and send security headers. |
 | [Scripts & Styles](scripts-styles-tab.md) | File versions, defer and async, jQuery Migrate. |
 | [Minify](minify-tab.md) | Minify HTML and remove comments. |
 | [Advanced](advanced-tab.md) | Run PHP in your code; delete data on uninstall. |
-| [Tools](tools-tab.md) | Review post code, export, import, reset. |
+| [Tools](tools-tab.md) | Safe mode, review post code, export, import, reset. |
 | **Help** | Short answers to common questions. |
 
 ## Save your changes
 
-Click **Save Changes** in the bar at the bottom, or press **Ctrl+S** (**⌘S** on a Mac). One save covers all tabs. The bar says when you have unsaved changes.
+Click **Save Changes** in the bar at the bottom, or press **Ctrl+S** (**⌘S** on a Mac). One save covers all tabs, except **Snippets**: each snippet is saved by itself. The bar says when you have unsaved changes.
 
 If you use a caching plugin, clear its cache after you save.
 

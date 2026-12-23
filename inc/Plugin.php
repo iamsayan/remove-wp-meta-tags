@@ -11,6 +11,7 @@ namespace Ehf;
 
 use Ehf\Settings\Options;
 use Ehf\Support\PhpRunner;
+use Ehf\Support\SafeMode;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -98,15 +99,23 @@ final class Plugin {
 			new Frontend\Features( $this->options ),
 			new Frontend\SecurityHeaders( $this->options ),
 			new Frontend\UserEnumeration( $this->options ),
-			new Frontend\Assets( $this->options ),
-			new Frontend\CodeInjector( $this->options, $runner ),
-			new Frontend\AmpCode( $this->options, $runner ),
-			new Frontend\OutputBuffer( $this->options ),
+			new Frontend\SnippetPrinter( $this->options, $runner ),
 		);
+
+		// Everything else that can break a page. SnippetPrinter checks safe mode
+		// itself: its shortcode must not show as text.
+		if ( ! SafeMode::is_on() ) {
+			$services[] = new Frontend\Assets( $this->options );
+			$services[] = new Frontend\CodeInjector( $this->options, $runner );
+			$services[] = new Frontend\AmpCode( $this->options, $runner );
+			$services[] = new Frontend\OutputBuffer( $this->options );
+		}
 
 		if ( is_admin() ) {
 			$services[] = new Lifecycle();
 			$services[] = new Admin\SettingsPage( $this->options );
+			$services[] = new Admin\SnippetsTab();
+			$services[] = new Admin\SafeModeActions();
 			$services[] = new Admin\Tools( $this->options );
 			$services[] = new Admin\MetaBox();
 			$services[] = new Admin\Notices();

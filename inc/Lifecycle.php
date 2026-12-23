@@ -59,6 +59,10 @@ final class Lifecycle implements Service {
 			flush_rewrite_rules( false );
 		}
 
+		// Options that do not exist cost a database query on every page.
+		add_option( Snippets\Snippets::OPTION, array() );
+		add_option( Support\SafeMode::OPTION, '0' );
+
 		update_option( self::VERSION_OPTION, EHF_PLUGIN_VERSION, false );
 	}
 }
