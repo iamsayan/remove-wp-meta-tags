@@ -19,6 +19,16 @@
 
 When a user may not change a value, the saved value stays and the rest of the form is saved.
 
+## Why eval()
+
+PHP inside your code runs with `eval()`, as in other plugins for code snippets. The alternative, writing the code to a file and loading it, is not safer: the web server would need to write PHP files. What matters is who can add the code, so:
+
+- It is off until an administrator turns on **Run PHP Code**.
+- Only users who could also edit plugin files may add PHP.
+- Code that is not approved never runs.
+- Nothing from a visitor or a request is ever put into the code.
+- `EHF_DISABLE_PHP` in `wp-config.php` turns it off for good.
+
 ## PHP approval
 
 PHP runs only when its SHA-256 hash is approved. The hash is saved when someone who may add PHP writes or changes the code, or approves it. If the code changes in any other way, such as directly in the database, the hash no longer matches and the PHP is removed from the page.

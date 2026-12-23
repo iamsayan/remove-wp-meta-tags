@@ -70,7 +70,9 @@ final class Sanitizer {
 				$value = $saved;
 			}
 
-			if ( ! $this->may_change( $key, $field['type'], $value, $saved ) ) {
+			// Only other line breaks: the saved code stays, with its approval.
+			$is_code = Schema::CODE === $field['type'] || Schema::CSS === $field['type'];
+			if ( ( $is_code && PhpRunner::is_same( $value, $saved ) ) || ! $this->may_change( $key, $field['type'], $value, $saved ) ) {
 				$value = $saved;
 			}
 

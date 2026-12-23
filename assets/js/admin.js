@@ -274,6 +274,8 @@
 	/* Snippets. */
 
 	if ( snippetForm ) {
+		// As above: a wrong number in a hidden row would stop the save without a word.
+		snippetForm.noValidate = true;
 		snippetForm.addEventListener( 'input', ( event ) => {
 			updateRows();
 			if ( event.target.name ) {

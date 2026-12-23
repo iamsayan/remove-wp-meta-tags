@@ -95,7 +95,7 @@ A toggle whose default is empty is left out of the array while it is off.
 
 ## Uninstall
 
-Deleting the plugin removes its version and notice options. The settings, the snippets, the safe mode options and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
+Deleting the plugin removes its version, notice and safe mode options. The settings, the snippets and the post meta above are deleted only when `rm_delete_data` is on. On multisite this happens for each site, by its own setting.
 
 ---
 

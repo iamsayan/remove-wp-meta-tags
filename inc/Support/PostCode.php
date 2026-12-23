@@ -138,7 +138,7 @@ final class PostCode {
 			$code  = $codes[ $place ] ?? $saved;
 
 			// New PHP from someone who may not add it: keep what was there.
-			if ( ! $can_php && $code !== $saved && PhpRunner::contains_php( $code ) ) {
+			if ( PhpRunner::is_same( $code, $saved ) || ( ! $can_php && PhpRunner::contains_php( $code ) ) ) {
 				$code = $saved;
 			}
 

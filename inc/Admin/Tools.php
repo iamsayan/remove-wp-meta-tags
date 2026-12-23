@@ -124,7 +124,7 @@ final class Tools implements Service {
 			$complete = Permissions::edit_code() && Snippets::import( $snippets, Permissions::run_php() );
 		}
 
-		$refused = array_filter( Schema::code_keys(), static fn( string $key ): bool => is_string( $settings[ $key ] ) && $settings[ $key ] !== $clean[ $key ] );
+		$refused = array_filter( Schema::code_keys(), static fn( string $key ): bool => is_string( $settings[ $key ] ) && ! PhpRunner::is_same( $settings[ $key ], $clean[ $key ] ) );
 		$this->finish( array() === $refused && $complete ? 'imported' : 'imported-part' );
 	}
 
@@ -148,14 +148,13 @@ final class Tools implements Service {
 		$ids  = get_posts(
 			array(
 				// Every type: the box can be added to others with a filter.
-				'post_type'        => array_values( array_diff( get_post_types(), array( 'revision' ) ) ),
-				'post_status'      => 'any',
-				'fields'           => 'ids',
-				'posts_per_page'   => self::REVIEW_LIMIT,
-				'orderby'          => 'modified',
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
-				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only on the settings screen.
+				'post_type'      => array_values( array_diff( get_post_types(), array( 'revision' ) ) ),
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => self::REVIEW_LIMIT,
+				'orderby'        => 'modified',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only on the settings screen.
 					array(
 						'key'     => $keys,
 						'compare' => 'EXISTS',

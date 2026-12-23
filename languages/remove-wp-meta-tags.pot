@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T15:53:11+00:00\n"
+"POT-Creation-Date: 2026-12-23T16:05:34+00:00\n"
 "Project-Id-Version: Easy Header Footer - Header and Footer Code, Security Headers & Minify 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/remove-wp-meta-tags\n"
 "X-Domain: remove-wp-meta-tags\n"
@@ -39,19 +39,23 @@ msgstr ""
 msgid "https://www.sayandatta.co.in"
 msgstr ""
 
-#: inc/Admin/Fields.php:171
+#: inc/Admin/Fields.php:170
+msgid "PHP in your code does not run on this site: EHF_DISABLE_PHP in wp-config.php or the security settings of the server block it."
+msgstr ""
+
+#: inc/Admin/Fields.php:173
 msgid "You cannot turn this on: it needs an administrator who can add unfiltered HTML, and file editing must not be turned off in wp-config.php."
 msgstr ""
 
-#: inc/Admin/Fields.php:172
+#: inc/Admin/Fields.php:174
 msgid "You cannot change this code. Your user account is not allowed to add unfiltered HTML."
 msgstr ""
 
-#: inc/Admin/Fields.php:174
+#: inc/Admin/Fields.php:176
 msgid "The PHP in this code is not approved, so it does not run. A super admin can approve it: read the code, turn Run PHP Code off and save, then turn it on and save again."
 msgstr ""
 
-#: inc/Admin/Fields.php:176
+#: inc/Admin/Fields.php:178
 msgid "You opened this page without HTTPS, so your site may not be ready for this."
 msgstr ""
 
@@ -847,6 +851,7 @@ msgid "You have used Easy Header Footer for more than a week. If it helps you, p
 msgstr ""
 
 #: inc/Admin/Notices.php:181
+#: templates/settings.php:343
 msgid "Write a review"
 msgstr ""
 
@@ -890,7 +895,7 @@ msgstr ""
 #: inc/Admin/SettingsPage.php:106
 #: inc/Admin/SnippetsTab.php:289
 #: inc/Admin/Tools.php:85
-#: inc/Admin/Tools.php:220
+#: inc/Admin/Tools.php:219
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -950,17 +955,17 @@ msgid "Your browser blocked the clipboard. Use Export Settings instead."
 msgstr ""
 
 #: inc/Admin/SnippetsTab.php:121
-#: inc/Admin/Tools.php:169
+#: inc/Admin/Tools.php:168
 msgid "Header"
 msgstr ""
 
 #: inc/Admin/SnippetsTab.php:122
-#: inc/Admin/Tools.php:170
+#: inc/Admin/Tools.php:169
 msgid "Body"
 msgstr ""
 
 #: inc/Admin/SnippetsTab.php:123
-#: inc/Admin/Tools.php:171
+#: inc/Admin/Tools.php:170
 msgid "Footer"
 msgstr ""
 
@@ -1388,10 +1393,6 @@ msgstr ""
 
 #: templates/settings.php:341
 msgid "A review or a share helps others find the plugin."
-msgstr ""
-
-#: templates/settings.php:343
-msgid "Rate 5 stars"
 msgstr ""
 
 #: templates/settings.php:344

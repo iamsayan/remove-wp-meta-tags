@@ -5,7 +5,7 @@
 > have is next to the plugin name on the settings screen.
 
 ## 4.0.0
-Release Date: Unreleased
+Release Date: December 23, 2026
 
 A complete rewrite. Your settings and codes are kept. Read [Update from version 3](../getting-started/update-from-3.md) before you update a site that uses PHP in its codes.
 

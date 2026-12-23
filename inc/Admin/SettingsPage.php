@@ -115,7 +115,7 @@ final class SettingsPage implements Service {
 		$ignored = false;
 		foreach ( Schema::code_keys() as $key ) {
 			$sent    = is_array( $input ) ? ( $input[ $key ] ?? null ) : null;
-			$ignored = $ignored || ( is_string( $sent ) && PhpRunner::contains_php( $sent ) && ( $clean[ $key ] ?? '' ) !== $sent );
+			$ignored = $ignored || ( is_string( $sent ) && PhpRunner::contains_php( $sent ) && ! PhpRunner::is_same( $clean[ $key ] ?? '', $sent ) );
 		}
 		if ( $ignored ) {
 			$message = __( 'Saved, but some code was not changed: you are not allowed to add PHP.', 'remove-wp-meta-tags' );

@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 
 ## 4.0.0
-Release Date: Unreleased
+Release Date: December 23, 2026
 
 A complete rewrite. Your settings and codes are kept. Read [Update from version 3](https://github.com/iamsayan/remove-wp-meta-tags/blob/master/docs/getting-started/update-from-3.md) before you update a site that uses PHP in its codes.
 

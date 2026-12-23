@@ -161,7 +161,7 @@ final class SnippetPrinter implements Service {
 		}
 
 		$containers = 'blockquote|table|ul|ol|dl|figure|aside|details|button';
-		$found      = preg_match_all( '~<!--.*?-->|<(script|style|pre|textarea|template|svg)\b.*?</\1\s*>|<(/?)(p|' . $containers . ')\b[^>]*>~is', $content, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+		$found      = preg_match_all( '~<!--.*?-->|<(script|style|pre|textarea|template|svg)\b.*?</\1\s*>|<(/?)(p|' . $containers . ')(?=[\s/>])[^>]*>~is', $content, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 		if ( ! $found ) {
 			return $content;
 		}

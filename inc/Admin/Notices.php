@@ -178,7 +178,7 @@ final class Notices implements Service {
 	private function request( string $type ): void {
 		if ( 'rating' === $type ) {
 			$text = __( 'You have used Easy Header Footer for more than a week. If it helps you, please leave a review on WordPress.org.', 'remove-wp-meta-tags' );
-			$link = array( 'https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/?filter=5#new-post', __( 'Write a review', 'remove-wp-meta-tags' ) );
+			$link = array( 'https://wordpress.org/support/plugin/remove-wp-meta-tags/reviews/#new-post', __( 'Write a review', 'remove-wp-meta-tags' ) );
 			$done = __( 'I already did', 'remove-wp-meta-tags' );
 		} else {
 			$text = __( 'Easy Header Footer is free. If it is useful to you, a donation supports its development.', 'remove-wp-meta-tags' );
